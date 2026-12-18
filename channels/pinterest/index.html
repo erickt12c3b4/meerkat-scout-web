@@ -145,6 +145,23 @@
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
+:focus-visible { outline:2px solid #C2571E; outline-offset:3px }
+form :focus-visible, header :focus-visible { outline-color:#A0431A }
+:is([data-x=cta], [data-r=cta], footer:not([data-x=foot-compact])) :focus-visible { outline-color:#E2703A }
+summary:focus-visible { outline-offset:-3px }
+
+@media (hover:hover) and (pointer:fine) {
+  a, button { transition:color .15s ease, background-color .15s ease, border-color .15s ease, filter .15s ease }
+  header nav a:hover { color:#A0431A !important; filter:none }
+  footer:not([data-x=foot-compact]) a:hover { color:#FAF8F4 !important; filter:none }
+  :is([data-r=cta-btns], [data-x=cta-btns]) a + a:hover { border-color:#A8A29A !important; filter:none }
+  section [data-g] > a:has(> span):hover, #first-channel [data-g] > a:hover {
+    border-color:#C8C1B6 !important;
+    filter:none;
+  }
+  :is(article, p, li) a:hover { text-decoration:underline; text-underline-offset:3px }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://meerkatscout.com/channels/pinterest/#webpage","url":"https://meerkatscout.com/channels/pinterest/","name":"Pinterest — Meerkat Scout","description":"Turn your Shopify catalog into Product Pins with a validated Pinterest catalog feed and readiness checks.","isPartOf":{"@id":"https://meerkatscout.com/#website"},"about":{"@id":"https://meerkatscout.com/#org"},"primaryImageOfPage":"https://meerkatscout.com/assets/og/home.jpg","breadcrumb":{"@id":"https://meerkatscout.com/channels/pinterest/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://meerkatscout.com/channels/pinterest/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meerkatscout.com/"},{"@type":"ListItem","position":2,"name":"Channels","item":"https://meerkatscout.com/channels/"},{"@type":"ListItem","position":3,"name":"Pinterest","item":"https://meerkatscout.com/channels/pinterest/"}]}]}</script>
 </head>
