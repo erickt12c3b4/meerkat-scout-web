@@ -30,10 +30,15 @@
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer></script>
-<style>body{margin:0;min-width:1440px;background:#F7F4EF;color:#171514;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#A0431A;text-decoration:none;transition:filter .15s ease}a:hover{filter:brightness(.94)}html{scroll-behavior:smooth}input,select,textarea,button{font-family:inherit}input::placeholder,textarea::placeholder{color:#A9A7A2}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #C2571E;outline-offset:2px}</style>
+<style>body{margin:0;min-width:1440px;background:#F7F4EF;color:#171514;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#A0431A;text-decoration:none;transition:filter .15s ease}a:hover{filter:brightness(.94)}html{scroll-behavior:smooth}input,select,textarea,button{font-family:inherit}input::placeholder,textarea::placeholder{color:#6B655E;opacity:1}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #C2571E;outline-offset:2px}</style>
 <style>button{font:inherit;cursor:pointer;transition:filter .15s ease}button:hover{filter:brightness(.94)}:focus-visible{outline:2px solid #C2571E;outline-offset:2px}.hv1:hover{filter:brightness(.94)}</style>
 <style media="(min-width: 1152px)">
 h1 { font-size:64px !important; line-height:1.07 !important; text-wrap:balance !important }
+form > label { margin-top:20px !important }
+</style>
+<style data-site-styles>
+form [aria-pressed=true] { border-color:#A0431A !important; color:#A0431A !important; box-shadow:inset 0 0 0 1px #A0431A }
+form [aria-pressed=false]:hover { border-color:#8A857F !important }
 </style>
 <style id="ms-responsive">
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
@@ -186,13 +191,13 @@ h1 { font-size:64px !important; line-height:1.07 !important; text-wrap:balance !
         <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#171514"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Alex Rivera" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
         <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#171514"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="alex@yourstore.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
       </div>
-      <label style="display:flex;flex-direction:column;gap:8px;margin-top:22px;font-size:15px;font-weight:600;color:#171514"><span>Shop domain <span style="font-weight:400;color:#8A857F">(optional)</span></span><input type="text" name="shop" autocomplete="url" placeholder="yourstore.myshopify.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
+      <label style="display:flex;flex-direction:column;gap:8px;margin-top:22px;font-size:15px;font-weight:600;color:#171514"><span>Shop domain <span style="font-weight:400;color:#6B655E">(optional)</span></span><input type="text" name="shop" autocomplete="url" placeholder="yourstore.myshopify.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
       <label style="display:flex;flex-direction:column;gap:8px;margin-top:22px;font-size:15px;font-weight:600;color:#171514"><span>How can we help?</span><textarea name="message" rows="4" placeholder="Tell us a little about what you need." style="min-height:100px;padding:12px 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;line-height:1.5;color:#171514;box-sizing:border-box;resize:vertical"></textarea></label>
-      <div style="display:flex;align-items:center;min-height:78px;margin-top:18px"><div id="captcha" style="min-height:78px;min-width:304px;display:flex;align-items:center;font-size:13.5px;color:#8A857F">Loading verification…</div></div>
+      <div style="display:flex;align-items:center;min-height:78px;margin-top:18px"><div id="captcha" style="min-height:78px;min-width:304px;display:flex;align-items:center;font-size:13.5px;color:#6B655E">Loading verification…</div></div>
       <p id="form-error" role="alert" hidden="" style="margin:16px 0 0;padding:12px 14px;background:#FDECEA;border-radius:8px;font-size:14.5px;color:#B42318"></p>
       <p id="form-sent" role="status" hidden="" style="margin:16px 0 0;padding:12px 14px;background:#E8F3EA;border-radius:8px;font-size:14.5px;line-height:1.5;color:#2F6B3A" data-m="copy">Your email app should open with the message ready to send to <strong id="route-address" style="font-weight:600">support@meerkatscout.com</strong>. If it didn’t, email that address directly.</p>
       <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:18px;padding:0 28px;border:0;border-radius:8px;background:#C2571E;color:#fff;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(24,24,27,.10)" class="hv1" data-m="tap"><span id="submit-label">Send message</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
-      <p style="margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#8A857F;text-align:center" data-m="copy">By submitting this form, you agree to our <a href="../legal/privacy/" style="color:#C2571E;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>.</p>
+      <p style="margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#6B655E;text-align:center" data-m="copy">By submitting this form, you agree to our <a href="../legal/privacy/" style="color:#A0431A;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>.</p>
     </form>
   </div>
   <img fetchpriority="high" decoding="async" src="../assets/scout-mail.webp" width="426" height="371" alt="Scout, dressed as a mail carrier, waving with a letter in hand" style="position:absolute;left:80px;bottom:0;width:426px;height:371px;pointer-events:none" data-x="mascot">

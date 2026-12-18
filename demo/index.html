@@ -30,10 +30,15 @@
 <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script src="https://www.google.com/recaptcha/api.js?render=explicit" async defer></script>
-<style>body{margin:0;min-width:1440px;background:#F7F4EF;color:#171514;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#A0431A;text-decoration:none;transition:filter .15s ease}a:hover{filter:brightness(.94)}html{scroll-behavior:smooth}input,select,textarea,button{font-family:inherit}input::placeholder,textarea::placeholder{color:#A9A7A2}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #C2571E;outline-offset:2px}.grecaptcha-badge{visibility:hidden}</style>
+<style>body{margin:0;min-width:1440px;background:#F7F4EF;color:#171514;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:#A0431A;text-decoration:none;transition:filter .15s ease}a:hover{filter:brightness(.94)}html{scroll-behavior:smooth}input,select,textarea,button{font-family:inherit}input::placeholder,textarea::placeholder{color:#6B655E;opacity:1}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #C2571E;outline-offset:2px}.grecaptcha-badge{visibility:hidden}</style>
 <style>button{font:inherit;cursor:pointer;transition:filter .15s ease}button:hover{filter:brightness(.94)}:focus-visible{outline:2px solid #C2571E;outline-offset:2px}.hv1:hover{filter:brightness(.94)}</style>
 <style media="(min-width: 1152px)">
 h1 { text-wrap:balance !important }
+#form-fields [role=group] { gap:8px !important }
+</style>
+<style data-site-styles>
+form [aria-pressed=true] { border-color:#A0431A !important; color:#A0431A !important; box-shadow:inset 0 0 0 1px #A0431A }
+form [aria-pressed=false]:hover { border-color:#8A857F !important }
 </style>
 <style id="ms-responsive">
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
@@ -184,9 +189,9 @@ h1 { text-wrap:balance !important }
           <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#171514"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Alex Rivera" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
           <label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#171514"><span>Work email</span><input type="email" name="email" autocomplete="email" placeholder="alex@yourstore.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
         </div>
-        <label style="display:flex;flex-direction:column;gap:8px;margin-top:20px;font-size:15px;font-weight:600;color:#171514" data-m="copy"><span>Shop domain <span style="font-weight:400;color:#8A857F">(optional — helps us pick examples)</span></span><input type="text" name="shop" autocomplete="url" placeholder="yourstore.myshopify.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
+        <label style="display:flex;flex-direction:column;gap:8px;margin-top:20px;font-size:15px;font-weight:600;color:#171514" data-m="copy"><span>Shop domain <span style="font-weight:400;color:#6B655E">(optional — helps us pick examples)</span></span><input type="text" name="shop" autocomplete="url" placeholder="yourstore.myshopify.com" style="height:46px;padding:0 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;color:#171514;box-sizing:border-box"></label>
         <div role="group" aria-label="Monthly orders" style="display:flex;flex-direction:column;gap:8px;margin-top:20px">
-          <span style="font-size:15px;font-weight:600">Monthly orders <span style="font-weight:400;color:#8A857F">(roughly)</span></span>
+          <span style="font-size:15px;font-weight:600">Monthly orders <span style="font-weight:400;color:#6B655E">(roughly)</span></span>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" data-g="4">
             
               <button type="button" aria-pressed="false" data-band="lt500" style="height:44px;border-width:1px;border-style:solid;border-color:#DDD6CC;border-radius:8px;background-color:#FFFFFF;color:#171514;font-size:14.5px;font-weight:600;cursor:pointer" data-m="tap">Under 500</button>
@@ -201,7 +206,7 @@ h1 { text-wrap:balance !important }
         </div>
         
           <div role="group" aria-label="Channels you sell on" style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
-            <span style="font-size:15px;font-weight:600">Channels you sell on <span style="font-weight:400;color:#8A857F">(pick any)</span></span>
+            <span style="font-size:15px;font-weight:600">Channels you sell on <span style="font-weight:400;color:#6B655E">(pick any)</span></span>
             <div style="display:flex;flex-wrap:wrap;gap:8px" data-x="btnrow">
               
                 <button type="button" aria-pressed="false" data-channel="Google Shopping" style="height:36px;padding:0 14px;border-width:1px;border-style:solid;border-color:#DDD6CC;border-radius:999px;background-color:#FFFFFF;color:#171514;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap" data-m="tap">Google Shopping</button>
@@ -226,14 +231,14 @@ h1 { text-wrap:balance !important }
           </div>
         
         
-          <label style="display:flex;flex-direction:column;gap:8px;margin-top:20px;font-size:15px;font-weight:600;color:#171514"><span>Anything you want to see? <span style="font-weight:400;color:#8A857F">(optional)</span></span><textarea name="notes" rows="2" placeholder="A channel you’re weighing, an error you keep hitting…" style="min-height:76px;padding:12px 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;line-height:1.5;color:#171514;box-sizing:border-box;resize:vertical"></textarea></label>
+          <label style="display:flex;flex-direction:column;gap:8px;margin-top:20px;font-size:15px;font-weight:600;color:#171514"><span>Anything you want to see? <span style="font-weight:400;color:#6B655E">(optional)</span></span><textarea name="notes" rows="2" placeholder="A channel you’re weighing, an error you keep hitting…" style="min-height:76px;padding:12px 14px;border:1px solid #DDD6CC;border-radius:8px;background:#fff;font-size:15.5px;line-height:1.5;color:#171514;box-sizing:border-box;resize:vertical"></textarea></label>
         
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div id="captcha"></div>
         <p id="form-error" role="alert" hidden="" style="margin:16px 0 0;padding:12px 14px;background:#FDECEA;border-radius:8px;font-size:14.5px;color:#B42318"></p>
         <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:22px;padding:0 28px;border:0;border-radius:8px;background:#C2571E;color:#fff;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(24,24,27,.10)" class="hv1" data-m="tap"><span id="submit-label">Book my demo</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
-        <p style="margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#8A857F;text-align:center" data-m="copy">No card, no commitment. By submitting, you agree to our <a href="../legal/privacy/" style="color:#C2571E;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>.</p>
-        <p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#A9A7A2;text-align:center">Protected by reCAPTCHA. Google’s <a href="https://policies.google.com/privacy" style="color:#8A857F;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a> and <a href="https://policies.google.com/terms" style="color:#8A857F;text-decoration:underline;text-underline-offset:2px">Terms</a> apply.</p>
+        <p style="margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#6B655E;text-align:center" data-m="copy">No card, no commitment. By submitting, you agree to our <a href="../legal/privacy/" style="color:#A0431A;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>.</p>
+        <p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#6B655E;text-align:center">Protected by reCAPTCHA. Google’s <a href="https://policies.google.com/privacy" style="color:#6B655E;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a> and <a href="https://policies.google.com/terms" style="color:#6B655E;text-decoration:underline;text-underline-offset:2px">Terms</a> apply.</p>
       </div>
       
         <div id="form-done" role="status" style="display:none;flex-direction:column;align-items:flex-start;gap:18px;padding:12px 0 8px">
@@ -242,11 +247,11 @@ h1 { text-wrap:balance !important }
           <p id="done-message" style="margin:0;font-size:16.5px;line-height:1.55;color:#52525B;text-wrap:pretty"></p>
           
             <div id="done-cal" hidden="" style="width:100%;border:1px solid #EDE9E4;border-radius:10px;overflow:hidden;background:#fff"><iframe id="done-cal-frame" title="Pick a time for your demo" src="about:blank" allow="payment *" style="display:block;width:100%;height:660px;border:0"></iframe></div>
-            <p id="done-cal-fallback" hidden="" style="margin:0;font-size:13.5px;line-height:1.5;color:#8A857F" data-m="copy">Calendar not loading? <a id="done-cal-link" href="#" target="_blank" rel="noopener" style="color:#C2571E;text-decoration:underline;text-underline-offset:2px">Open the booking page in a new tab</a>.</p>
+            <p id="done-cal-fallback" hidden="" style="margin:0;font-size:13.5px;line-height:1.5;color:#6B655E" data-m="copy">Calendar not loading? <a id="done-cal-link" href="#" target="_blank" rel="noopener" style="color:#A0431A;text-decoration:underline;text-underline-offset:2px">Open the booking page in a new tab</a>.</p>
           
           <div id="done-noscheduler" hidden="" style="width:100%">
             <div style="display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:#F7F4EF;border-radius:10px;width:100%;box-sizing:border-box">
-              <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8A857F">While you wait</p>
+              <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">While you wait</p>
               <p style="margin:0;font-size:15.5px;line-height:1.5;color:#171514" data-m="copy">Jot down the questions you want answered — a channel you’re weighing, an error you keep seeing. We’ll build the walkthrough around them.</p>
             </div>
           </div>
