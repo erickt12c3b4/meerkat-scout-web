@@ -173,6 +173,11 @@ summary:focus-visible { outline-offset:-3px }
   }
   :is(article, p, li) a:hover { text-decoration:underline; text-underline-offset:3px }
 }
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important }
+  *, *::before, *::after { animation:none !important; transition:none !important }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://meerkatscout.com/demo/#webpage","url":"https://meerkatscout.com/demo/","name":"Book a demo — Meerkat Scout","description":"See Meerkat Scout presented on a live catalog — feed diagnostics, channel connections and pricing signals in one walkthrough. Nothing to install.","isPartOf":{"@id":"https://meerkatscout.com/#website"},"about":{"@id":"https://meerkatscout.com/#org"},"primaryImageOfPage":"https://meerkatscout.com/assets/og/home.jpg","breadcrumb":{"@id":"https://meerkatscout.com/demo/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://meerkatscout.com/demo/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meerkatscout.com/"},{"@type":"ListItem","position":2,"name":"Book a demo","item":"https://meerkatscout.com/demo/"}]}]}</script>
 </head>

@@ -176,6 +176,11 @@ summary:focus-visible { outline-offset:-3px }
   }
   :is(article, p, li) a:hover { text-decoration:underline; text-underline-offset:3px }
 }
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important }
+  *, *::before, *::after { animation:none !important; transition:none !important }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://meerkatscout.com/pricing/#webpage","url":"https://meerkatscout.com/pricing/","name":"Pricing — Meerkat Scout","description":"Starter $49, Growth $149 and Scale $399 per month, metered by SKU count and billed through Shopify. Every plan starts with a 14-day free trial, no card required.","isPartOf":{"@id":"https://meerkatscout.com/#website"},"about":{"@id":"https://meerkatscout.com/#org"},"primaryImageOfPage":"https://meerkatscout.com/assets/og/home.jpg","breadcrumb":{"@id":"https://meerkatscout.com/pricing/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://meerkatscout.com/pricing/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meerkatscout.com/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://meerkatscout.com/pricing/"}]}]}</script>
 </head>

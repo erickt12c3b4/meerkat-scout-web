@@ -26,7 +26,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css` | Page-specific additions, appended to `rwd-pages.css` for that page only (`demo`, `contact`, `pricing`, `platform-price-intelligence`, `platform-rules-engine`). |
 | `home-responsive.css` | Responsive CSS for the homepage (its hooks are `data-r`, set by the original export). |
-| `interaction.css` | Shared keyboard focus and pointer hover styles, appended after each page's layout rules. |
+| `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
 | `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
 

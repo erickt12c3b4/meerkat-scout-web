@@ -168,6 +168,11 @@ summary:focus-visible { outline-offset:-3px }
   }
   :is(article, p, li) a:hover { text-decoration:underline; text-underline-offset:3px }
 }
+
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important }
+  *, *::before, *::after { animation:none !important; transition:none !important }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://meerkatscout.com/platform/diagnostics/#webpage","url":"https://meerkatscout.com/platform/diagnostics/","name":"Diagnostics — Meerkat Scout","description":"Every rejection translated into one clear fix: errors normalized across channels, the exact field at fault, and correction rules that never touch Shopify.","isPartOf":{"@id":"https://meerkatscout.com/#website"},"about":{"@id":"https://meerkatscout.com/#org"},"primaryImageOfPage":"https://meerkatscout.com/assets/og/home.jpg","breadcrumb":{"@id":"https://meerkatscout.com/platform/diagnostics/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://meerkatscout.com/platform/diagnostics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meerkatscout.com/"},{"@type":"ListItem","position":2,"name":"Diagnostics","item":"https://meerkatscout.com/platform/diagnostics/"}]}]}</script>
 </head>
