@@ -20,3 +20,24 @@ summary:focus-visible { outline-offset:-3px }
   html { scroll-behavior:auto !important }
   *, *::before, *::after { animation:none !important; transition:none !important }
 }
+
+/* Use a contrasting ring over both the ink stage and the pale reading surface. */
+:focus-visible {outline:3px solid #b64910!important; outline-offset:3px}
+:is(.lookout,.growth,[data-r=diag],[data-r=conv],.form-more,.contents summary,[data-x=cta],[data-r=cta],footer:not([data-x=foot-compact])) :focus-visible,
+.contents summary:focus-visible {outline-color:#ffa573!important}
+summary:focus-visible {outline-offset:-4px}
+:where(a,button,summary,input,textarea,select) {scroll-margin-block:96px 20px}
+@media(hover:hover) and (pointer:fine) {
+  .opening-actions a+a:hover {text-decoration-color:var(--ember); color:var(--ember); filter:none}
+  .opening-actions a:first-child:hover, header>div>a:last-of-type:hover {background:#8b350f!important; filter:none}
+  :is(.opening-actions a,.plan>a,form button[type=submit],header>div>a:last-of-type):hover {box-shadow:0 5px 15px #44210d24}
+  :is(.channel-links, .related, .briefs) a:hover {border-color:var(--rust)!important}
+  :is(.growth,.lookout,[data-r=diag],[data-r=conv]) a:hover {filter:brightness(1.1)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .opening-actions a span, .briefs a, .channel-links a, .related a, a>svg:last-child {
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .opening-actions a:hover span, :is([data-r=diag-text],[data-r=conv-text],[data-r=price-text],[data-r=chan-panel])>a:hover svg {transform:translateX(4px)}
+  :is(.channel-links,.related,.briefs) a:hover {transform:translateY(-3px)}
+}

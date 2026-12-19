@@ -28,6 +28,11 @@
   }
   btn.addEventListener('click', function () { set(menu.hidden); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); }
+  });
+  doc.addEventListener('focusin', function (e) {
+    if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
+  });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
 })();

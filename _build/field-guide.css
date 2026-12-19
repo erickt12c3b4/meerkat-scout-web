@@ -40,10 +40,21 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
 :is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
 footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
 footer nav ul {gap:0!important}
-[data-m~=copy] {font-size:max(16px,1em)!important}
+[data-m~=copy] {font-size:16px!important}
 [data-m~=tapr] {min-height:44px; display:flex!important; align-items:center}
 @media(max-width:767px){
   header[data-r=hdr],header[data-x=hdr]{padding-inline:14px!important}
   header div>a:last-of-type {font-size:14px!important}
   .kicker {letter-spacing:.07em}
+}
+/* Standalone links provide a full line to point at, including short names. */
+footer a, [data-m~=tapr] {min-width:44px}
+footer :is([data-r=foot-bar],[data-x=foot-bar]) a, footer>a,
+a[data-m~=tap]:not([style*="position:absolute"]):not([style*="display:grid"]) {
+  display:inline-flex; align-items:center; min-width:44px; min-height:44px; box-sizing:border-box;
+}
+footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
+:is([data-x=cta-text],[data-r=cta-text]) a {box-sizing:border-box}
+@media(max-width:767px){
+  :is([data-x=cta-text],[data-r=cta-text]) a {padding-inline:14px!important; text-align:center}
 }

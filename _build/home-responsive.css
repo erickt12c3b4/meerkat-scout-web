@@ -146,7 +146,7 @@
 .destinations {display:flex; justify-content:space-between; align-items:center; padding-block:44px; border-bottom:1px solid var(--rule)}
 .destinations h2 {margin:0; font-size:38px; line-height:1.1; letter-spacing:-.05em; font-weight:670}
 .destinations h2 span,[data-r=price-text] h2 span {color:var(--rust)}
-.destinations [data-r=catalog-row]{margin:0!important;padding:0!important;width:auto!important}
+.destinations [data-r=catalog-row]{flex-wrap:wrap; margin:0!important;padding:0!important;width:auto!important}
 .catalog-view {display:grid; grid-template-columns:780px 164px; width:fit-content; max-width:100%; margin:46px auto 0; gap:24px; align-items:center}
 .catalog-view .workspace-label {grid-column:1/-1}
 .dashboard {min-width:0}
@@ -268,4 +268,7 @@
   [data-r=how-card] {padding:18px!important}
   [data-r=how-card] h3 {font-size:17px!important}
   [data-r=chan-panel] h2 {font-size:38px!important}
+}
+@media(max-width:1151px){
+  .catalog-view .channel-stack {display:none}
 }
