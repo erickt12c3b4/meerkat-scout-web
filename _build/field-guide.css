@@ -58,3 +58,48 @@ footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
 @media(max-width:767px){
   :is([data-x=cta-text],[data-r=cta-text]) a {padding-inline:14px!important; text-align:center}
 }
+
+/* ---- Header: a Platform menu, and three actions in order of commitment (sign in · demo · trial) ------------------
+   The menu opens on hover and on keyboard focus. Its parent link still goes to the platform overview on the
+   homepage, so a tap on a wide touch screen lands somewhere useful. */
+.nav-group {position:relative; display:inline-flex; align-items:center}
+.nav-group>a::after {
+  content:""; width:6px; height:6px; margin-left:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg); opacity:.55;
+}
+.nav-panel {
+  position:absolute; top:100%; left:-22px; z-index:60; display:grid; min-width:268px; padding:8px; counter-reset:part;
+  background:#fffdf9; border:1px solid var(--rule); border-radius:12px; box-shadow:0 18px 40px #1715141f;
+  visibility:hidden; opacity:0; transform:translateY(-4px);
+  transition:opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
+}
+.nav-group:hover .nav-panel, .nav-group:focus-within .nav-panel {visibility:visible; opacity:1; transform:none; transition-delay:0s}
+header nav .nav-panel a {
+  counter-increment:part; display:flex; gap:14px; min-height:44px; padding:0 14px; border-radius:8px;
+  color:var(--ink); font-size:15px; font-weight:500; white-space:nowrap; box-shadow:none;
+}
+.nav-panel a::before {content:"0" counter(part); font:500 11px/1 var(--mono); letter-spacing:.06em; color:var(--rust)}
+.nav-panel a:hover, .nav-panel a:focus-visible {background:#f3ede4}
+header nav .nav-panel a[aria-current] {font-weight:650}
+header [data-hdr] {box-sizing:border-box; border-radius:8px!important; white-space:nowrap}
+header [data-hdr=demo] {background:transparent!important; color:var(--ink)!important; box-shadow:inset 0 0 0 1px #17151438!important}
+header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
+@media(max-width:1151px){ header [data-hdr=trial] {margin-left:0} }
+@media(max-width:767px){
+  header [data-hdr=demo] {display:none}
+  header [data-hdr=trial] {font-size:14px!important}
+}
+/* Phone and tablet menu: the five platform pages sit under Platform; both actions close the list. */
+.menu-subs {display:grid; padding:0 0 10px; border-bottom:1px solid #EDE9E4}
+#ms-menu>a:has(+.menu-subs) {border-bottom:0!important}
+#ms-menu .menu-sub {
+  min-height:44px; padding-left:16px; border-left:2px solid var(--rule);
+  font-size:16px; font-weight:500; color:#4a433d;
+}
+#ms-menu .menu-sub[aria-current] {border-left-color:var(--rust); color:var(--ink); font-weight:600}
+.menu-actions {display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-top:16px}
+#ms-menu .menu-actions a {
+  justify-content:center; min-height:48px; padding:0 10px; border-radius:8px; box-sizing:border-box;
+  font-size:16px; font-weight:600; text-align:center; color:var(--ink); box-shadow:inset 0 0 0 1px #17151440;
+}
+#ms-menu .menu-actions a[data-cta] {background:var(--rust); color:#fff; box-shadow:none}

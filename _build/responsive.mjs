@@ -7,11 +7,13 @@
 //   3. inlines the responsive CSS + runtime:
 //        <style id="ms-responsive">  ← shared styles, home or sub-page layout, route-specific CSS, interactions
 //        responsive runtime <script> ← rwd-home.js (homepage) | rwd.js (sub-pages)
+//   4. points every [data-cta] link (trial, sign-in) at the one address kept in _build/site.mjs.
 // Hooks are attributes only. The generated style layer also includes desktop layouts.
 // Run: node _build/responsive.mjs          rewrite pages that differ
 //      node _build/responsive.mjs --check  exit 1 if any page is out of date
 import fs from 'node:fs';
 import path from 'node:path';
+import { CTA_LINKS } from './site.mjs';
 
 const BUILD = import.meta.dirname, ROOT = path.resolve(BUILD, '..');
 const check = process.argv.includes('--check');
@@ -151,6 +153,16 @@ function build(html, route) {
   let out = '', at = 0;
   for (const [s, e, t] of edits) { out += html.slice(at, s) + t; at = e; }
   out += html.slice(at);
+
+  // ---- 4. trial and sign-in links: one address, from _build/site.mjs ---------------------------------------------
+  const up1 = route ? '../'.repeat(route.split('/').length) : '';
+  out = out.replace(/<a\b[^>]*\sdata-cta="([a-z]+)"[^>]*>/g, (tag, kind) => {
+    const to = CTA_LINKS[kind];
+    if (to == null) throw new Error(`${route || '/'}: unknown data-cta="${kind}" (see _build/site.mjs)`);
+    const href = /^[a-z][a-z0-9+.-]*:/i.test(to) ? to : up1 + to;
+    if (!/\shref="[^"]*"/.test(tag)) throw new Error(`${route || '/'}: data-cta="${kind}" link has no href`);
+    return tag.replace(/\shref="[^"]*"/, () => ` href="${href}"`);
+  });
 
   const slug = route.replace(/\//g, '-') || 'home';
   const extra = path.join('pages', slug + '.css');
