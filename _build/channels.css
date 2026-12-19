@@ -1,0 +1,222 @@
+/* The channel guide pairs the merchant's task with the existing channel preview.
+   Only the original mockup is a fixed canvas. The facts and caption always reflow. */
+.channel-hero {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  color:var(--ink);
+  background:var(--pearl);
+}
+.channel-intro {
+  padding:64px var(--gutter);
+  align-self:center;
+  box-sizing:border-box;
+}
+.channel-name {display:flex; align-items:center; gap:16px}
+.channel-name>span {border:1px solid var(--rule)!important}
+.channel-title h1,.channel-intro h1 {
+  margin:28px 0;
+  font-size:72px;
+  font-weight:680;
+  line-height:1.01;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.channel-intro h1 span {color:var(--rust)}
+.channel-intro>p {font-size:19px; color:#544f4b; line-height:1.55; margin:0; text-wrap:pretty}
+.channel-preview {
+  position:relative;
+  margin:0;
+  min-width:0;
+  min-height:530px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:44px 36px 36px;
+  box-sizing:border-box;
+  background:radial-gradient(ellipse at 50% 45%,#5d361f,transparent 72%),#131211;
+  overflow:hidden;
+  isolation:isolate;
+}
+.channel-preview::before,.channel-preview::after {
+  content:"";
+  position:absolute;
+  width:88%;
+  aspect-ratio:1;
+  inset:50% auto auto 50%;
+  transform:translate(-50%,-50%);
+  z-index:-1;
+  border:1px solid #f58b5266;
+  border-radius:50%;
+}
+.channel-preview::after {width:105%; border-color:#f58b5233}
+.channel-preview [data-fit] {margin-inline:auto; flex-shrink:0}
+.channel-preview .workspace-label {margin-top:20px; color:#ded6cc}
+.channel-preview:is(.bing,.meta,.google-ads,.pinterest) [data-fit]>span {color:var(--pearl)!important}
+@media(min-width:1152px) {
+  .channel-preview [data-fit] {zoom:.82}
+  .channel-preview:is(.bing,.google-shopping,.meta,.pinterest) [data-fit] {zoom:.76}
+  .channel-preview.google-ads [data-fit] {zoom:.75}
+  .channel-preview.ebay [data-fit] {zoom:.92}
+}
+.channel-hero:has(:is(.bing,.tiktok)) h1 span {display:block; text-wrap:pretty}
+.channel-name>span>[aria-hidden=true]:not(svg) {font-size:16px!important}
+.market-note a {
+  display:inline-flex; align-items:center; min-height:44px;
+  color:var(--rust)!important; font-weight:550;
+}
+.channel-facts {
+  display:grid;
+  grid-column:1/-1;
+  grid-template-columns:1fr 1.55fr 3fr;
+  gap:32px;
+  padding:34px var(--gutter);
+  margin:0;
+  border-block:1px solid var(--rule);
+  background:#fcfaf7;
+}
+.channel-facts>div+div {border-left:1px solid var(--rule);padding-left:32px}
+.channel-facts dt,.channel-kinds>div>span {
+  color:var(--rust)!important;
+  font:600 12px/1.5 var(--mono)!important;
+  letter-spacing:.09em!important;
+  text-transform:uppercase;
+}
+.channel-facts dd {font-size:17px; line-height:1.45; font-weight:500; margin:7px 0 0; text-wrap:pretty}
+.market-note {grid-column:1/-1; margin:0 var(--gutter); padding:30px 0; line-height:1.6; color:#5b534c; border-bottom:1px solid var(--rule); text-wrap:pretty}
+
+/* Guide chapters */
+.channel-steps,.channel-example,.channel-reference,.channel-links {padding-inline:var(--gutter)!important}
+.channel-steps .kicker,.channel-example .kicker {margin-bottom:20px}
+.channel-steps h2,.channel-example h2 {
+  font-size:clamp(40px,3.85vw,56px)!important;
+  line-height:1.04!important;
+  font-weight:680!important;
+  letter-spacing:-.05em!important;
+  text-wrap:balance!important;
+}
+.channel-steps ol {gap:28px!important}
+.channel-steps ol li {
+  border:0!important;
+  border-top:2px solid var(--rule)!important;
+  border-radius:0!important;
+  padding:20px 0 0!important;
+  background:none!important;
+}
+.channel-steps ol li>span:first-child {font:500 24px/1.2 var(--mono)!important; letter-spacing:-.04em!important; margin-bottom:14px}
+.channel-steps ol strong {font-size:21px!important; line-height:1.2!important; font-weight:650!important}
+.channel-steps ol li>span:last-child {font-size:16px!important}
+.channel-example .kicker {color:var(--ember)}
+.channel-example a,.channel-list>div+div a {
+  display:inline-flex!important;
+  align-items:center;
+  min-height:44px;
+  font-size:16px!important;
+  font-weight:600;
+}
+.channel-example h2 {max-width:1050px!important}
+.channel-example .workspace-label {color:#d5cbc2; margin:0 0 14px; justify-content:start}
+.channel-reference h2,.channel-links h2,.channel-list h2 {
+  margin:0 0 26px;
+  font-weight:650;
+  font-size:32px;
+  line-height:1.12;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.channel-links a>span:first-child {color:var(--rust)!important; font-family:var(--mono)}
+.channel-links a>span+span {font-size:16px!important}
+.channel-links>div>a {border-color:var(--rule)!important; align-items:start}
+.channel-links>p>a {display:inline-flex;align-items:center;min-height:44px}
+
+/* Directory */
+.channel-index {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+  padding:78px var(--gutter);
+  background:radial-gradient(ellipse at 10% 100%,#39271c,transparent 65%),#131211;
+  color:var(--pearl);
+}
+.channel-title .kicker,.channel-title h1 span {color:var(--ember)}
+.channel-title h1 {margin-bottom:0; font-size:84px}
+.channel-title h1 span {display:block}
+.channel-kinds>div {
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+}
+.channel-kinds>div+div {margin-top:32px; border-top:1px solid #51463d!important; padding-top:32px!important}
+.channel-kinds>div>span {color:var(--ember)!important}
+.channel-kinds [data-x=lede] {font-size:26px!important; font-weight:620!important; letter-spacing:-.035em!important}
+.channel-kinds p+p {color:#d7d0c7!important; font-size:17px!important}
+.channel-list {padding-inline:var(--gutter)!important}
+.channel-index+.channel-list {padding-top:72px!important}
+.channel-list h2 {font-size:44px}
+.channel-list>div:first-of-type {display:block!important; border-top:1px solid var(--rule)}
+.channel-list>div:first-of-type a {
+  display:grid!important;
+  grid-template-columns:minmax(252px,1fr) 2fr minmax(220px,1fr) 24px;
+  gap:40px!important;
+  align-items:center;
+  background:none!important;
+  border:0!important;
+  border-bottom:1px solid var(--rule)!important;
+  border-radius:0!important;
+  padding:26px 12px!important;
+  box-shadow:none!important;
+}
+.channel-list a>span:first-child>span {background:white!important; width:42px!important; height:42px!important; border-radius:10px!important}
+.channel-list strong {font-weight:650!important; letter-spacing:-.025em}
+.channel-list a>span:nth-child(2) {font-size:16px!important}
+.channel-list a>span:nth-child(3) {font:500 14px/1.45 var(--mono); margin:0!important; color:#5b534c!important}
+.channel-list a>svg {color:var(--rust)}
+.channel-list>div+div {font-size:16px!important; border-color:var(--rule)!important; background:white}
+@media(hover:hover) and (pointer:fine) {
+  .channel-list>div:first-of-type a:hover {background:#fff!important; color:var(--rust)!important}
+  .channel-links>div>a:hover {background:#fcfaf7!important; color:var(--rust)!important}
+}
+@media(max-width:1151px) {
+  .channel-hero[data-x] {grid-template-columns:minmax(0,1fr); padding:0!important}
+  .channel-intro {padding-block:48px}
+  .channel-intro h1,.channel-title h1 {font-size:clamp(56px,8.25vw,76px)!important;max-width:820px}
+  .channel-preview {min-height:0; padding:44px var(--gutter) 32px}
+  .channel-facts {gap:20px; grid-template-columns:1fr 1.5fr 2fr}
+  .channel-facts>div+div {padding-left:20px}
+  .channel-intro>p {max-width:720px}
+  .channel-index {grid-template-columns:1fr;gap:48px;padding-block:56px}
+  .channel-kinds {display:grid; grid-template-columns:1fr 1fr; gap:36px}
+  .channel-kinds>div+div {margin:0; padding-top:0!important; border:0!important}
+  .channel-list>div:first-of-type a {gap:16px 24px!important;grid-template-columns:minmax(230px,1fr) 1.35fr 24px}
+  .channel-list a>span:nth-child(2) {grid-row:span 2}
+  .channel-list a>span:nth-child(3) {grid-column:1; grid-row:2}
+  .channel-list a>svg {grid-column:3; grid-row:1/3}
+}
+@media(max-width:767px) {
+  .channel-intro,.channel-index {padding-block:38px}
+  .channel-name {gap:12px}
+  .channel-intro h1,.channel-title h1 {font-size:clamp(38px,11.25vw,60px)!important; line-height:1.04!important; margin:20px 0}
+  .channel-intro>p,.channel-facts dd {font-size:17px}
+  .channel-preview {padding:28px 14px 24px}
+  .channel-facts {grid-template-columns:minmax(108px,.8fr) minmax(0,1.2fr); gap:24px 16px; padding-block:26px}
+  .channel-facts>div:nth-child(2) {padding-left:12px}
+  .channel-facts>div:last-child {grid-column:1/-1; padding:20px 0 0; border:0; border-top:1px solid var(--rule)}
+  .channel-steps,.channel-example,.channel-reference {padding-block:54px!important}
+  .channel-steps>div {gap:32px!important}
+  .channel-steps ol {grid-template-columns:1fr!important; gap:20px!important}
+  .channel-steps ol li {display:grid!important; grid-template-columns:42px minmax(0,1fr)}
+  .channel-steps ol li>span:first-child {grid-row:span 2; font-size:20px!important}
+  .channel-steps h2,.channel-example h2,.channel-list h2 {font-size:36px!important}
+  .channel-reference h2,.channel-links h2 {font-size:28px}
+  .channel-links {padding-bottom:54px!important}
+  .channel-title h1 {margin-bottom:0}
+  .channel-index {gap:32px}
+  .channel-kinds {grid-template-columns:minmax(0,1fr); gap:24px}
+  .channel-kinds>div,.channel-kinds>div+div {padding-top:22px!important; border-top:1px solid #51463d!important}
+  .channel-kinds [data-x=lede] {font-size:23px!important}
+  .channel-index+.channel-list {padding-top:44px!important}
+  .channel-list>div:first-of-type a {grid-template-columns:minmax(0,1fr) 24px; gap:12px!important; padding:22px 0!important}
+  .channel-list a>span:nth-child(2),.channel-list a>span:nth-child(3) {grid-column:1/-1; grid-row:auto}
+  .channel-list a>svg {grid-column:2;grid-row:1}
+}
