@@ -157,7 +157,16 @@ function build(html, route) {
   const layout = route === ''
     ? src('home-responsive.css')
     : src('rwd-pages.css') + (fs.existsSync(path.join(BUILD, extra)) ? '\n' + src(extra) : '');
-  const style = layout + '\n' + src('interaction.css');
+  const family = route.split('/')[0];
+  const collection = ['platform', 'channels'].includes(family) ? family
+    : ['legal', 'security', 'help'].includes(family) ? 'reference'
+    : ['demo', 'contact'].includes(family) ? 'forms' : '';
+  const style = [
+    src('field-guide.css'), layout,
+    ...(collection ? [src(collection + '.css')] : []),
+    ...(route === '' || route === 'pricing' ? [src('plans.css')] : []),
+    src('interaction.css')
+  ].join('\n');
   const js = src(route === '' ? 'rwd-home.js' : 'rwd.js');
   let n = 0;
   out = out

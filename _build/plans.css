@@ -1,0 +1,30 @@
+/* Shared plan hierarchy for the short and full comparison. */
+.plan {
+  position:relative; padding:32px!important; margin-top:0!important; border:1px solid var(--rule)!important;
+  background:#fff!important; color:var(--ink); border-radius:18px!important; box-shadow:none!important;
+}
+.plan> :is(h2,h3) {font-weight:650!important; letter-spacing:-.045em!important; font-size:30px!important}
+.plan>div:first-of-type span:nth-child(2) {font-size:64px!important; font-weight:650!important; letter-spacing:-.055em!important}
+.plan>div:nth-of-type(2) {background:var(--rule)!important; width:100%}
+.plan p,.plan ul {font-size:16px!important}
+.plan>a {border-radius:9px!important; height:52px; font-weight:600!important; font-size:16px!important}
+.plan.growth {
+  background:radial-gradient(ellipse at 100% -30%,#633018,transparent 55%),var(--ink)!important;
+  color:var(--pearl); border-color:var(--ink)!important; box-shadow:0 16px 32px #29150920!important;
+}
+.growth> :is(h2,h3),.growth li a {color:var(--ember)!important}
+.growth>div:first-of-type span,.growth strong {color:var(--pearl)!important}
+.growth>div:first-of-type span:last-child,.growth p,.growth ul {color:#ddd7ce!important}
+.growth>div:nth-of-type(2) {background:#51463d!important}
+.growth>a {background:var(--ember)!important; border-color:var(--ember)!important; color:var(--ink)!important}
+.plan li svg {stroke:var(--rust)}
+.growth li svg {stroke:var(--ember)}
+@media(hover:hover) {
+  .plan:not(.growth)>a:hover{background:var(--ink)!important; color:white!important; filter:none}
+  .growth>a:hover {background:#ffa573!important; filter:none}
+}
+@media(max-width:1151px) { .plan{padding:24px!important} }
+@media(max-width:900px) {
+  .growth {order:-1}
+  .plan>div:first-of-type span:nth-child(2){font-size:54px!important}
+}

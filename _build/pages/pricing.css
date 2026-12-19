@@ -4,3 +4,37 @@
   [data-r=card] ul{gap:0!important}
   [data-r=card] ul>li{min-height:46px;align-items:center!important}
 }
+[data-r=hero] {padding:60px var(--gutter) 56px!important}
+[data-r=hero]>svg {display:none}
+.pricing-title {display:grid;grid-template-columns:1.2fr 1fr;gap:42px;align-items:end}
+.pricing-title h1 {font-size:clamp(56px,6vw,86px)!important; font-weight:680; line-height:.98!important; letter-spacing:-.065em; margin:18px 0 0}
+.pricing-title h1 span {color:var(--rust)}
+.pricing-title>div+div {padding:0 0 4px 30px; border-left:2px solid var(--rule)}
+.pricing-title>div+div p:first-child {max-width:475px!important; font-size:21px!important; margin:0!important; line-height:1.4!important; text-wrap:pretty; color:var(--ink)!important}
+.pricing-title>div+div p+p {font-size:16px!important}
+[data-r=cards] {margin-top:54px!important; column-gap:18px!important}
+[data-r=card] ul {gap:0!important}
+[data-r=card] li {align-items:center!important; min-height:40px}
+[data-r=card] li svg {margin:0!important}
+[data-r=card] li a {display:inline-flex;align-items:center;min-height:44px}
+[data-r=card] li:has(a) {min-height:44px}
+[data-r=card] li:first-child {font-size:18px}
+[data-r=card] [data-r=btn] {margin-top:24px!important}
+[data-r=hero]>p:last-child {font-size:16px!important; margin-top:26px!important}
+[data-r=lower]{border-top:1px solid var(--rule);padding-block:70px 88px!important}
+[data-r=lower] h2 {font-weight:670!important;letter-spacing:-.045em!important}
+[data-r=sum] {min-height:56px}
+[data-r=cta][data-x=sec]{padding-inline:var(--gutter)!important}
+@media(max-width:1023px) {
+  .pricing-title {grid-template-columns:1fr; gap:24px}
+  .pricing-title>div+div {padding:0;border:0}
+  .pricing-title>div+div p:first-child {max-width:650px!important; font-size:18px!important}
+}
+@media(max-width:900px) {
+  [data-r=hero] {padding:44px var(--gutter)!important}
+  .pricing-title,[data-r=cards] {max-width:520px;margin-inline:auto}
+  [data-r=cards] {margin-top:32px!important}
+  .pricing-title h1 {font-size:clamp(42px,12.6vw,64px)!important}
+  [data-r=cta] [data-r=cta-text]{padding:54px 0 258px!important}
+  [data-r=lower] {padding:48px var(--gutter)!important}
+}

@@ -35,6 +35,55 @@
 [data-g="3L"] > p { max-width:35em; text-wrap:pretty }
 </style>
 <style id="ms-responsive">
+/* Shared type, palette and navigation. The export carries inline presentation on most elements. */
+:root {
+  --ink:#171514;
+  --pearl:#F7F4EF;
+  --rust:#A0431A;
+  --ember:#F58B52;
+  --rule:#DBD3C8;
+  --mono:"Geist Mono",monospace;
+  --gutter:72px;
+}
+@media(max-width:1151px){ :root{--gutter:40px} }
+@media(max-width:767px){ :root{--gutter:20px} }
+header {
+  padding-inline:var(--gutter)!important;
+  background:#faf8f4!important;
+  border-bottom:1px solid #17151418;
+  box-sizing:border-box;
+}
+header > a:first-child {justify-self:start}
+header a {display:inline-flex; align-items:center; min-height:44px}
+header nav:not(#ms-menu) a {font-size:16px; letter-spacing:-.015em}
+header nav:not(#ms-menu) a[style*="font-weight:6"] {box-shadow:inset 0 -2px var(--rust)}
+header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
+#ms-menu {max-height:calc(100dvh - 80px); overflow:auto}
+.kicker, .workspace-label {
+  display:flex; align-items:center; gap:12px; color:var(--rust);
+  font:600 12px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase; margin:0;
+}
+.kicker::before {content:""; width:32px; height:2px; flex:none; background:currentColor}
+.workspace-label {font-weight:500; letter-spacing:.06em; gap:9px; justify-content:center; color:#62594f}
+.workspace-label::before {content:""; width:6px; height:6px; background:currentColor; border-radius:50%}
+:is([data-x=cta-text],[data-r=cta-text]) h2 {
+  font-size:clamp(36px,5.4vw,72px)!important;
+  line-height:1!important;
+  letter-spacing:-.055em!important;
+  font-weight:700!important;
+  text-wrap:balance;
+  max-width:720px;
+}
+:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
+footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
+footer nav ul {gap:0!important}
+[data-m~=copy] {font-size:max(16px,1em)!important}
+[data-m~=tapr] {min-height:44px; display:flex!important; align-items:center}
+@media(max-width:767px){
+  header[data-r=hdr],header[data-x=hdr]{padding-inline:14px!important}
+  header div>a:last-of-type {font-size:14px!important}
+  .kicker {letter-spacing:.07em}
+}
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
    [data-x=…] chrome (header/menu/footer/CTA) and layout roles from the export, [data-g=…] grids classified by track
    shape, [data-fit=W] fixed-width mockups that zoom to fit (rwd.js), [data-x=mascot] absolutely-positioned mascots,
@@ -148,6 +197,7 @@
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+
 /* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
 :focus-visible { outline:2px solid #C2571E; outline-offset:3px }
 form :focus-visible, header :focus-visible { outline-color:#A0431A }

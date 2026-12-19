@@ -40,6 +40,55 @@ summary::-webkit-details-marker{display:none}summary::marker{content:""}summary:
 [data-r=ans] { max-width:35em !important }
 </style>
 <style id="ms-responsive">
+/* Shared type, palette and navigation. The export carries inline presentation on most elements. */
+:root {
+  --ink:#171514;
+  --pearl:#F7F4EF;
+  --rust:#A0431A;
+  --ember:#F58B52;
+  --rule:#DBD3C8;
+  --mono:"Geist Mono",monospace;
+  --gutter:72px;
+}
+@media(max-width:1151px){ :root{--gutter:40px} }
+@media(max-width:767px){ :root{--gutter:20px} }
+header {
+  padding-inline:var(--gutter)!important;
+  background:#faf8f4!important;
+  border-bottom:1px solid #17151418;
+  box-sizing:border-box;
+}
+header > a:first-child {justify-self:start}
+header a {display:inline-flex; align-items:center; min-height:44px}
+header nav:not(#ms-menu) a {font-size:16px; letter-spacing:-.015em}
+header nav:not(#ms-menu) a[style*="font-weight:6"] {box-shadow:inset 0 -2px var(--rust)}
+header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
+#ms-menu {max-height:calc(100dvh - 80px); overflow:auto}
+.kicker, .workspace-label {
+  display:flex; align-items:center; gap:12px; color:var(--rust);
+  font:600 12px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase; margin:0;
+}
+.kicker::before {content:""; width:32px; height:2px; flex:none; background:currentColor}
+.workspace-label {font-weight:500; letter-spacing:.06em; gap:9px; justify-content:center; color:#62594f}
+.workspace-label::before {content:""; width:6px; height:6px; background:currentColor; border-radius:50%}
+:is([data-x=cta-text],[data-r=cta-text]) h2 {
+  font-size:clamp(36px,5.4vw,72px)!important;
+  line-height:1!important;
+  letter-spacing:-.055em!important;
+  font-weight:700!important;
+  text-wrap:balance;
+  max-width:720px;
+}
+:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
+footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
+footer nav ul {gap:0!important}
+[data-m~=copy] {font-size:max(16px,1em)!important}
+[data-m~=tapr] {min-height:44px; display:flex!important; align-items:center}
+@media(max-width:767px){
+  header[data-r=hdr],header[data-x=hdr]{padding-inline:14px!important}
+  header div>a:last-of-type {font-size:14px!important}
+  .kicker {letter-spacing:.07em}
+}
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
    [data-x=…] chrome (header/menu/footer/CTA) and layout roles from the export, [data-g=…] grids classified by track
    shape, [data-fit=W] fixed-width mockups that zoom to fit (rwd.js), [data-x=mascot] absolutely-positioned mascots,
@@ -159,6 +208,70 @@ summary::-webkit-details-marker{display:none}summary::marker{content:""}summary:
   [data-r=card] ul{gap:0!important}
   [data-r=card] ul>li{min-height:46px;align-items:center!important}
 }
+[data-r=hero] {padding:60px var(--gutter) 56px!important}
+[data-r=hero]>svg {display:none}
+.pricing-title {display:grid;grid-template-columns:1.2fr 1fr;gap:42px;align-items:end}
+.pricing-title h1 {font-size:clamp(56px,6vw,86px)!important; font-weight:680; line-height:.98!important; letter-spacing:-.065em; margin:18px 0 0}
+.pricing-title h1 span {color:var(--rust)}
+.pricing-title>div+div {padding:0 0 4px 30px; border-left:2px solid var(--rule)}
+.pricing-title>div+div p:first-child {max-width:475px!important; font-size:21px!important; margin:0!important; line-height:1.4!important; text-wrap:pretty; color:var(--ink)!important}
+.pricing-title>div+div p+p {font-size:16px!important}
+[data-r=cards] {margin-top:54px!important; column-gap:18px!important}
+[data-r=card] ul {gap:0!important}
+[data-r=card] li {align-items:center!important; min-height:40px}
+[data-r=card] li svg {margin:0!important}
+[data-r=card] li a {display:inline-flex;align-items:center;min-height:44px}
+[data-r=card] li:has(a) {min-height:44px}
+[data-r=card] li:first-child {font-size:18px}
+[data-r=card] [data-r=btn] {margin-top:24px!important}
+[data-r=hero]>p:last-child {font-size:16px!important; margin-top:26px!important}
+[data-r=lower]{border-top:1px solid var(--rule);padding-block:70px 88px!important}
+[data-r=lower] h2 {font-weight:670!important;letter-spacing:-.045em!important}
+[data-r=sum] {min-height:56px}
+[data-r=cta][data-x=sec]{padding-inline:var(--gutter)!important}
+@media(max-width:1023px) {
+  .pricing-title {grid-template-columns:1fr; gap:24px}
+  .pricing-title>div+div {padding:0;border:0}
+  .pricing-title>div+div p:first-child {max-width:650px!important; font-size:18px!important}
+}
+@media(max-width:900px) {
+  [data-r=hero] {padding:44px var(--gutter)!important}
+  .pricing-title,[data-r=cards] {max-width:520px;margin-inline:auto}
+  [data-r=cards] {margin-top:32px!important}
+  .pricing-title h1 {font-size:clamp(42px,12.6vw,64px)!important}
+  [data-r=cta] [data-r=cta-text]{padding:54px 0 258px!important}
+  [data-r=lower] {padding:48px var(--gutter)!important}
+}
+/* Shared plan hierarchy for the short and full comparison. */
+.plan {
+  position:relative; padding:32px!important; margin-top:0!important; border:1px solid var(--rule)!important;
+  background:#fff!important; color:var(--ink); border-radius:18px!important; box-shadow:none!important;
+}
+.plan> :is(h2,h3) {font-weight:650!important; letter-spacing:-.045em!important; font-size:30px!important}
+.plan>div:first-of-type span:nth-child(2) {font-size:64px!important; font-weight:650!important; letter-spacing:-.055em!important}
+.plan>div:nth-of-type(2) {background:var(--rule)!important; width:100%}
+.plan p,.plan ul {font-size:16px!important}
+.plan>a {border-radius:9px!important; height:52px; font-weight:600!important; font-size:16px!important}
+.plan.growth {
+  background:radial-gradient(ellipse at 100% -30%,#633018,transparent 55%),var(--ink)!important;
+  color:var(--pearl); border-color:var(--ink)!important; box-shadow:0 16px 32px #29150920!important;
+}
+.growth> :is(h2,h3),.growth li a {color:var(--ember)!important}
+.growth>div:first-of-type span,.growth strong {color:var(--pearl)!important}
+.growth>div:first-of-type span:last-child,.growth p,.growth ul {color:#ddd7ce!important}
+.growth>div:nth-of-type(2) {background:#51463d!important}
+.growth>a {background:var(--ember)!important; border-color:var(--ember)!important; color:var(--ink)!important}
+.plan li svg {stroke:var(--rust)}
+.growth li svg {stroke:var(--ember)}
+@media(hover:hover) {
+  .plan:not(.growth)>a:hover{background:var(--ink)!important; color:white!important; filter:none}
+  .growth>a:hover {background:#ffa573!important; filter:none}
+}
+@media(max-width:1151px) { .plan{padding:24px!important} }
+@media(max-width:900px) {
+  .growth {order:-1}
+  .plan>div:first-of-type span:nth-child(2){font-size:54px!important}
+}
 /* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
 :focus-visible { outline:2px solid #C2571E; outline-offset:3px }
 form :focus-visible, header :focus-visible { outline-color:#A0431A }
@@ -189,14 +302,12 @@ summary:focus-visible { outline-offset:-3px }
 
 <section data-r="hero" style="position:relative;background:#F7F4EF;padding:84px 70px 64px;overflow:hidden" data-x="sec">
   <svg width="1440" height="620" viewBox="0 0 1440 620" fill="none" aria-hidden="true" style="position:absolute;left:0;top:0;opacity:.45;pointer-events:none"><g stroke="#E7E1D7" stroke-width="1" fill="none"><path d="M-60 120C160 60 300 170 520 110 740 50 900 160 1180 80 1320 40 1420 60 1500 40"></path><path d="M-60 180C160 120 300 230 520 170 740 110 900 220 1180 140 1320 100 1420 120 1500 100"></path></g></svg>
-  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center">
-    <p style="margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">Pricing</p>
-    <h1 style="margin:0;max-width:820px;font-size:clamp(38px,4vw,57px);line-height:1.05;font-weight:800;letter-spacing:-.035em;text-wrap:pretty">Simple plans. Room to grow.</h1>
-    <p style="margin:22px 0 0;max-width:640px;font-size:17.5px;line-height:1.55;color:#52525B;text-wrap:pretty">Choose the catalog size and capabilities your store needs. Start with a 14-day free trial.</p>
-    <p style="margin:12px 0 0;font-size:15px;color:#6B655E;text-wrap:pretty" data-m="copy">Billed monthly through Shopify · No card required to start</p>
+  <div class="pricing-title">
+    <div><p class="kicker">Pricing</p><h1>Simple plans.<br> <span>Room to grow.</span></h1></div>
+    <div><p style="margin:22px 0 0;max-width:640px;font-size:17.5px;line-height:1.55;color:#52525B;text-wrap:pretty">Choose the catalog size and capabilities your store needs. Start with a 14-day free trial.</p><p style="margin:12px 0 0;font-size:15px;color:#6B655E;text-wrap:pretty" data-m="copy">Billed monthly through Shopify · No card required to start</p></div>
   </div>
   <div data-r="cards" style="position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,auto);column-gap:20px;row-gap:0;margin-top:48px;align-items:stretch" data-g="3">
-    <div data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
+    <div class="plan" data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
       <h2 style="margin:0;font-size:29px;font-weight:700;letter-spacing:-.025em">Starter</h2>
       <div style="display:flex;align-items:baseline;gap:2px;margin-top:16px"><span style="font-size:27px;font-weight:600;align-self:flex-start;margin-top:8px">$</span><span style="font-size:56px;line-height:1;font-weight:800;letter-spacing:-.04em">49</span><span style="margin-left:7px;font-size:16px;color:#6B655E">/ month</span></div>
       <p style="margin:14px 0 0;font-size:15.5px;line-height:1.5;color:#52525B" data-m="copy">For a catalog finding its first channels.</p>
@@ -211,9 +322,9 @@ summary:focus-visible { outline-offset:-3px }
           <li style="display:flex;gap:12px;align-items:flex-start;color:#6B655E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9C1B6" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:2px"><path d="M5 12h14"></path></svg><span>Conversion intelligence</span></li>
         </ul>
       </div>
-      <a data-r="btn" href="#start-free-trial" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;border:1px solid #171514;color:#171514;background:transparent;align-self:end" data-m="tap">Start free trial</a>
+      <a data-r="btn" href="../help/#install" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;border:1px solid #171514;color:#171514;background:transparent;align-self:end" data-m="tap">How to start a trial</a>
     </div>
-    <div data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1.5px solid #C2571E;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
+    <div class="plan growth" data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1.5px solid #C2571E;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
       <h2 style="margin:0;font-size:29px;font-weight:700;letter-spacing:-.025em">Growth</h2>
       <div style="display:flex;align-items:baseline;gap:2px;margin-top:16px"><span style="font-size:27px;font-weight:600;align-self:flex-start;margin-top:8px">$</span><span style="font-size:56px;line-height:1;font-weight:800;letter-spacing:-.04em">149</span><span style="margin-left:7px;font-size:16px;color:#6B655E">/ month</span></div>
       <p style="margin:14px 0 0;font-size:15.5px;line-height:1.5;color:#52525B" data-m="copy">For established multi-channel operations.</p>
@@ -228,9 +339,9 @@ summary:focus-visible { outline-offset:-3px }
           <li style="display:flex;gap:12px;align-items:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4E7A57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M20 6 9 17l-5-5"></path></svg><span><a href="../platform/conversion-intelligence/" data-m="tap">Conversion intelligence</a></span></li>
         </ul>
       </div>
-      <a data-r="btn" href="#start-free-trial" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;background:#A84613;color:#fff;align-self:end" data-m="tap">Start free trial</a>
+      <a data-r="btn" href="../help/#install" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;background:#A84613;color:#fff;align-self:end" data-m="tap">How to start a trial</a>
     </div>
-    <div data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
+    <div class="plan" data-r="card" style="display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0;padding:32px 30px 30px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 10px 28px rgba(24,24,27,.06);box-sizing:border-box">
       <h2 style="margin:0;font-size:29px;font-weight:700;letter-spacing:-.025em">Scale</h2>
       <div style="display:flex;align-items:baseline;gap:2px;margin-top:16px"><span style="font-size:27px;font-weight:600;align-self:flex-start;margin-top:8px">$</span><span style="font-size:56px;line-height:1;font-weight:800;letter-spacing:-.04em">399</span><span style="margin-left:7px;font-size:16px;color:#6B655E">/ month</span></div>
       <p style="margin:14px 0 0;font-size:15.5px;line-height:1.5;color:#52525B" data-m="copy">For large catalogs that can't afford to wait.</p>
@@ -243,7 +354,7 @@ summary:focus-visible { outline-offset:-3px }
         </ul>
         <div style="margin:22px 0 0;padding:14px 16px;background:#F7F4EF;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy">Above 100,000 SKUs isn't a self-serve tier. <a href="../contact/" style="font-weight:600">Contact us</a> and we'll scope it with you.</div>
       </div>
-      <a data-r="btn" href="#start-free-trial" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;border:1px solid #171514;color:#171514;background:transparent;align-self:end" data-m="tap">Start free trial</a>
+      <a data-r="btn" href="../help/#install" style="display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:28px;padding:0 18px;border-radius:8px;font-size:16px;font-weight:600;box-sizing:border-box;border:1px solid #171514;color:#171514;background:transparent;align-self:end" data-m="tap">How to start a trial</a>
     </div>
   </div>
   <p style="position:relative;z-index:2;margin:22px 0 0;text-align:center;font-size:14.5px;color:#6B655E;text-wrap:pretty" data-m="copy">Price and conversion intelligence are included with Growth and Scale.</p>
@@ -286,7 +397,7 @@ summary:focus-visible { outline-offset:-3px }
 
 <section data-r="cta" style="position:relative;display:flex;align-items:center;min-height:480px;padding:0 100px;box-sizing:border-box;background:#0B0A09 url(../assets/scout-prefooter.webp) center bottom/cover no-repeat;overflow:hidden" data-x="sec">
   <svg width="1440" height="452" viewBox="0 0 1440 452" fill="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;pointer-events:none;opacity:.35;-webkit-mask-image:linear-gradient(90deg,#000 48%,transparent 66%);mask-image:linear-gradient(90deg,#000 48%,transparent 66%)"><g stroke="#6a2f18" stroke-width="1" fill="none"><path d="M-40 390C160 342 310 426 520 380 730 334 910 412 1110 366 1280 328 1380 350 1500 324"></path></g></svg>
-  <div data-r="cta-text" style="position:relative;z-index:2;flex:1;min-width:0;max-width:760px;padding:72px 0 64px"><p style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E2703A">Put Scout on watch</p><h2 style="margin:0;font-size:clamp(32px,3.2vw,46px);line-height:1.06;font-weight:800;letter-spacing:-.035em;color:#fff;text-wrap:pretty">Ready to put Scout on watch?</h2><p style="margin:20px 0 0;max-width:520px;font-size:17.5px;line-height:1.55;color:#B7B0A8;text-wrap:pretty">Connect your Shopify store and see the state of every feed, channel, and product from one place.</p><div style="display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px" data-x="btnrow"><a href="#start-free-trial" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:#FAF8F4;border:1px solid #FAF8F4;font-size:17px;font-weight:600;color:#171514" data-m="tap">Start your 14-day free trial</a><a href="../demo/" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:transparent;border:1px solid #46423E;font-size:17px;font-weight:600;color:#fff" data-m="tap">Book a demo</a></div><div style="display:flex;align-items:center;gap:12px;margin-top:28px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8A837B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z"></path></svg><span style="font-size:15.5px;color:#B7B0A8" data-m="copy">No card required. Scout never edits your Shopify products.</span></div></div>
+  <div data-r="cta-text" style="position:relative;z-index:2;flex:1;min-width:0;max-width:760px;padding:72px 0 64px"><p style="margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E2703A">Put Scout on watch</p><h2 style="margin:0;font-size:clamp(32px,3.2vw,46px);line-height:1.06;font-weight:800;letter-spacing:-.035em;color:#fff;text-wrap:pretty">Ready to put Scout on watch?</h2><p style="margin:20px 0 0;max-width:520px;font-size:17.5px;line-height:1.55;color:#B7B0A8;text-wrap:pretty">Connect your Shopify store and see the state of every feed, channel, and product from one place.</p><div style="display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px" data-x="btnrow"><a href="../help/#install" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:#FAF8F4;border:1px solid #FAF8F4;font-size:17px;font-weight:600;color:#171514" data-m="tap">How to start your 14-day trial</a><a href="../demo/" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;background:transparent;border:1px solid #46423E;font-size:17px;font-weight:600;color:#fff" data-m="tap">Book a demo</a></div><div style="display:flex;align-items:center;gap:12px;margin-top:28px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#8A837B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z"></path></svg><span style="font-size:15.5px;color:#B7B0A8" data-m="copy">No card required. Scout never edits your Shopify products.</span></div></div>
 </section>
 
 <footer style="position:relative;z-index:1;background:linear-gradient(180deg,#121110,#0c0c0c);border-top:1px solid #4a4540;overflow:hidden"><svg width="1440" height="430" viewBox="0 0 1440 430" fill="none" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;opacity:.2"><g stroke="#6a2f18" stroke-width="1" fill="none"><path d="M-40 390C160 342 310 426 520 380 730 334 910 412 1110 366 1280 328 1380 350 1500 324"></path><path d="M-40 410C160 362 310 446 520 400 730 354 910 432 1110 386 1280 348 1380 370 1500 344"></path><path d="M1300 -40C1370 48 1310 124 1370 210 1420 286 1370 344 1400 420"></path></g></svg><div data-r="foot-grid" style="position:relative;z-index:2;display:grid;grid-template-columns:300px repeat(4,1fr);gap:30px;padding:48px 70px 0" data-x="foot-grid"><div data-r="foot-brand" data-x="foot-brand"><img loading="lazy" decoding="async" src="../assets/img-03-light.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;width:255px;height:63px;object-fit:contain"><p style="margin:18px 0 0;max-width:270px;font-size:15.5px;line-height:1.55;color:#A8A29A" data-m="copy">Product-feed management and commerce intelligence for Shopify merchants.</p><p style="margin:18px 0 0;font-size:15.5px;color:#D2CCC5" data-m="copy">One catalog. Every destination.</p></div><nav aria-label="Platform"><h2 style="margin:8px 0 18px;font-size:15px;font-weight:700;color:#FAF8F4">Platform</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px"><li><a href="../platform/feed-management/" style="font-size:14.5px;color:#A8A29A">Feed Management</a></li><li><a href="../platform/diagnostics/" style="font-size:14.5px;color:#A8A29A">Diagnostics</a></li><li><a href="../platform/rules-engine/" style="font-size:14.5px;color:#A8A29A">Rules Engine</a></li><li><a href="../platform/price-intelligence/" style="font-size:14.5px;color:#A8A29A">Price Intelligence</a></li><li><a href="../platform/conversion-intelligence/" style="font-size:14.5px;color:#A8A29A">Conversion Intelligence</a></li></ul></nav><nav aria-label="Channels"><h2 style="margin:8px 0 18px;font-size:15px;font-weight:700;color:#FAF8F4">Channels</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px"><li><a href="../channels/google-shopping/" style="font-size:14.5px;color:#A8A29A">Google Shopping</a></li><li><a href="../channels/meta/" style="font-size:14.5px;color:#A8A29A">Meta</a></li><li><a href="../channels/amazon/" style="font-size:14.5px;color:#A8A29A">Amazon</a></li><li><a href="../channels/walmart/" style="font-size:14.5px;color:#A8A29A">Walmart</a></li><li><a href="../channels/" style="font-size:14.5px;color:#A8A29A">View all channels</a></li></ul></nav><nav aria-label="Resources"><h2 style="margin:8px 0 18px;font-size:15px;font-weight:700;color:#FAF8F4">Resources</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px"><li><a href="../help/#first-sync" style="font-size:14.5px;color:#A8A29A">Documentation</a></li><li><a href="../help/" style="font-size:14.5px;color:#A8A29A">Help Center</a></li><li><a href="../contact/" style="font-size:14.5px;color:#A8A29A">Contact</a></li><li><a href="../security/" style="font-size:14.5px;color:#A8A29A">Security &amp; Trust</a></li></ul></nav><nav aria-label="Legal"><h2 style="margin:8px 0 18px;font-size:15px;font-weight:700;color:#FAF8F4">Legal</h2><ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px"><li><a href="../legal/privacy/" style="font-size:14.5px;color:#A8A29A">Privacy Policy</a></li><li><a href="../legal/terms/" style="font-size:14.5px;color:#A8A29A">Terms of Service</a></li><li><a href="../legal/gdpr/" style="font-size:14.5px;color:#A8A29A">GDPR &amp; Data Rights</a></li><li><a href="../legal/cookies/" style="font-size:14.5px;color:#A8A29A">Cookie Preferences</a></li></ul></nav></div><div data-r="foot-rule" style="position:relative;z-index:2;margin:40px 70px 0;height:1px;background:#332e2a" data-x="foot-rule"></div><div data-r="foot-bar" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 70px 30px" data-x="foot-bar"><p style="margin:0;font-size:14px;color:#8A857F" data-m="copy">© 2026 Meerkat Scout. All rights reserved.</p><div style="display:flex;align-items:center;gap:20px;font-size:14px"><a href="../legal/privacy/" style="color:#A8A29A">Privacy</a><span style="color:#8A857F">•</span><a href="../legal/terms/" style="color:#A8A29A">Terms</a><span style="color:#8A857F">•</span><a href="../contact/" style="color:#A8A29A">Contact</a><span style="color:#8A857F">•</span><span style="display:inline-flex;align-items:center;gap:8px;color:#A8A29A"><span aria-hidden="true">◎</span>English</span></div></div></footer>
