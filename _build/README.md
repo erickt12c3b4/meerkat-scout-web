@@ -1,6 +1,6 @@
 # `_build/` — the responsive layer's source
 
-**Where the live site comes from.** `meerkatscout.com` is served by GitHub Pages straight from the files on this
+**Where the live site comes from.** `meerkatscout.com` is served by GitHub Pages straight from the files on the
 `static-site` branch (legacy Pages build: no Actions workflow, no build step; Jekyll copies the HTML through
 untouched and skips folders starting with `_`, so nothing in here is published).
 
@@ -22,12 +22,16 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 
 | File | What it is |
 |---|---|
-| `responsive.mjs` | The build step. Re-derives the `data-g` grid hooks, sets the `data-m` mobile hooks, inlines the CSS + JS below. Hooks are attributes only; it never touches the design's inline styles, so desktop (≥1152px) is unchanged. |
+| `responsive.mjs` | The build step. Re-derives the `data-g` grid hooks, sets the `data-m` mobile hooks, inlines the CSS + JS below. Hooks are attributes only. CSS from this folder also styles desktop layouts. |
+| `field-guide.css` | Site-wide color, type and navigation styles. Loaded first. |
+| `plans.css` | Shared plan cards on home and pricing. |
+| `platform.css`, `channels.css` | Styles shared by pages in each directory. |
+| `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css` | Page-specific additions, appended to `rwd-pages.css` for that page only (`demo`, `contact`, `pricing`, `platform-price-intelligence`, `platform-rules-engine`). |
-| `home-responsive.css` | Responsive CSS for the homepage (its hooks are `data-r`, set by the original export). |
+| `home-responsive.css` | Responsive CSS for the homepage (includes the original `data-r` hooks and the new hero, catalog and workspace layouts). |
 | `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
-| `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle. |
+| `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle, and the initial state of the contents disclosure on narrow screens. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
 
 `responsive.mjs` only rewrites `index.html` files; it never touches `robots.txt` or `sitemap.xml` at the root. Those

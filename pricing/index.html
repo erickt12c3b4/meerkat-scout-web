@@ -295,12 +295,12 @@ footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
   .growth {order:-1}
   .plan>div:first-of-type span:nth-child(2){font-size:54px!important}
 }
-/* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
-:focus-visible { outline:2px solid #C2571E; outline-offset:3px }
-form :focus-visible, header :focus-visible { outline-color:#A0431A }
-:is([data-x=cta], [data-r=cta], footer:not([data-x=foot-compact])) :focus-visible { outline-color:#E2703A }
-summary:focus-visible { outline-offset:-3px }
-
+/* Use a contrasting ring over both the ink stage and the pale reading surface. */
+:focus-visible {outline:3px solid #b64910!important; outline-offset:3px}
+:is(.lookout,.growth,[data-r=diag],[data-r=conv],.form-more,[data-x=cta],[data-r=cta],footer:not([data-x=foot-compact])) :focus-visible,
+.contents summary:focus-visible {outline-color:#ffa573!important}
+summary:focus-visible {outline-offset:-4px}
+:where(a,button,summary,input,textarea,select) {scroll-margin-block:96px 20px}
 @media (hover:hover) and (pointer:fine) {
   a, button { transition:color .15s ease, background-color .15s ease, border-color .15s ease, filter .15s ease }
   header nav a:hover { color:#A0431A !important; filter:none }
@@ -318,12 +318,6 @@ summary:focus-visible { outline-offset:-3px }
   *, *::before, *::after { animation:none !important; transition:none !important }
 }
 
-/* Use a contrasting ring over both the ink stage and the pale reading surface. */
-:focus-visible {outline:3px solid #b64910!important; outline-offset:3px}
-:is(.lookout,.growth,[data-r=diag],[data-r=conv],.form-more,.contents summary,[data-x=cta],[data-r=cta],footer:not([data-x=foot-compact])) :focus-visible,
-.contents summary:focus-visible {outline-color:#ffa573!important}
-summary:focus-visible {outline-offset:-4px}
-:where(a,button,summary,input,textarea,select) {scroll-margin-block:96px 20px}
 @media(hover:hover) and (pointer:fine) {
   .opening-actions a+a:hover {text-decoration-color:var(--ember); color:var(--ember); filter:none}
   .opening-actions a:first-child:hover, header>div>a:last-of-type:hover {background:#8b350f!important; filter:none}

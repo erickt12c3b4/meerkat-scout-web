@@ -5,9 +5,9 @@
 //   2. sets [data-m] hooks the mobile rules key on — body copy, standalone tap targets, splittable flex rows,
 //      data tables — from the page structure (all pages);
 //   3. inlines the responsive CSS + runtime:
-//        <style id="ms-responsive">  ← home-responsive.css or rwd-pages.css + pages/<slug>.css, then interaction.css
+//        <style id="ms-responsive">  ← shared styles, home or sub-page layout, route-specific CSS, interactions
 //        responsive runtime <script> ← rwd-home.js (homepage) | rwd.js (sub-pages)
-// Hooks are attributes only; the design's inline styles are never touched, so desktop (≥1152px) is unchanged.
+// Hooks are attributes only. The generated style layer also includes desktop layouts.
 // Run: node _build/responsive.mjs          rewrite pages that differ
 //      node _build/responsive.mjs --check  exit 1 if any page is out of date
 import fs from 'node:fs';
