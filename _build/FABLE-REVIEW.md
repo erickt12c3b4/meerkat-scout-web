@@ -79,7 +79,7 @@ Every "Start free trial", "Start your 14-day free trial" and "Sign in" link on t
 ### What changed, and why
 
 **All 26 pages**
-- The three original labels are back: "Sign in", "Start free trial", "Start your 14-day free trial". Counts match the live site (52, 7 and 21) before the new header buttons are added.
+- The three original labels are back everywhere Astra changed them: "Sign in" (52 links), "Start free trial" and "Start your 14-day free trial". No "How to…" button is left on the site.
 - Header actions run in order of commitment: Sign in, Book a demo (outlined), Start free trial (solid rust). The trial is now one click from every page, including help, security and legal.
 - "Platform" opens a menu of the five platform pages on hover and on keyboard focus. Its own link still goes to the homepage, where it now lands on a platform index.
 - The phone and tablet menu lists the five platform pages under Platform and ends with both actions. On phones the header button is the trial.
@@ -170,14 +170,14 @@ No wording changed on the channel directory, the five platform pages, help, secu
 
 - **Every trial button now goes to `START_URL`.** On `astra-bold`, the closing "Start your 14-day free trial" on 19 sub-pages, the hero "Start free trial" on three platform pages and "Or start a 14-day free trial now" on the demo page went to `/pricing/`. They now go where the home and pricing buttons go, so the one-line switch to the App Store covers all of them. If you would rather keep the pricing detour, remove `data-cta` from those links and set their `href` back to `pricing/`.
 - **Home, Scale:** was `/demo/` ("Talk to sales"), now `START_URL`.
-- **Home anchors:** `#platform` is the new platform index. "How Scout works" is now `#how`. Nothing else on the site linked to it by its old id except the header's Platform link, which is the reason for the change.
+- **Home anchors:** `#platform` now lands on the platform index, and "How Scout works" became `#how`. The only links to `#platform` are the Platform links in the header and the phone menu.
 - **Sign in** uses the same constant, because Scout opens inside the Shopify admin and has no login page of its own. `CTA_LINKS` in `site.mjs` has a separate `signin` entry if that ever changes.
 
 ### Checks run on the finished branch
 
 - `node _build/responsive.mjs --check`: 26 pages, 0 out of date.
 - The repo's own audit (`_build/qa/audit.mjs` logic, run in Chrome), all 26 pages on iPhone 12 (390px), iPhone SE (375px), Galaxy S8 (360px), iPad (768px) and 1440px desktop, 130 runs: no horizontal scroll, nothing past the viewport edge, no clipped or overlapping text, no tap target under 44px, no form field under 16px, and the menu opens and closes on every page. The only hits are the same 25 mono kicker labels under 16px that `astra-bold` has (home, security, three legal pages). I did not add any.
-- axe-core, WCAG 2.0 A/AA and 2.1 AA rules, all 26 pages at 1440px and 390px: no violations. Text over gradients, which axe cannot score, was checked by hand: the lowest new pairing is the ledger's type label at 5.5:1.
+- axe-core, WCAG 2.0 A/AA and 2.1 AA rules, all 26 pages at 1440px and 390px: no violations. Text over gradients, which axe cannot score, was checked by hand: the lowest new pairing is the ledger's type label at 5.4:1.
 - Keyboard: the Platform menu opens on focus and its links take the visible focus ring. With `prefers-reduced-motion` set, no element transitions or animates.
 - 1,805 internal links, image sources and anchors: all resolve.
 - Every number in every page body compared with `astra-bold`: the only difference is "14-day" appearing once more on home and once more on pricing. The 24 fitted sample mockups are text-identical and every "Sample workspace" label is still in place.
