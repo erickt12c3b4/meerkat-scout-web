@@ -394,8 +394,9 @@ footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
   .catalog-view .channel-stack {display:none}
 }
 /* Reserve space for the last SKU when a fractional zoom rounds up the data rows. */
-[data-r=diag-mock] {height:886px!important}
+[data-r=diag-mock] {height:928px!important}
 [data-r=plans]>.plan>p:first-of-type {flex:1; display:grid; align-items:center}
+[data-r=diag-mock] [style*="text-overflow:ellipsis"] {white-space:normal!important; line-height:1.25}
 /* Shared plan hierarchy for the short and full comparison. */
 .plan {
   position:relative; padding:32px!important; margin-top:0!important; border:1px solid var(--rule)!important;
