@@ -142,18 +142,7 @@
 .signals>div:nth-child(2){left:14px!important;top:190px!important}
 .signals>div:last-child {left:auto!important;right:-12px;top:315px!important}
 .lookout-art .workspace-label {margin:16px auto 0; color:#d7c9bd}
-.catalog-story {background:var(--pearl);padding:0 var(--gutter) 78px}
-.destinations {display:flex; justify-content:space-between; align-items:center; padding-block:44px; border-bottom:1px solid var(--rule)}
-.destinations h2 {margin:0; font-size:38px; line-height:1.1; letter-spacing:-.05em; font-weight:670}
-.destinations h2 span,[data-r=price-text] h2 span {color:var(--rust)}
-.destinations [data-r=catalog-row]{flex-wrap:wrap; margin:0!important;padding:0!important;width:auto!important}
-.catalog-view {display:grid; grid-template-columns:780px 164px; width:fit-content; max-width:100%; margin:46px auto 0; gap:24px; align-items:center}
-.catalog-view .workspace-label {grid-column:1/-1}
-.dashboard {min-width:0}
-[data-r=hero-dash],[data-r=hero-chips] {position:relative!important; inset:auto!important; transform:none!important}
-[data-r=hero-dash]{height:auto!important; min-height:330px; margin:auto}
-[data-r=hero-chips]>div {width:auto!important; height:56px!important}
-[data-r=catalog-card] {grid-column:1/-1; margin:0!important; width:auto!important}
+[data-r=price-text] h2 span {color:var(--rust)}
 [data-r=diag],[data-r=price],[data-r=conv-row] {
   display:grid!important; grid-template-columns:minmax(0,1fr) 744px; align-items:center!important;
   padding:98px var(--gutter)!important; gap:70px!important; min-height:0!important;
@@ -186,11 +175,6 @@
   .lookout {grid-template-columns:1fr; gap:44px; padding-block:64px 44px}
   #opening {font-size:min(10.6vw,82px)}
   .lookout-art {min-width:0}
-  .destinations {flex-direction:column;gap:26px}
-  .catalog-view {display:flex; flex-direction:column; width:780px; margin-top:32px}
-  .dashboard, .channel-stack {width:100%}
-  [data-r=hero-chips] {flex-direction:row!important; flex-wrap:wrap; justify-content:center}
-  [data-r=hero-chips]>div {height:44px!important}
   [data-r=root] :is([data-r=diag],[data-r=price],[data-r=conv-row]) {grid-template-columns:minmax(0,1fr); padding:72px var(--gutter)!important; gap:44px!important}
   [data-r=price] .feature-view {grid-row:auto}
   [data-r=root] [data-r=conv-mock] {width:914px!important;box-sizing:border-box}
@@ -206,28 +190,9 @@
   .opening-actions a {font-size:15px; height:50px; gap:12px}
   .opening-actions a:first-child {padding:0 17px}
   .lookout-art .workspace-label {margin-top:22px}
-  .destinations {align-items:start; padding-block:34px}
-  .destinations h2 {font-size:36px; text-wrap:balance}
-  .destinations [data-r=catalog-row]{justify-content:start!important; gap:16px 22px!important}
-  .destinations [data-r=catalog-row]>span {padding:0!important}
-  [data-r=hero-chips] {gap:6px!important}
-  [data-r=hero-chips]>div {padding:0 8px!important; gap:6px!important}
-  .catalog-story {padding-bottom:52px}
   [data-r=root] :is([data-r=diag],[data-r=price],[data-r=conv-row]) {padding-block:56px!important;gap:32px!important}
 }
 
-/* Keep the toolbar readable when it leaves the desktop dashboard grid. */
-@media(max-width:1151px){
-  [data-r=catalog-card] {align-self:stretch; flex-wrap:wrap}
-  [data-r=catalog-card]>span:last-child {flex-wrap:wrap; min-width:0; flex:1 0 min(100%,420px)}
-  [data-r=catalog-card]>span:last-child>span:nth-child(2) {flex:1; min-width:158px; box-sizing:border-box}
-  .destinations [data-r=catalog-row]>span:nth-child(even){display:none}
-}
-@media(max-width:600px){
-  [data-r=catalog-card] {padding:18px!important; row-gap:14px!important}
-  [data-r=catalog-card]>span:last-child {justify-content:space-between}
-  [data-r=catalog-card]>span:last-child>span:nth-child(2){order:-1; flex-basis:100%}
-}
 [data-r=how] {padding-block:84px!important; background:#fffdf9!important}
 [data-r=how-head]>p:first-child,[data-r=pricing-wrap]>p:first-child,[data-r=chan-panel]>p:first-child{
   font:600 12px/1.5 var(--mono)!important; letter-spacing:.09em!important; margin-bottom:0!important;
@@ -269,10 +234,119 @@
   [data-r=how-card] h3 {font-size:17px!important}
   [data-r=chan-panel] h2 {font-size:38px!important}
 }
-@media(max-width:1151px){
-  .catalog-view .channel-stack {display:none}
-}
 /* Reserve space for the last SKU when a fractional zoom rounds up the data rows. */
 [data-r=diag-mock] {height:928px!important}
 [data-r=plans]>.plan>p:first-of-type {flex:1; display:grid; align-items:center}
 [data-r=diag-mock] [style*="text-overflow:ellipsis"] {white-space:normal!important; line-height:1.25}
+
+/* ---- Evidence first ----------------------------------------------------------------------------------------------
+   The hero asks for the trial and states its terms. The product view straddles the hero's lower edge at reading
+   size; the ten destinations follow as a ledger; the platform index gives the header's "Platform" link a place
+   to land. --bridge is how far the product view rises into the hero. */
+:root {--bridge:264px}
+.lookout {padding-bottom:calc(58px + var(--bridge))}
+.opening-actions a:first-child {padding:0 28px}
+.opening-actions a+a {gap:10px}
+.catalog-story {display:flow-root; position:relative; background:var(--pearl); padding:0 var(--gutter) 92px}
+.catalog-view {position:relative; z-index:2; display:grid; justify-items:center; margin:calc(-1 * var(--bridge)) 0 0}
+.dashboard {min-width:0; max-width:100%}
+[data-r=hero-dash] {
+  position:relative!important; inset:auto!important; transform:none!important; height:auto!important; min-height:330px;
+  margin:0 auto; border-color:#d9d0c4!important;
+  box-shadow:0 0 0 6px #8f827624, 0 30px 60px -16px #17151466!important;
+}
+@media(min-width:1152px){ [data-r=hero-dash] {zoom:1.5} }
+.catalog-view .workspace-label {margin-top:26px}
+.destinations {padding-top:88px}
+.destinations-head {
+  display:flex; align-items:end; justify-content:space-between; gap:24px; padding-bottom:28px;
+  border-bottom:2px solid var(--ink);
+}
+.destinations h2 {margin:0; font-size:60px; line-height:1.01; letter-spacing:-.055em; font-weight:690; text-wrap:balance}
+.destinations h2 span {color:var(--rust)}
+.destinations-head a, .part-go {color:var(--rust)}
+.destinations-head a {
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; flex:none;
+  font-size:16px; font-weight:600; letter-spacing:-.01em; text-decoration:none;
+}
+.ledger {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:0; padding:0; list-style:none}
+.ledger li {border-bottom:1px solid var(--rule)}
+.ledger li:not(:nth-child(5n+1)) {border-left:1px solid var(--rule)}
+.ledger a {
+  display:grid!important; grid-template-columns:40px minmax(0,1fr); column-gap:14px; align-content:center;
+  min-height:98px; padding:0 20px; color:var(--ink); text-decoration:none;
+}
+.ledger li:nth-child(5n+1) a {padding-left:2px}
+.ledger .mark {
+  grid-row:1/3; align-self:center; display:grid; place-items:center; width:40px; height:40px;
+  border:1px solid var(--rule); border-radius:10px; background:#fff;
+}
+.ledger .mark>svg {width:20px; height:20px}
+.ledger .mark>span {zoom:.96}
+.ledger .name {align-self:end; font-size:17px; font-weight:620; letter-spacing:-.025em; line-height:1.25}
+.ledger .kind {align-self:start; font:500 12px/1.7 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#6b6259}
+.platform-index {background:#fffdf9; padding:88px var(--gutter) 0; scroll-margin-top:80px}
+.platform-index .kicker {margin:0 0 26px}
+.parts {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:0; padding:0; list-style:none;
+  counter-reset:part; border-top:2px solid var(--ink);
+}
+.parts li {counter-increment:part; border-bottom:1px solid var(--rule)}
+.parts li+li {border-left:1px solid var(--rule)}
+.parts a {
+  display:grid!important; grid-template-rows:auto auto 1fr auto; row-gap:12px; height:100%; min-height:214px;
+  box-sizing:border-box; padding:22px 20px 18px; color:var(--ink); text-decoration:none;
+}
+.parts li:first-child a {padding-left:2px}
+.parts a::before {content:"0" counter(part); font:600 12px/1 var(--mono); letter-spacing:.08em; color:var(--rust)}
+.part-name {font-size:23px; font-weight:650; letter-spacing:-.04em; line-height:1.08}
+.part-line {font-size:16px; line-height:1.45; color:#5b534c; text-wrap:pretty}
+.part-go {align-self:end; font-size:20px; line-height:1}
+[data-r=how-card] h3 span {display:block; margin-top:3px; font-weight:500; color:#5b534c}
+@media(max-width:1151px){
+  :root {--bridge:150px}
+  .lookout {padding-bottom:calc(36px + var(--bridge))}
+  .destinations {padding-top:64px}
+  .destinations h2 {font-size:clamp(38px,7.2vw,56px)}
+  .ledger {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ledger li:not(:nth-child(5n+1)) {border-left:0}
+  .ledger li:nth-child(even) {border-left:1px solid var(--rule)}
+  .ledger li:nth-child(5n+1) a {padding-left:20px}
+  .ledger li:nth-child(odd) a {padding-left:2px}
+  .ledger a {min-height:84px}
+  .platform-index {padding-top:64px}
+  .parts {grid-template-columns:minmax(0,1fr)}
+  .parts li+li {border-left:0}
+  .parts a, .parts li:first-child a {
+    grid-template-columns:48px minmax(0,1fr) auto; grid-template-rows:auto auto; gap:4px 0;
+    min-height:0; padding:20px 2px;
+  }
+  .parts a::before {grid-row:1/3; padding-top:7px}
+  .part-name, .part-line {grid-column:2}
+  .part-go {grid-column:3; grid-row:1/3; align-self:center; padding-left:16px}
+}
+@media(max-width:767px){
+  :root {--bridge:58px}
+  .lookout {padding-bottom:calc(30px + var(--bridge))}
+  .terms {margin-top:22px}
+  .catalog-story {padding-bottom:56px}
+  .catalog-view .workspace-label {margin-top:18px}
+  [data-r=hero-dash] {box-shadow:0 0 0 6px #8f827624, 0 26px 44px -14px #17151466!important}
+  .destinations {padding-top:44px}
+  .destinations-head {align-items:start; flex-direction:column; gap:6px; padding-bottom:16px}
+  .destinations h2 {font-size:36px}
+  .ledger a {grid-template-columns:34px minmax(0,1fr); column-gap:10px; min-height:76px; padding:8px 8px 8px 12px}
+  .ledger li:nth-child(5n+1) a {padding-left:12px}
+  .ledger li:nth-child(odd) a {padding-left:0}
+  .ledger .mark {width:34px; height:34px; border-radius:9px}
+  .ledger .name {font-size:16px}
+  .ledger .kind {letter-spacing:.03em}
+  .platform-index {padding-top:52px}
+  .part-name {font-size:21px}
+}
+/* Ticks in the copy use the brand's own accent; green stays inside the product samples, where it means "healthy". */
+:is([data-r=price-text],[data-r=conv-text]) span[style*="background:#4E7A57"] {background:transparent!important; box-shadow:inset 0 0 0 1.6px var(--rust)}
+:is([data-r=price-text],[data-r=conv-text]) span[style*="background:#4E7A57"] svg {stroke:var(--rust)}
+[data-r=conv-text] span[style*="background:#4E7A57"] {box-shadow:inset 0 0 0 1.6px var(--ember)}
+[data-r=conv-text] span[style*="background:#4E7A57"] svg {stroke:var(--ember)}
+[data-r=plan-chips] svg {stroke:var(--rust)}

@@ -118,7 +118,7 @@ header nav .nav-panel a {
   counter-increment:part; display:flex; gap:14px; min-height:44px; padding:0 14px; border-radius:8px;
   color:var(--ink); font-size:15px; font-weight:500; white-space:nowrap; box-shadow:none;
 }
-.nav-panel a::before {content:"0" counter(part); font:500 11px/1 var(--mono); letter-spacing:.06em; color:var(--rust)}
+.nav-panel a::before {content:"0" counter(part); font:500 12px/1 var(--mono); letter-spacing:.06em; color:var(--rust)}
 .nav-panel a:hover, .nav-panel a:focus-visible {background:#f3ede4}
 header nav .nav-panel a[aria-current] {font-weight:650}
 header [data-hdr] {box-sizing:border-box; border-radius:8px!important; white-space:nowrap}
@@ -143,6 +143,23 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   font-size:16px; font-weight:600; text-align:center; color:var(--ink); box-shadow:inset 0 0 0 1px #17151440;
 }
 #ms-menu .menu-actions a[data-cta] {background:var(--rust); color:#fff; box-shadow:none}
+
+/* ---- Terms: the checkable facts, set as one line wherever a button asks for commitment ---------------------------
+   Body size on purpose: these are what a buyer checks before clicking. On ink by default (home hero); .terms-light
+   is the ruled version for pearl pages. Stacks on phones. */
+.terms {
+  display:flex; flex-wrap:wrap; gap:4px 0; margin:28px 0 0; padding:0; list-style:none;
+  font-size:16px; line-height:1.5; font-weight:500; letter-spacing:-.01em; color:#d7d0c7;
+}
+.terms li {display:flex; align-items:center}
+.terms li+li::before {content:""; width:4px; height:4px; margin:0 14px; border-radius:50%; background:var(--ember)}
+.terms-light {padding:16px 0; border-block:1px solid var(--rule); color:#3f3832}
+.terms-light li+li::before {background:var(--rust)}
+@media(max-width:767px){
+  .terms {display:grid; gap:4px}
+  .terms li::before, .terms li+li::before {content:""; width:5px; height:5px; margin:0 12px 0 0; border-radius:50%; background:var(--ember)}
+  .terms-light li::before, .terms-light li+li::before {background:var(--rust)}
+}
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
    [data-x=…] chrome (header/menu/footer/CTA) and layout roles from the export, [data-g=…] grids classified by track
    shape, [data-fit=W] fixed-width mockups that zoom to fit (rwd.js), [data-x=mascot] absolutely-positioned mascots,

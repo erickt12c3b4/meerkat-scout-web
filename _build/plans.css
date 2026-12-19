@@ -25,6 +25,5 @@
 }
 @media(max-width:1151px) { .plan{padding:24px!important} }
 @media(max-width:900px) {
-  .growth {order:-1}
   .plan>div:first-of-type span:nth-child(2){font-size:54px!important}
 }
