@@ -23,9 +23,10 @@ summary:focus-visible {outline-offset:-4px}
 
 @media(hover:hover) and (pointer:fine) {
   .opening-actions a+a:hover {text-decoration-color:var(--ember); color:var(--ember); filter:none}
-  .opening-actions a:first-child:hover, header [data-hdr=trial]:hover, #ms-menu .menu-actions a[data-cta]:hover {background:#8b350f!important; filter:none}
+  .opening-actions a:first-child:hover, .hero-actions a:first-child:hover, header [data-hdr=trial]:hover, #ms-menu .menu-actions a[data-cta]:hover {background:#8b350f!important; filter:none}
   header [data-hdr=demo]:hover {background:#1715140a!important; box-shadow:inset 0 0 0 1px #17151466!important; filter:none}
-  :is(.opening-actions a:first-child,.plan>a,form button[type=submit],header [data-hdr=trial]):hover {box-shadow:0 5px 15px #44210d24}
+  :is(.opening-actions a:first-child,.hero-actions a:first-child,.plan>a,form button[type=submit],header [data-hdr=trial]):hover {box-shadow:0 5px 15px #44210d24}
+  .hero-actions a+a:hover {color:var(--rust); text-decoration-color:var(--rust); filter:none}
   :is(.channel-links, .related, .briefs) a:hover {border-color:var(--rust)!important}
   :is(.ledger,.parts) a:hover {background:#fffdf9}
   .platform-index .parts a:hover {background:#f7f1e8}
@@ -34,10 +35,10 @@ summary:focus-visible {outline-offset:-4px}
   :is(.growth,.lookout,[data-r=diag],[data-r=conv]) a:hover {filter:brightness(1.1)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  :is(.opening-actions,.destinations-head,.parts) a span[aria-hidden], .briefs a, .channel-links a, .related a, a>svg:last-child {
+  :is(.opening-actions,.hero-actions,.destinations-head,.parts) a span[aria-hidden], .briefs a, .channel-links a, .related a, a>svg:last-child {
     display:inline-block;
     transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   }
-  :is(.opening-actions,.destinations-head,.parts) a:hover span[aria-hidden], :is([data-r=diag-text],[data-r=conv-text],[data-r=price-text],[data-r=chan-panel])>a:hover svg {transform:translateX(4px)}
+  :is(.opening-actions,.hero-actions,.destinations-head,.parts) a:hover span[aria-hidden], :is([data-r=diag-text],[data-r=conv-text],[data-r=price-text],[data-r=chan-panel])>a:hover svg {transform:translateX(4px)}
   :is(.channel-links,.related,.briefs) a:hover {transform:translateY(-3px)}
 }
