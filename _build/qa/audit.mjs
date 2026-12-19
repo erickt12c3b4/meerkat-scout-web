@@ -9,11 +9,8 @@ const base = args[0].replace(/\/?$/, '/');
 const out = args[1];
 const opt = Object.fromEntries(args.slice(2).map(a => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]));
 
-export const PAGES = ['', 'pricing/', 'demo/', 'contact/', 'help/', 'security/', 'channels/',
-  'channels/google-shopping/', 'channels/google-ads/', 'channels/bing/', 'channels/meta/', 'channels/tiktok/',
-  'channels/pinterest/', 'channels/snapchat/', 'channels/amazon/', 'channels/walmart/', 'channels/ebay/',
-  'platform/feed-management/', 'platform/diagnostics/', 'platform/rules-engine/', 'platform/price-intelligence/',
-  'platform/conversion-intelligence/', 'legal/privacy/', 'legal/terms/', 'legal/gdpr/', 'legal/cookies/'];
+import { PAGES } from './audit-pages.mjs';
+export { PAGES };
 const strip = ({ defaultBrowserType, ...d }) => d;
 const DEVICES = {
   iphone12: strip(devices['iPhone 12']),

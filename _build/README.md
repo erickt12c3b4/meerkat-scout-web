@@ -13,7 +13,8 @@ the source of truth for content**.
 
 The one generated part that lives here is the **responsive layer**: every page carries an inlined
 `<style id="ms-responsive">`, a responsive runtime `<script>`, and hook attributes (`data-g`, `data-m`). Those come
-from this folder. Edit the files here, never inside an `index.html`, then regenerate:
+from this folder. The build also owns the `href` of every `data-cta` link (see `site.mjs`); a hand-edited one is
+put back on the next run and fails `--check`. Edit the files here, never inside an `index.html`, then regenerate:
 
 ```bash
 node _build/responsive.mjs          # rewrite the pages that are out of date
@@ -22,7 +23,8 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 
 | File | What it is |
 |---|---|
-| `responsive.mjs` | The build step. Re-derives the `data-g` grid hooks, sets the `data-m` mobile hooks, inlines the CSS + JS below. Hooks are attributes only. CSS from this folder also styles desktop layouts. |
+| `responsive.mjs` | The build step. Re-derives the `data-g` grid hooks, sets the `data-m` mobile hooks, inlines the CSS + JS below, and points every `data-cta` link at the address in `site.mjs`. Hooks are attributes only. CSS from this folder also styles desktop layouts. |
+| `site.mjs` | **The one place the trial and sign-in buttons get their link** (`START_URL`). Every "Start free trial", "Start your 14-day free trial" and "Sign in" link carries `data-cta="trial"` or `data-cta="signin"`; the build writes their `href`. To switch to the Shopify App Store listing, change that one line and regenerate. |
 | `field-guide.css` | Site-wide color, type and navigation styles. Loaded first. |
 | `plans.css` | Shared plan cards on home and pricing. |
 | `platform.css`, `channels.css` | Styles shared by pages in each directory. |
@@ -33,6 +35,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
 | `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle, and the initial state of the contents disclosure on narrow screens. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
+| `qa/shots.mjs` | Review screenshots only: every page, full length, at 1440px and on an iPhone 12, as `<out>/desktop/<page>.png` and `<out>/iphone/<page>.png`. `qa/audit-pages.mjs` is the page list both scripts share. |
 
 `responsive.mjs` only rewrites `index.html` files; it never touches `robots.txt` or `sitemap.xml` at the root. Those
 are hand-maintained: `sitemap.xml` lists every page by its `<link rel="canonical">` URL, so add new pages to it and
@@ -52,6 +55,7 @@ around (an `else` attached to the wrong `if`, which tagged almost every grid `da
 mkdir -p /tmp/qa && cd /tmp/qa && npm i playwright@1.63 && npx playwright install webkit
 python3 -m http.server 3300 --directory ~/meerkat-site-new &   # serve the branch
 node ~/meerkat-site-new/_build/qa/audit.mjs http://127.0.0.1:3300/ /tmp/qa/shots   # add --no-shots to skip screenshots
+node ~/meerkat-site-new/_build/qa/shots.mjs http://127.0.0.1:3300/ /tmp/qa/review  # desktop/ and iphone/ review shots
 ```
 
 On the WSL dev box WebKit needs extra system libraries and there is no sudo. Unpack the `.deb`s with `dpkg-deb -x`

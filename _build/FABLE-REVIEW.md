@@ -63,3 +63,132 @@ Scout's defining trait is that it never shows a number it can't stand behind. Th
 - **Give "Platform" a destination.** A menu of the five platform pages in the header, and the loop on the homepage where the anchor lands.
 - **Facts as a strip.** The checkable terms (14-day free trial, no card required, billed through Shopify, read-only access) appear as one mono line wherever a button asks for commitment. No new claims, only the ones already on the site, placed where the decision is made.
 - **Keep everything else.** The sub-page system, the art, the samples and their data, the type and the palette are Astra's and the brand's, and they stay.
+
+---
+
+## Part 2 — What I built
+
+Branch `fable-enhance`, on top of `astra-bold` at `5f5076c`. Palette, fonts, logo, mascot art and every sample value are as Astra left them. No image, font, library or asset was added. `sitemap.xml` and `robots.txt` are untouched.
+
+### Where the one trial and sign-in link lives
+
+**`_build/site.mjs`, the line `export const START_URL = 'help/#install';`**
+
+Every "Start free trial", "Start your 14-day free trial" and "Sign in" link on the 26 pages carries `data-cta="trial"` or `data-cta="signin"`. `node _build/responsive.mjs` writes their `href` from that constant, relative to each page. When the Shopify App Store listing is live, change that one line to the listing's `https://` address and run the build. `--check` fails if any of those links is edited by hand.
+
+### What changed, and why
+
+**All 26 pages**
+- The three original labels are back: "Sign in", "Start free trial", "Start your 14-day free trial". Counts match the live site (52, 7 and 21) before the new header buttons are added.
+- Header actions run in order of commitment: Sign in, Book a demo (outlined), Start free trial (solid rust). The trial is now one click from every page, including help, security and legal.
+- "Platform" opens a menu of the five platform pages on hover and on keyboard focus. Its own link still goes to the homepage, where it now lands on a platform index.
+- The phone and tablet menu lists the five platform pages under Platform and ends with both actions. On phones the header button is the trial.
+
+**Home**
+- The hero leads with Start free trial, then Book a demo, then the three trial terms in one line.
+- The sample dashboard rises into the hero and is shown at 1.5× so its numbers can be read. The repeated channel chips and the detached toolbar strip are gone (the toolbar held no data, and its rust "Add product" button looked like a real action).
+- "One catalog. Every destination." is now followed by a ledger of all ten destinations, each with its mark, its type and a link to its page.
+- A five-part platform index sits where the header's Platform link lands. Each part shows that page's own headline.
+- The four step titles are one title and one supporting line.
+- The home pricing strip states its terms once instead of three times, and Scale offers the same trial as the pricing page.
+- Ticks in the copy use rust and ember. Green stays inside the samples, where it means "healthy".
+
+**Pricing**
+- The four billing facts are one ruled line between the headline and the plans.
+- "Price and conversion intelligence are included with Growth and Scale." is marked with a rust rule and set in ink at 18px.
+- Plans stay in price order on phones (Astra moved Growth to the top).
+
+**Channels (ten pages)**
+- Each hero gets Start free trial and Book a demo. These are likely landing pages from search and had no action above the fold.
+- The stray outline around the hero kicker is removed.
+
+**Build and QA**
+- `_build/site.mjs` (new) and a fourth step in `responsive.mjs` for the `data-cta` links.
+- `_build/qa/shots.mjs` (new) saves the review screenshots; `audit-pages.mjs` is the page list it shares with `audit.mjs`.
+
+### Every copy change
+
+"Restored" means the wording is the live site's again.
+
+**Navigation, all 26 pages**
+
+| Location | Astra | Now |
+| --- | --- | --- |
+| Header | How to sign in | Sign in (restored) |
+| Phone menu | How to sign in | Sign in (restored) |
+| Header | — | Start free trial (added button) |
+| Header, Platform menu | — | Feed Management · Diagnostics · Rules Engine · Price Intelligence · Conversion Intelligence (page names) |
+| Phone menu, under Platform | — | The same five page names |
+| Phone menu, last row | — | Book a demo · Start free trial |
+
+**Home**
+
+| Location | Astra | Now |
+| --- | --- | --- |
+| Opening actions | Book a demo → · See how it works | Start free trial · Book a demo → ("See how it works" removed) |
+| Under the opening actions | — | 14-day free trial · No card required · Billed monthly through Shopify (all three already on the page, in the pricing section) |
+| Destination row | Google · Meta · Amazon · Walmart · TikTok | Removed. Replaced by the ledger below. |
+| Chips beside the dashboard | Google · Meta · Amazon · Walmart · TikTok | Removed (duplicate) |
+| Toolbar under the dashboard | Catalog overview · All products across all channels · Filters · Search products · Add product | Removed |
+| Destination ledger | — | Google Shopping, Google Ads, Microsoft Bing, Meta, TikTok, Pinterest, Snapchat (each "Feed channel"); Amazon, Walmart, eBay (each "Marketplace"). Names and types are the channel directory's. |
+| Destination ledger, link | — | Explore channels → (same label as the link in "Ten channels") |
+| Platform index, label | — | Platform |
+| Platform index, Feed Management | — | One catalog. Every feed under control. (that page's headline) |
+| Platform index, Diagnostics | — | Every rejection. One vocabulary. (that page's headline) |
+| Platform index, Rules Engine | — | Rules run top to bottom. (that page's headline) |
+| Platform index, Price Intelligence | — | See how your price compares. (that page's headline) |
+| Platform index, Conversion Intelligence | — | Know which products to fix first. (that page's headline) |
+| Step 1 title | Connect your Shopify store; Sync the catalog | Connect your Shopify store / Sync the catalog (semicolon removed) |
+| Step 2 title | Prepare and validate feeds; Preflight channel requirements | Prepare and validate feeds / Preflight channel requirements |
+| Step 3 title | Publish to destinations; Collect and normalize diagnostics | Publish to destinations / Collect and normalize diagnostics |
+| Step 4 title | Review recommendations; Keep feeds current | Review recommendations / Keep feeds current |
+| Pricing strip, line under the intro | Billed monthly through Shopify · No card required | Removed here. Both facts are in the line under the plans. |
+| Pricing strip, line under the plans | 14-day free trial · No card required · Shopify billing · Metered by SKU count | 14-day free trial · No card required · Billed monthly through Shopify · Metered by SKU count |
+| Starter action | How to start a trial | Start free trial (restored) |
+| Growth action | How to start a trial | Start free trial (restored) |
+| Scale action | Talk to sales | Start free trial (matches the pricing page, where Scale is self-serve) |
+| Closing action | How to start your 14-day trial | Start your 14-day free trial (restored) |
+
+**Pricing**
+
+| Location | Astra | Now |
+| --- | --- | --- |
+| Beside the headline | Billed monthly through Shopify · No card required to start | Moved into the line below |
+| Line above the plans | — | 14-day free trial · No card required to start · Billed monthly through Shopify · Metered by SKU count ("Metered by SKU count" is from the homepage) |
+| Starter, Growth, Scale actions | How to start a trial | Start free trial (restored) |
+| Closing action | How to start your 14-day trial | Start your 14-day free trial (restored) |
+
+**Channels, ten detail pages**
+
+| Location | Astra | Now |
+| --- | --- | --- |
+| Hero, under the introduction | — | Start free trial · Book a demo → |
+
+No wording changed on the channel directory, the five platform pages, help, security, demo, contact or the four legal pages, other than the navigation above. Page titles, descriptions, Open Graph tags and structured data are unchanged.
+
+### Link decisions
+
+- **Every trial button now goes to `START_URL`.** On `astra-bold`, the closing "Start your 14-day free trial" on 19 sub-pages, the hero "Start free trial" on three platform pages and "Or start a 14-day free trial now" on the demo page went to `/pricing/`. They now go where the home and pricing buttons go, so the one-line switch to the App Store covers all of them. If you would rather keep the pricing detour, remove `data-cta` from those links and set their `href` back to `pricing/`.
+- **Home, Scale:** was `/demo/` ("Talk to sales"), now `START_URL`.
+- **Home anchors:** `#platform` is the new platform index. "How Scout works" is now `#how`. Nothing else on the site linked to it by its old id except the header's Platform link, which is the reason for the change.
+- **Sign in** uses the same constant, because Scout opens inside the Shopify admin and has no login page of its own. `CTA_LINKS` in `site.mjs` has a separate `signin` entry if that ever changes.
+
+### Checks run on the finished branch
+
+- `node _build/responsive.mjs --check`: 26 pages, 0 out of date.
+- The repo's own audit (`_build/qa/audit.mjs` logic, run in Chrome), all 26 pages on iPhone 12 (390px), iPhone SE (375px), Galaxy S8 (360px), iPad (768px) and 1440px desktop, 130 runs: no horizontal scroll, nothing past the viewport edge, no clipped or overlapping text, no tap target under 44px, no form field under 16px, and the menu opens and closes on every page. The only hits are the same 25 mono kicker labels under 16px that `astra-bold` has (home, security, three legal pages). I did not add any.
+- axe-core, WCAG 2.0 A/AA and 2.1 AA rules, all 26 pages at 1440px and 390px: no violations. Text over gradients, which axe cannot score, was checked by hand: the lowest new pairing is the ledger's type label at 5.5:1.
+- Keyboard: the Platform menu opens on focus and its links take the visible focus ring. With `prefers-reduced-motion` set, no element transitions or animates.
+- 1,805 internal links, image sources and anchors: all resolve.
+- Every number in every page body compared with `astra-bold`: the only difference is "14-day" appearing once more on home and once more on pricing. The 24 fitted sample mockups are text-identical and every "Sample workspace" label is still in place.
+- I ran these in Chrome, not WebKit: this workspace has no WebKit build. The WebKit run from the README is worth doing once on the dev box.
+
+### Considered and left alone
+
+- **Mockups on phones.** They still shrink to fit, so the text inside is small. The honest alternatives are a sideways-scrolling frame (reads as cut off) or redrawing each sample for a phone (changes the samples). Both break a rule in the brief.
+- **Plan descriptions differ between home and pricing** ("For growing catalogs" against "For a catalog finding its first channels."). Choosing one is a positioning decision, not a tightening.
+- **Platform hero actions** still vary from page to page. With the trial in the header on every page I left Astra's in-page actions as they are.
+- **Rust on the second half of section headlines.** I considered restraining it to one phrase per page. It is consistent with the sub-page heroes, so I kept it.
+- **Kicker labels under 16px.** They are labels in mono capitals, by design, on both branches.
+- **The placeholders Astra flagged in the cookie and privacy pages** (cookie names, session lifetime, server logs). They still need verified facts from you.
+- **The install section of the help page** is where every trial button lands today. It says to install from the Shopify App Store, which is not live. That sentence is yours to change, or it resolves itself when `START_URL` moves.
