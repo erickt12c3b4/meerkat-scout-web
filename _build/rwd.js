@@ -3,6 +3,8 @@
 // available in its parent below 1152px; (2) the mobile menu toggle. Without JS the CSS fallbacks still apply.
 (function () {
   var doc = document, root = doc.documentElement, fits = [].slice.call(doc.querySelectorAll('[data-fit]')), raf = 0;
+  var contents = doc.querySelector("details.contents");
+  if (contents && window.innerWidth < 1024) contents.open = false;
   function num(v) { return parseFloat(v) || 0; }
   function apply() {
     raf = 0;

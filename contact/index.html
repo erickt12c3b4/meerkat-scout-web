@@ -204,7 +204,67 @@ footer nav ul {gap:0!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
 @media (max-width:899px){#legal,#security{border-left:0!important;padding-left:0!important}#privacy,#legal,#security{padding-right:0!important}}
-
+#captcha {min-width:0!important; font-size:16px!important}
+.form-more div>span+span>span {font-size:16px!important}
+/* Put the form directly after the introduction on narrow screens. */
+.enquiry {
+  display:grid; grid-template-columns:minmax(0,1fr) 650px; grid-template-rows:auto auto 1fr;
+  gap:0 88px; padding:64px var(--gutter) 0;
+  color:var(--pearl); background:radial-gradient(ellipse at 16% 100%,#39271c,transparent 60%),var(--ink);
+  isolation:isolate; overflow:hidden;
+}
+.enquiry .kicker {color:var(--ember); margin:12px 0 20px}
+.enquiry h1 {font-size:80px; font-weight:680; letter-spacing:-.055em; line-height:1; margin:0; text-wrap:balance}
+.enquiry h1 span {display:block; color:var(--ember)}
+.enquiry [data-x=lede] {color:#ddd5cb!important; font-size:20px!important; line-height:1.5!important}
+.form-more {grid-column:1}
+.form-more li, .form-more span {color:var(--pearl)!important}
+.form-more p, .form-more [data-x=facts] span, .form-more div>span+span>span+span {color:#dfd3c8!important}
+.form-more svg {stroke:var(--ember)}
+.form-more [style*="border-radius:50%"] {background:#382318!important; border-color:#724127!important}
+.form-more a {color:var(--ember)!important; display:flex; align-items:center; min-height:44px}
+.form-art {position:relative; display:grid; justify-items:center; align-self:end; margin-top:48px; grid-column:1}
+.form-art::before,.form-art::after {
+  content:""; position:absolute; border-radius:50%; border:1px solid #f58b5240; width:392px; aspect-ratio:1;
+  top:0; left:50%; transform:translateX(-50%); z-index:-1;
+}
+.form-art::after {width:444px; top:-26px; border-color:#f58b5228}
+.enquiry .form-art img {display:block!important; position:static!important; height:340px!important; width:auto!important; margin:0!important}
+.demo .form-art {align-self:center; margin-block:48px 24px}
+.demo .form-art img {height:400px!important}
+.enquiry form {
+  grid-column:2; grid-row:1/4; margin:0 0 64px!important; align-self:start;
+  color:var(--ink); border-radius:20px!important; box-shadow:0 20px 48px #0003!important;
+}
+.enquiry form h2 {font-size:36px!important; font-weight:670!important; letter-spacing:-.045em!important}
+.enquiry form :is(input,textarea,button,label,p) {font-size:16px!important}
+.enquiry form :is(input,textarea,button:not([aria-pressed=true])) {border-color:#94887f!important}
+.enquiry form :is(input,textarea)::placeholder {opacity:1; color:#70685f}
+.enquiry form button {min-height:46px; line-height:1.25}
+.enquiry [aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--rust)}
+.enquiry form button[type=submit] {min-height:54px}
+.enquiry form p a {display:inline-flex; align-items:center; min-height:44px}
+.enquiry~[data-x=sec] [data-x=h2]{font-size:clamp(34px,4vw,56px)!important;font-weight:680!important;letter-spacing:-.05em!important;line-height:1.04!important}
+.enquiry~[data-x=sec] p[style*="text-transform:uppercase"]{font-family:var(--mono)}
+@media(max-width:1151px){
+  .enquiry {grid-template-columns:minmax(0,700px); justify-content:center; padding-block:44px 0}
+  .enquiry form {grid-area:2/1; margin:32px 0 0!important}
+  .form-more {grid-row:3}
+  .form-art {grid-row:4}
+  .enquiry h1 {font-size:clamp(44px,9vw,68px)!important}
+  .enquiry .form-art img {height:270px!important}
+  .form-art::before {width:300px}
+  .form-art::after {width:352px}
+}
+@media(max-width:767px){
+  .enquiry {padding-top:32px}
+  .enquiry h1 {font-size:clamp(42px,11vw,60px)!important}
+  .enquiry [data-x=lede] {font-size:17px!important}
+  .enquiry form {padding:24px 18px!important; border-radius:14px!important}
+  .enquiry form h2 {font-size:29px!important}
+  .enquiry [data-topic]{height:auto!important; min-height:54px; padding:10px 14px!important}
+  .enquiry .form-art img {max-width:100%; height:auto!important; max-height:270px}
+}
 /* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
 :focus-visible { outline:2px solid #C2571E; outline-offset:3px }
 form :focus-visible, header :focus-visible { outline-color:#A0431A }
@@ -233,12 +293,13 @@ summary:focus-visible { outline-offset:-3px }
 <body>
 <header style="position:sticky;top:0;z-index:40;height:80px;background:rgba(250,249,247,.82);backdrop-filter:saturate(1.25) blur(12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;box-sizing:border-box" data-x="hdr"><a href="../" aria-label="Meerkat Scout home" style="display:flex;align-items:center;gap:10px"><img src="../assets/img-03.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;height:42px;width:auto"></a><nav style="display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500;color:#3F3F46" data-x="nav"><a href="../#platform" style="color:#3F3F46">Platform</a><a href="../channels/" style="color:#3F3F46">Channels</a><a href="../help/" style="color:#171514;font-weight:600">Resources</a><a href="../pricing/" style="color:#3F3F46">Pricing</a></nav><div style="display:flex;align-items:center;justify-content:flex-end;gap:20px" data-x="hdr-right"><a href="#signin" style="font-size:14.5px;font-weight:500;color:#3F3F46" data-x="signin">Sign in</a><a href="../demo/" style="font-size:14.5px;font-weight:600;color:#fff;background:#A84613;border-radius:6px;padding:11px 20px;box-shadow:0 1px 2px rgba(24,24,27,.10)">Book a demo</a><button data-x="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ms-menu" style="display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E6E1D9;border-radius:8px;background:#fff;color:#171514;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav id="ms-menu" data-x="menu" aria-label="Menu" hidden="" style="position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;padding:6px 24px 18px;background:#FAF9F7;border-bottom:1px solid #E6E1D9;box-shadow:0 18px 40px rgba(24,24,27,.08)"><a href="../#platform" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Platform</a><a href="../channels/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Channels</a><a href="../help/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Resources</a><a href="../pricing/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Pricing</a><a href="#signin" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:500;color:#52525B">Sign in</a></nav></header>
 
-<section style="position:relative;background:#F7F4EF;padding:36px 70px 32px;overflow:hidden" data-x="sec">
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 730px;gap:80px;align-items:start" data-g="2L">
-    <div style="padding-top:6px">
-      <p style="margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">Contact</p>
-      <h1 style="margin:0;font-size:70px;line-height:.98;font-weight:800;letter-spacing:-.04em;text-wrap:pretty">Let’s talk about your store.</h1>
+<section class="enquiry contact" data-x="sec">
+    <div class="form-intro">
+      <p class="kicker">Contact</p>
+      <h1>Let’s talk about <span>your store.</span></h1>
       <p style="margin:22px 0 0;font-size:19px;line-height:1.5;color:#52525B;text-wrap:pretty" data-x="lede">Questions about Scout, your catalog, or your next channel? Tell us what you need.</p>
+    </div>
+    <div class="form-more">
       <div style="display:flex;flex-direction:column;gap:22px;margin-top:30px">
         <div style="display:flex;align-items:flex-start;gap:18px">
           <span style="display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#FFF3EC;border:1px solid #F3D9C8;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C2571E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></span>
@@ -250,6 +311,7 @@ summary:focus-visible { outline-offset:-3px }
         </div>
       </div>
     </div>
+    <div class="form-art"><img fetchpriority="high" decoding="async" src="../assets/scout-mail.webp" width="426" height="371" alt="Scout, dressed as a mail carrier, waving with a letter in hand" style="position:absolute;left:80px;bottom:0;width:426px;height:371px;pointer-events:none" data-x="mascot"></div>
     <form id="demo" novalidate="" style="display:flex;flex-direction:column;padding:34px 36px 32px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 14px 34px rgba(24,24,27,.06);scroll-margin-top:100px;box-sizing:border-box">
       <h2 style="margin:0;font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.035em" data-x="h2">Send us a message</h2>
       <p style="margin:22px 0 10px;font-size:15px;font-weight:600" data-m="copy">What can we help with?</p>
@@ -271,9 +333,7 @@ summary:focus-visible { outline-offset:-3px }
       <button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:18px;padding:0 28px;border:0;border-radius:8px;background:#A84613;color:#fff;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(24,24,27,.10)" class="hv1" data-m="tap"><span id="submit-label">Send message</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
       <p style="margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#6B655E;text-align:center" data-m="copy">By submitting this form, you agree to our <a href="../legal/privacy/" style="color:#A0431A;text-decoration:underline;text-underline-offset:2px">Privacy Policy</a>.</p>
     </form>
-  </div>
-  <img fetchpriority="high" decoding="async" src="../assets/scout-mail.webp" width="426" height="371" alt="Scout, dressed as a mail carrier, waving with a letter in hand" style="position:absolute;left:80px;bottom:0;width:426px;height:371px;pointer-events:none" data-x="mascot">
-</section>
+  </section>
 <div aria-hidden="true" style="margin:0 70px;height:1px;background:#E7E1D9" data-x="rule"></div>
 
 <section style="background:#F7F4EF;padding:30px 70px 32px" data-x="sec">
@@ -342,6 +402,7 @@ summary:focus-visible { outline-offset:-3px }
       el.textContent = '';
       widgetId = g.render(el, {
         sitekey: cfg.recaptchaSiteKey,
+        size: el.parentElement.clientWidth < 304 ? 'compact' : 'normal',
         callback: (t) => { captcha = t; setError(''); },
         'expired-callback': () => { captcha = ''; },
         'error-callback': () => { captcha = ''; }
@@ -395,6 +456,8 @@ summary:focus-visible { outline-offset:-3px }
 // available in its parent below 1152px; (2) the mobile menu toggle. Without JS the CSS fallbacks still apply.
 (function () {
   var doc = document, root = doc.documentElement, fits = [].slice.call(doc.querySelectorAll('[data-fit]')), raf = 0;
+  var contents = doc.querySelector("details.contents");
+  if (contents && window.innerWidth < 1024) contents.open = false;
   function num(v) { return parseFloat(v) || 0; }
   function apply() {
     raf = 0;
