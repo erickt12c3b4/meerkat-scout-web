@@ -1,0 +1,207 @@
+/* The document heading and policy metadata share a dark masthead. */
+.reference-head {
+  padding:72px var(--gutter);
+  background:radial-gradient(ellipse at 94% 0%,#382319,transparent 62%),var(--ink);
+  color:var(--pearl);
+}
+.reference-title {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:70px;
+  align-items:end;
+}
+.reference-title h1 {
+  margin:24px 0 0;
+  font-size:clamp(56px,5vw,80px)!important;
+  font-weight:680;
+  line-height:1.01;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.reference-title h1 span {display:block}
+.reference-title .kicker,.reference-title h1 span,.reference-head [data-x=facts] a {color:var(--ember)}
+.reference-title>p {
+  margin:0 0 4px;
+  padding-left:28px;
+  border-left:2px solid var(--rust);
+  max-width:32em;
+  color:#e3dbd2;
+  font-size:19px;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.reference-head [data-x=facts] {
+  border-top:1px solid #51463d;
+  padding-top:26px;
+  margin-top:48px!important;
+  gap:24px 64px!important;
+  justify-content:space-between;
+}
+.reference-head [data-x=facts]>div {gap:8px!important;max-width:38%;line-height:1.4}
+.reference-head [data-x=facts]>div:first-child {flex:none}
+.reference-head [data-x=facts] span:first-child {font-family:var(--mono);color:#c9bcb0!important}
+.reference-head [data-x=facts] span+span {color:var(--pearl)!important;font-weight:450!important}
+.reference-head:has([data-x=facts]) {padding-bottom:40px}
+.briefs[data-x=sec] {padding:48px var(--gutter) 0!important}
+.briefs>[data-g] {margin:0!important;gap:16px!important}
+.briefs>[data-g]>* {
+  padding:24px!important; gap:12px!important;
+  border:1px solid var(--rule)!important; border-radius:14px!important; box-shadow:none!important;
+}
+.briefs>[data-g]>*>:first-child,.controls [data-g]>div>span,article section>:first-child {font-family:var(--mono)}
+.briefs>[data-g]>*>:first-child {color:var(--rust)!important;font-size:12px!important;letter-spacing:.085em!important}
+.briefs>[data-g]>*>:nth-child(2) {font-weight:630!important;letter-spacing:-.03em!important;font-size:21px!important}
+.briefs>[data-g]>*>strong:nth-child(2) {font-size:28px!important}
+.briefs>[data-g]>*>:nth-child(3) {font-size:16px!important}
+@media(min-width:1152px) {
+  .reference-head [data-x=facts] a {display:inline-flex; align-items:center; min-height:44px; margin-block:-11px}
+  section[data-x=sec] a[data-m~=tap]:not(.briefs a) {
+    display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box;
+  }
+}
+.briefs a>span:first-child::after {content:"↓";float:right;font-size:16px;line-height:1}
+
+/* A bounded, sticky contents list on desktop. The disclosure can be opened with the keyboard. */
+.reading[data-x=sec] {
+  padding:72px var(--gutter) 48px!important;
+  grid-template-columns:320px minmax(0,820px)!important;
+  gap:clamp(44px,7vw,112px)!important;
+}
+.contents {
+  position:sticky;
+  top:104px;
+  max-height:calc(100dvh - 128px);
+  overflow:auto;
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:14px;
+  scrollbar-width:thin;
+  scrollbar-color:#b5a99e transparent;
+}
+.contents summary {
+  position:sticky;
+  z-index:1;
+  top:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  min-height:60px;
+  color:var(--pearl);
+  background:var(--ink);
+  font:600 13px/1.4 var(--mono);
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  list-style:none;
+  cursor:pointer;
+}
+.contents summary::-webkit-details-marker {display:none}
+.contents summary::after {content:"+";font-size:22px; color:var(--ember)}
+.contents[open] summary::after {content:"−"}
+.contents nav {padding:10px 22px 16px}
+.contents nav>a {
+  display:grid!important;
+  grid-template-columns:2.2em 1fr;
+  padding-block:10px!important;
+  min-height:46px;
+  box-sizing:border-box;
+  font-size:16px!important;
+  letter-spacing:-.015em;
+  scroll-margin-top:68px;
+}
+.contents nav>a:first-child {border-top:none!important}
+.contents nav>a>span {font:500 14px/1.5 var(--mono);color:var(--rust)}
+.contents nav>div {gap:0!important;margin-top:22px!important}
+.contents nav>div a {font-size:16px!important}
+.reading article {min-width:0;overflow-wrap:anywhere}
+.reading article>section {border-color:var(--rule)!important}
+.reading article h2 {
+  font-size:clamp(32px,3vw,46px)!important;
+  font-weight:660!important;
+  line-height:1.1!important;
+  letter-spacing:-.045em!important;
+  text-wrap:pretty;
+}
+.reading article>section>p:not(:first-child),
+.reading article>section>div>p,
+.reading article>section>ul>li {
+  font-size:18px!important;
+  max-width:41em;
+  text-wrap:pretty;
+}
+.reading article>section[data-g] {grid-template-columns:54px minmax(0,1fr)!important;gap:20px!important;padding-block:48px!important}
+.reading article>section[data-g]:first-child {padding-top:0!important;border:0!important}
+.reading article>section[data-g]>span {font-size:18px!important;letter-spacing:0!important}
+.reading article :is([style*="font-size:15"],[style*="font-size:14.5"]):not(code) {font-size:16px!important}
+.reading article [data-m~=thead] {font:600 12px/1.5 var(--mono)!important}
+#first-channel [data-g]>a {display:grid!important; place-items:center; min-height:48px; box-sizing:border-box; border-color:var(--rule)!important}
+:is(.reading article,.controls,.assurance) a:not([data-m]) {
+  display:inline-flex;
+  max-width:100%;
+  align-items:center;
+  min-height:44px;
+  vertical-align:middle;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@media(hover:hover) {
+  .contents nav>a:hover {color:var(--rust)!important}
+  .briefs a:hover {border-color:var(--rust)!important; filter:none}
+}
+
+/* Security controls keep the rule, its explanation and its enforcement together. */
+.controls[data-x=sec] {padding:76px var(--gutter) 88px!important}
+.controls h2,.infrastructure h2,.assurance h2 {font-size:clamp(38px,4vw,58px)!important;font-weight:680!important;line-height:1.03!important;letter-spacing:-.05em!important;text-wrap:balance}
+.controls h2 {margin:0 0 40px}
+.controls h3 {font-size:26px;line-height:1.15;letter-spacing:-.035em;font-weight:650;margin:8px 0 0}
+.controls [data-g] {align-items:start;grid-template-columns:1fr 1.65fr 1.1fr!important;gap:48px!important;padding-block:40px!important;border-color:var(--rule)!important}
+.controls [data-g]>p {font-size:18px!important}
+.controls [data-g]>div:last-child {font-size:16px!important;padding:20px!important;border:1px solid var(--rule)!important;border-radius:12px!important}
+.controls [data-g]>div>span {font-size:12px!important;color:var(--rust)!important}
+.infrastructure [data-g] span:first-child {color:#bcb2a9!important}
+.assurance [data-x=btnrow] a {display:inline-flex;align-items:center;font-size:16px!important}
+@media(max-width:1151px) {
+  .reference-title {gap:40px;grid-template-columns:1.2fr 1fr}
+  .reference-title>p {font-size:17px}
+  .reference-head [data-x=facts] {gap:22px 32px!important}
+  .reference-head [data-x=facts]>div {max-width:42%}
+  .reading[data-x=sec] {grid-template-columns:282px minmax(0,1fr)!important}
+  .controls [data-g] {grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .controls [data-g]>div:first-child {grid-column:1/-1}
+}
+@media(max-width:1023px) {
+  .reference-head {padding-block:52px}
+  .reference-title,.reading[data-x=sec] {grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+  .reference-title>p {max-width:40em}
+  .reference-head [data-x=facts]>div {max-width:100%}
+  .reading[data-x=sec] {padding-top:40px!important}
+  .contents {position:static; max-height:none}
+  .contents summary {position:static}
+  .reading article>section[data-g] {grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .reading article>section[data-g]>span {padding:0!important;font-size:15px!important}
+}
+@media(max-width:767px) {
+  .reference-head {padding-block:44px}
+  .reference-title h1 {font-size:clamp(39px,10.8vw,56px)!important;line-height:1.035!important; margin-top:18px}
+  .reference-title {gap:24px!important}
+  .reference-title>p {font-size:16.5px;padding:0;border:none;margin:0}
+  .reference-head [data-x=facts] {display:grid!important;grid-template-columns:minmax(0,1fr); margin-top:28px!important; gap:16px!important}
+  .reference-head [data-x=facts]>div {gap:4px!important}
+  .reference-head:has([data-x=facts]) {padding-bottom:32px}
+  .briefs[data-x=sec] {padding-top:28px!important}
+  .briefs>[data-g]>* {padding:20px!important}
+  .briefs>[data-g]>*>:nth-child(2) {font-size:19px!important}
+  .briefs>[data-g]>*>strong:nth-child(2) {font-size:26px!important}
+  .reading[data-x=sec] {padding-block:28px 12px!important}
+  .reading article>section>p:not(:first-child),.reading article>section>div>p,.reading article>section>ul>li,.controls [data-g]>p {font-size:16.5px!important}
+  .reading article>section[data-g] {padding-block:36px!important}
+  .reading article li[data-g="2"] {gap:6px!important}
+  #first-channel [data-g] {grid-template-columns:1fr 1fr!important}
+  #first-channel [data-g]>a {padding-inline:8px!important}
+  #first-channel [data-g]>a:first-child {grid-column:1/-1}
+  .controls[data-x=sec],.infrastructure[data-x=sec],.assurance[data-x=sec] {padding-block:52px!important}
+  .controls [data-g] {grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding-block:28px!important}
+  .controls h2 {margin-bottom:26px}
+  .controls h3 {font-size:24px}
+  .infrastructure>[data-g],.assurance>[data-g] {gap:28px!important}
+}

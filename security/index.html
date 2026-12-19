@@ -77,12 +77,23 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
 :is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
 footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
 footer nav ul {gap:0!important}
-[data-m~=copy] {font-size:max(16px,1em)!important}
+[data-m~=copy] {font-size:16px!important}
 [data-m~=tapr] {min-height:44px; display:flex!important; align-items:center}
 @media(max-width:767px){
   header[data-r=hdr],header[data-x=hdr]{padding-inline:14px!important}
   header div>a:last-of-type {font-size:14px!important}
   .kicker {letter-spacing:.07em}
+}
+/* Standalone links provide a full line to point at, including short names. */
+footer a, [data-m~=tapr] {min-width:44px}
+footer :is([data-r=foot-bar],[data-x=foot-bar]) a, footer>a,
+a[data-m~=tap]:not([style*="position:absolute"]):not([style*="display:grid"]) {
+  display:inline-flex; align-items:center; min-width:44px; min-height:44px; box-sizing:border-box;
+}
+footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
+:is([data-x=cta-text],[data-r=cta-text]) a {box-sizing:border-box}
+@media(max-width:767px){
+  :is([data-x=cta-text],[data-r=cta-text]) a {padding-inline:14px!important; text-align:center}
 }
 /* Sub-page responsive layer — inlined into every sub-page by _build/responsive.mjs, which also sets the hooks:
    [data-x=…] chrome (header/menu/footer/CTA) and layout roles from the export, [data-g=…] grids classified by track
@@ -197,7 +208,213 @@ footer nav ul {gap:0!important}
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* The document heading and policy metadata share a dark masthead. */
+.reference-head {
+  padding:72px var(--gutter);
+  background:radial-gradient(ellipse at 94% 0%,#382319,transparent 62%),var(--ink);
+  color:var(--pearl);
+}
+.reference-title {
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:70px;
+  align-items:end;
+}
+.reference-title h1 {
+  margin:24px 0 0;
+  font-size:clamp(56px,5vw,80px)!important;
+  font-weight:680;
+  line-height:1.01;
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+.reference-title h1 span {display:block}
+.reference-title .kicker,.reference-title h1 span,.reference-head [data-x=facts] a {color:var(--ember)}
+.reference-title>p {
+  margin:0 0 4px;
+  padding-left:28px;
+  border-left:2px solid var(--rust);
+  max-width:32em;
+  color:#e3dbd2;
+  font-size:19px;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.reference-head [data-x=facts] {
+  border-top:1px solid #51463d;
+  padding-top:26px;
+  margin-top:48px!important;
+  gap:24px 64px!important;
+  justify-content:space-between;
+}
+.reference-head [data-x=facts]>div {gap:8px!important;max-width:38%;line-height:1.4}
+.reference-head [data-x=facts]>div:first-child {flex:none}
+.reference-head [data-x=facts] span:first-child {font-family:var(--mono);color:#c9bcb0!important}
+.reference-head [data-x=facts] span+span {color:var(--pearl)!important;font-weight:450!important}
+.reference-head:has([data-x=facts]) {padding-bottom:40px}
+.briefs[data-x=sec] {padding:48px var(--gutter) 0!important}
+.briefs>[data-g] {margin:0!important;gap:16px!important}
+.briefs>[data-g]>* {
+  padding:24px!important; gap:12px!important;
+  border:1px solid var(--rule)!important; border-radius:14px!important; box-shadow:none!important;
+}
+.briefs>[data-g]>*>:first-child,.controls [data-g]>div>span,article section>:first-child {font-family:var(--mono)}
+.briefs>[data-g]>*>:first-child {color:var(--rust)!important;font-size:12px!important;letter-spacing:.085em!important}
+.briefs>[data-g]>*>:nth-child(2) {font-weight:630!important;letter-spacing:-.03em!important;font-size:21px!important}
+.briefs>[data-g]>*>strong:nth-child(2) {font-size:28px!important}
+.briefs>[data-g]>*>:nth-child(3) {font-size:16px!important}
+@media(min-width:1152px) {
+  .reference-head [data-x=facts] a {display:inline-flex; align-items:center; min-height:44px; margin-block:-11px}
+  section[data-x=sec] a[data-m~=tap]:not(.briefs a) {
+    display:inline-flex; align-items:center; min-height:44px; box-sizing:border-box;
+  }
+}
+.briefs a>span:first-child::after {content:"↓";float:right;font-size:16px;line-height:1}
 
+/* A bounded, sticky contents list on desktop. The disclosure can be opened with the keyboard. */
+.reading[data-x=sec] {
+  padding:72px var(--gutter) 48px!important;
+  grid-template-columns:320px minmax(0,820px)!important;
+  gap:clamp(44px,7vw,112px)!important;
+}
+.contents {
+  position:sticky;
+  top:104px;
+  max-height:calc(100dvh - 128px);
+  overflow:auto;
+  background:#fff;
+  border:1px solid var(--rule);
+  border-radius:14px;
+  scrollbar-width:thin;
+  scrollbar-color:#b5a99e transparent;
+}
+.contents summary {
+  position:sticky;
+  z-index:1;
+  top:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  min-height:60px;
+  color:var(--pearl);
+  background:var(--ink);
+  font:600 13px/1.4 var(--mono);
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  list-style:none;
+  cursor:pointer;
+}
+.contents summary::-webkit-details-marker {display:none}
+.contents summary::after {content:"+";font-size:22px; color:var(--ember)}
+.contents[open] summary::after {content:"−"}
+.contents nav {padding:10px 22px 16px}
+.contents nav>a {
+  display:grid!important;
+  grid-template-columns:2.2em 1fr;
+  padding-block:10px!important;
+  min-height:46px;
+  box-sizing:border-box;
+  font-size:16px!important;
+  letter-spacing:-.015em;
+  scroll-margin-top:68px;
+}
+.contents nav>a:first-child {border-top:none!important}
+.contents nav>a>span {font:500 14px/1.5 var(--mono);color:var(--rust)}
+.contents nav>div {gap:0!important;margin-top:22px!important}
+.contents nav>div a {font-size:16px!important}
+.reading article {min-width:0;overflow-wrap:anywhere}
+.reading article>section {border-color:var(--rule)!important}
+.reading article h2 {
+  font-size:clamp(32px,3vw,46px)!important;
+  font-weight:660!important;
+  line-height:1.1!important;
+  letter-spacing:-.045em!important;
+  text-wrap:pretty;
+}
+.reading article>section>p:not(:first-child),
+.reading article>section>div>p,
+.reading article>section>ul>li {
+  font-size:18px!important;
+  max-width:41em;
+  text-wrap:pretty;
+}
+.reading article>section[data-g] {grid-template-columns:54px minmax(0,1fr)!important;gap:20px!important;padding-block:48px!important}
+.reading article>section[data-g]:first-child {padding-top:0!important;border:0!important}
+.reading article>section[data-g]>span {font-size:18px!important;letter-spacing:0!important}
+.reading article :is([style*="font-size:15"],[style*="font-size:14.5"]):not(code) {font-size:16px!important}
+.reading article [data-m~=thead] {font:600 12px/1.5 var(--mono)!important}
+#first-channel [data-g]>a {display:grid!important; place-items:center; min-height:48px; box-sizing:border-box; border-color:var(--rule)!important}
+:is(.reading article,.controls,.assurance) a:not([data-m]) {
+  display:inline-flex;
+  max-width:100%;
+  align-items:center;
+  min-height:44px;
+  vertical-align:middle;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@media(hover:hover) {
+  .contents nav>a:hover {color:var(--rust)!important}
+  .briefs a:hover {border-color:var(--rust)!important; filter:none}
+}
+
+/* Security controls keep the rule, its explanation and its enforcement together. */
+.controls[data-x=sec] {padding:76px var(--gutter) 88px!important}
+.controls h2,.infrastructure h2,.assurance h2 {font-size:clamp(38px,4vw,58px)!important;font-weight:680!important;line-height:1.03!important;letter-spacing:-.05em!important;text-wrap:balance}
+.controls h2 {margin:0 0 40px}
+.controls h3 {font-size:26px;line-height:1.15;letter-spacing:-.035em;font-weight:650;margin:8px 0 0}
+.controls [data-g] {align-items:start;grid-template-columns:1fr 1.65fr 1.1fr!important;gap:48px!important;padding-block:40px!important;border-color:var(--rule)!important}
+.controls [data-g]>p {font-size:18px!important}
+.controls [data-g]>div:last-child {font-size:16px!important;padding:20px!important;border:1px solid var(--rule)!important;border-radius:12px!important}
+.controls [data-g]>div>span {font-size:12px!important;color:var(--rust)!important}
+.infrastructure [data-g] span:first-child {color:#bcb2a9!important}
+.assurance [data-x=btnrow] a {display:inline-flex;align-items:center;font-size:16px!important}
+@media(max-width:1151px) {
+  .reference-title {gap:40px;grid-template-columns:1.2fr 1fr}
+  .reference-title>p {font-size:17px}
+  .reference-head [data-x=facts] {gap:22px 32px!important}
+  .reference-head [data-x=facts]>div {max-width:42%}
+  .reading[data-x=sec] {grid-template-columns:282px minmax(0,1fr)!important}
+  .controls [data-g] {grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .controls [data-g]>div:first-child {grid-column:1/-1}
+}
+@media(max-width:1023px) {
+  .reference-head {padding-block:52px}
+  .reference-title,.reading[data-x=sec] {grid-template-columns:minmax(0,1fr)!important;gap:32px!important}
+  .reference-title>p {max-width:40em}
+  .reference-head [data-x=facts]>div {max-width:100%}
+  .reading[data-x=sec] {padding-top:40px!important}
+  .contents {position:static; max-height:none}
+  .contents summary {position:static}
+  .reading article>section[data-g] {grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .reading article>section[data-g]>span {padding:0!important;font-size:15px!important}
+}
+@media(max-width:767px) {
+  .reference-head {padding-block:44px}
+  .reference-title h1 {font-size:clamp(39px,10.8vw,56px)!important;line-height:1.035!important; margin-top:18px}
+  .reference-title {gap:24px!important}
+  .reference-title>p {font-size:16.5px;padding:0;border:none;margin:0}
+  .reference-head [data-x=facts] {display:grid!important;grid-template-columns:minmax(0,1fr); margin-top:28px!important; gap:16px!important}
+  .reference-head [data-x=facts]>div {gap:4px!important}
+  .reference-head:has([data-x=facts]) {padding-bottom:32px}
+  .briefs[data-x=sec] {padding-top:28px!important}
+  .briefs>[data-g]>* {padding:20px!important}
+  .briefs>[data-g]>*>:nth-child(2) {font-size:19px!important}
+  .briefs>[data-g]>*>strong:nth-child(2) {font-size:26px!important}
+  .reading[data-x=sec] {padding-block:28px 12px!important}
+  .reading article>section>p:not(:first-child),.reading article>section>div>p,.reading article>section>ul>li,.controls [data-g]>p {font-size:16.5px!important}
+  .reading article>section[data-g] {padding-block:36px!important}
+  .reading article li[data-g="2"] {gap:6px!important}
+  #first-channel [data-g] {grid-template-columns:1fr 1fr!important}
+  #first-channel [data-g]>a {padding-inline:8px!important}
+  #first-channel [data-g]>a:first-child {grid-column:1/-1}
+  .controls[data-x=sec],.infrastructure[data-x=sec],.assurance[data-x=sec] {padding-block:52px!important}
+  .controls [data-g] {grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding-block:28px!important}
+  .controls h2 {margin-bottom:26px}
+  .controls h3 {font-size:24px}
+  .infrastructure>[data-g],.assurance>[data-g] {gap:28px!important}
+}
 /* Input states shared by the homepage and the sub-pages. Keep rings inside clipped rows. */
 :focus-visible { outline:2px solid #C2571E; outline-offset:3px }
 form :focus-visible, header :focus-visible { outline-color:#A0431A }
@@ -220,39 +437,65 @@ summary:focus-visible { outline-offset:-3px }
   html { scroll-behavior:auto !important }
   *, *::before, *::after { animation:none !important; transition:none !important }
 }
+
+/* Use a contrasting ring over both the ink stage and the pale reading surface. */
+:focus-visible {outline:3px solid #b64910!important; outline-offset:3px}
+:is(.lookout,.growth,[data-r=diag],[data-r=conv],.form-more,.contents summary,[data-x=cta],[data-r=cta],footer:not([data-x=foot-compact])) :focus-visible,
+.contents summary:focus-visible {outline-color:#ffa573!important}
+summary:focus-visible {outline-offset:-4px}
+:where(a,button,summary,input,textarea,select) {scroll-margin-block:96px 20px}
+@media(hover:hover) and (pointer:fine) {
+  .opening-actions a+a:hover {text-decoration-color:var(--ember); color:var(--ember); filter:none}
+  .opening-actions a:first-child:hover, header>div>a:last-of-type:hover {background:#8b350f!important; filter:none}
+  :is(.opening-actions a,.plan>a,form button[type=submit],header>div>a:last-of-type):hover {box-shadow:0 5px 15px #44210d24}
+  :is(.channel-links, .related, .briefs) a:hover {border-color:var(--rust)!important}
+  :is(.growth,.lookout,[data-r=diag],[data-r=conv]) a:hover {filter:brightness(1.1)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .opening-actions a span, .briefs a, .channel-links a, .related a, a>svg:last-child {
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .opening-actions a:hover span, :is([data-r=diag-text],[data-r=conv-text],[data-r=price-text],[data-r=chan-panel])>a:hover svg {transform:translateX(4px)}
+  :is(.channel-links,.related,.briefs) a:hover {transform:translateY(-3px)}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://meerkatscout.com/security/#webpage","url":"https://meerkatscout.com/security/","name":"Security & Trust — Meerkat Scout","description":"How Meerkat Scout handles merchant data: read-only Shopify scopes, encrypted channel credentials, per-store isolation and no shopper PII stored.","isPartOf":{"@id":"https://meerkatscout.com/#website"},"about":{"@id":"https://meerkatscout.com/#org"},"primaryImageOfPage":"https://meerkatscout.com/assets/og/home.jpg","breadcrumb":{"@id":"https://meerkatscout.com/security/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://meerkatscout.com/security/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meerkatscout.com/"},{"@type":"ListItem","position":2,"name":"Security & Trust","item":"https://meerkatscout.com/security/"}]}]}</script>
 </head>
 <body>
-<header style="position:sticky;top:0;z-index:40;height:80px;background:rgba(250,249,247,.82);backdrop-filter:saturate(1.25) blur(12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;box-sizing:border-box" data-x="hdr"><a href="../" aria-label="Meerkat Scout home" style="display:flex;align-items:center;gap:10px"><img src="../assets/img-03.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;height:42px;width:auto"></a><nav style="display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500;color:#3F3F46" data-x="nav"><a href="../#platform" style="color:#3F3F46">Platform</a><a href="../channels/" style="color:#3F3F46">Channels</a><a href="../help/" style="color:#171514;font-weight:600">Resources</a><a href="../pricing/" style="color:#3F3F46">Pricing</a></nav><div style="display:flex;align-items:center;justify-content:flex-end;gap:20px" data-x="hdr-right"><a href="#signin" style="font-size:14.5px;font-weight:500;color:#3F3F46" data-x="signin">Sign in</a><a href="../demo/" style="font-size:14.5px;font-weight:600;color:#fff;background:#A84613;border-radius:6px;padding:11px 20px;box-shadow:0 1px 2px rgba(24,24,27,.10)">Book a demo</a><button data-x="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ms-menu" style="display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E6E1D9;border-radius:8px;background:#fff;color:#171514;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav id="ms-menu" data-x="menu" aria-label="Menu" hidden="" style="position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;padding:6px 24px 18px;background:#FAF9F7;border-bottom:1px solid #E6E1D9;box-shadow:0 18px 40px rgba(24,24,27,.08)"><a href="../#platform" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Platform</a><a href="../channels/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Channels</a><a href="../help/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Resources</a><a href="../pricing/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Pricing</a><a href="#signin" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:500;color:#52525B">Sign in</a></nav></header>
-<section style="background:#F7F4EF;padding:84px 70px 56px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end" data-x="sec" data-g="2">
-  <div><p style="margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">Resources · Security &amp; trust</p><h1 style="margin:0;font-size:57px;line-height:1.08;font-weight:800;letter-spacing:-.035em;text-wrap:pretty">What Scout can touch, what it can't, and how each is enforced.</h1></div>
-  <div style="padding-bottom:6px"><p style="margin:0;font-size:16.5px;line-height:1.65;color:#52525B">This page is written for the people who have to check it — channel reviewers, marketplace application teams, and merchants deciding whether to install. It lists specific, verifiable controls. It does not list certifications, because Scout holds none, and it does not describe a security team, because Scout is a sole proprietorship.</p></div>
+<header style="position:sticky;top:0;z-index:40;height:80px;background:rgba(250,249,247,.82);backdrop-filter:saturate(1.25) blur(12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;box-sizing:border-box" data-x="hdr"><a href="../" aria-label="Meerkat Scout home" style="display:flex;align-items:center;gap:10px"><img src="../assets/img-03.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;height:42px;width:auto"></a><nav style="display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500;color:#3F3F46" data-x="nav"><a href="../#platform" style="color:#3F3F46">Platform</a><a href="../channels/" style="color:#3F3F46">Channels</a><a href="../help/" style="color:#171514;font-weight:600">Resources</a><a href="../pricing/" style="color:#3F3F46">Pricing</a></nav><div style="display:flex;align-items:center;justify-content:flex-end;gap:20px" data-x="hdr-right"><a href="../help/#install" style="font-size:14.5px;font-weight:500;color:#3F3F46" data-x="signin">How to sign in</a><a href="../demo/" style="font-size:14.5px;font-weight:600;color:#fff;background:#A84613;border-radius:6px;padding:11px 20px;box-shadow:0 1px 2px rgba(24,24,27,.10)">Book a demo</a><button data-x="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ms-menu" style="display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E6E1D9;border-radius:8px;background:#fff;color:#171514;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav id="ms-menu" data-x="menu" aria-label="Menu" hidden="" style="position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;padding:6px 24px 18px;background:#FAF9F7;border-bottom:1px solid #E6E1D9;box-shadow:0 18px 40px rgba(24,24,27,.08)"><a href="../#platform" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Platform</a><a href="../channels/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Channels</a><a href="../help/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Resources</a><a href="../pricing/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Pricing</a><a href="../help/#install" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:500;color:#52525B">How to sign in</a></nav></header>
+<section class="reference-head">
+  <div class="reference-title">
+    <div>
+      <p class="kicker">Resources · Security &amp; trust</p>
+      <h1>What Scout can touch, <span>what it can't,</span> and how each is enforced.</h1>
+    </div>
+    <p>This page is written for the people who have to check it — channel reviewers, marketplace application teams, and merchants deciding whether to install. It lists specific, verifiable controls. It does not list certifications, because Scout holds none, and it does not describe a security team, because Scout is a sole proprietorship.</p>
+  </div>
 </section>
-<section style="background:#F7F4EF;padding:20px 70px 40px" data-x="sec">
+<section class="briefs" style="background:#F7F4EF;padding:20px 70px 40px" data-x="sec">
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" data-g="4">
     <div style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#fff;border:1px solid #EDE9E4;border-radius:10px"><span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Shopify access</span><strong style="font-size:20px;font-weight:700;letter-spacing:-.02em">Read-only</strong><span style="font-size:13.5px;line-height:1.5;color:#52525B">No write scope is requested or held.</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#fff;border:1px solid #EDE9E4;border-radius:10px"><span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Shopper personal data</span><strong style="font-size:20px;font-weight:700;letter-spacing:-.02em">None stored</strong><span style="font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy">Stripped before storage; build fails otherwise.</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#fff;border:1px solid #EDE9E4;border-radius:10px"><span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Tenant isolation</span><strong style="font-size:20px;font-weight:700;letter-spacing:-.02em">Per store, at the database</strong><span style="font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy">Verified by automated tooling on every change.</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:#fff;border:1px solid #EDE9E4;border-radius:10px"><span style="font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Payment card data</span><strong style="font-size:20px;font-weight:700;letter-spacing:-.02em">Never seen</strong><span style="font-size:13.5px;line-height:1.5;color:#52525B">All billing runs through Shopify.</span></div>
   </div>
 </section>
-<section style="background:#F7F4EF;padding:40px 70px 80px" data-x="sec">
-  <p style="margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">The controls, one by one</p>
+<section class="controls" style="background:#F7F4EF;padding:40px 70px 80px" data-x="sec">
+  <h2>The controls, one by one</h2>
   <div style="display:flex;flex-direction:column;border-bottom:1px solid #E7E1D9">
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">01 · Access scope</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Read-only access to your Shopify catalog.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Scout requests read scopes for products, variants, inventory, and basic store details. It requests no write scope of any kind, so it cannot create, edit, or delete products — and a fault in Scout cannot alter your store. Order access is optional, requested only when you enable Conversion Intelligence, and revocable in your Shopify admin.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Shopify enforces the scope list at the API. The scopes Scout requests are visible on the install screen and in your admin under Apps.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">02 · Personal data</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">No shopper personal data is collected.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Scout stores no customer names, emails, addresses, phone numbers, or IP addresses. When order data is ingested, personal fields are removed before the record is written — not scrubbed afterwards. The join between orders and analytics uses product identifiers only.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>An automated schema test runs in the build pipeline. If a personal field appears in the order schema, the build fails and the change cannot be deployed.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">03 · Tenant isolation</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Every record belongs to exactly one store.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Every table carries a store scope, and every query is constrained by it at the database level. One merchant's data is not reachable from another merchant's session, by design rather than by convention.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Automated tooling verifies the scope constraint on every change to the data layer; a query path that could cross stores fails the check.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">04 · Credentials</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Channel credentials are encrypted at rest.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">OAuth tokens and, for Walmart, pasted API keys are encrypted before storage. Encryption keys are held in Google Cloud Key Management Service, not in application code or configuration. Disconnecting a channel deletes its credential.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Keys never leave Cloud KMS; the application requests decryption at use time and holds plaintext only in memory for the duration of the call.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">05 · Data rights</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Shopify's three privacy webhooks, with real export and erasure.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">customers/data_request, customers/redact, and shop/redact are implemented and handled automatically. On uninstall, all operational data for the store is deleted when Shopify's erasure request arrives (~48 hours later). Any merchant can request an export or erasure by email.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Webhook handling is part of the app's Shopify review. The uninstall timeline is documented step by step on <a href="../legal/gdpr/#uninstall">GDPR &amp; Data Rights</a>.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">06 · Payments</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Scout never sees payment card details.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">All charges are made through Shopify's billing system and appear on your Shopify invoice. Scout receives the plan selected and a charge confirmation, nothing more. There is no card form anywhere in Scout.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>There is no payment code path to secure: Scout has no integration with a card processor.</div></div>
-    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">07 · Retention</span><strong style="font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Raw third-party API responses are kept 30 days at most.</strong></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Unprocessed replies from channels and other APIs are retained for debugging for a maximum of 30 days, then deleted automatically. Catalog mirror, feed history, and diagnostics are kept while you're installed and deleted on erasure.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>A scheduled job deletes raw responses older than 30 days. Retention for every other record type is listed in the <a href="../legal/privacy/#retention">Privacy Policy</a>.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">01 · Access scope</span><h3>Read-only access to your Shopify catalog.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Scout requests read scopes for products, variants, inventory, and basic store details. It requests no write scope of any kind, so it cannot create, edit, or delete products — and a fault in Scout cannot alter your store. Order access is optional, requested only when you enable Conversion Intelligence, and revocable in your Shopify admin.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Shopify enforces the scope list at the API. The scopes Scout requests are visible on the install screen and in your admin under Apps.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">02 · Personal data</span><h3>No shopper personal data is collected.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Scout stores no customer names, emails, addresses, phone numbers, or IP addresses. When order data is ingested, personal fields are removed before the record is written — not scrubbed afterwards. The join between orders and analytics uses product identifiers only.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>An automated schema test runs in the build pipeline. If a personal field appears in the order schema, the build fails and the change cannot be deployed.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">03 · Tenant isolation</span><h3>Every record belongs to exactly one store.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Every table carries a store scope, and every query is constrained by it at the database level. One merchant's data is not reachable from another merchant's session, by design rather than by convention.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Automated tooling verifies the scope constraint on every change to the data layer; a query path that could cross stores fails the check.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">04 · Credentials</span><h3>Channel credentials are encrypted at rest.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">OAuth tokens and, for Walmart, pasted API keys are encrypted before storage. Encryption keys are held in Google Cloud Key Management Service, not in application code or configuration. Disconnecting a channel deletes its credential.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Keys never leave Cloud KMS; the application requests decryption at use time and holds plaintext only in memory for the duration of the call.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">05 · Data rights</span><h3>Shopify's three privacy webhooks, with real export and erasure.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">customers/data_request, customers/redact, and shop/redact are implemented and handled automatically. On uninstall, all operational data for the store is deleted when Shopify's erasure request arrives (~48 hours later). Any merchant can request an export or erasure by email.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>Webhook handling is part of the app's Shopify review. The uninstall timeline is documented step by step on <a href="../legal/gdpr/#uninstall">GDPR &amp; Data Rights</a>.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">06 · Payments</span><h3>Scout never sees payment card details.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">All charges are made through Shopify's billing system and appear on your Shopify invoice. Scout receives the plan selected and a charge confirmation, nothing more. There is no card form anywhere in Scout.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>There is no payment code path to secure: Scout has no integration with a card processor.</div></div>
+    <div style="display:grid;grid-template-columns:260px 1fr 320px;gap:30px;padding:30px 0;border-top:1px solid #E7E1D9" data-g="3L"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">07 · Retention</span><h3>Raw third-party API responses are kept 30 days at most.</h3></div><p style="margin:0;font-size:16px;line-height:1.6;color:#3F3F46">Unprocessed replies from channels and other APIs are retained for debugging for a maximum of 30 days, then deleted automatically. Catalog mirror, feed history, and diagnostics are kept while you're installed and deleted on erasure.</p><div style="padding:14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:8px;font-size:13.5px;line-height:1.5;color:#52525B" data-m="copy"><span style="display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E;margin-bottom:6px">How it's enforced</span>A scheduled job deletes raw responses older than 30 days. Retention for every other record type is listed in the <a href="../legal/privacy/#retention">Privacy Policy</a>.</div></div>
   </div>
 </section>
-<section style="position:relative;background:#0A0A0A;padding:84px 70px 88px;overflow:hidden" data-x="sec">
+<section class="infrastructure" style="position:relative;background:#0A0A0A;padding:84px 70px 88px;overflow:hidden" data-x="sec">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start" data-g="2">
     <div><p style="margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#E2703A">Infrastructure and sub-processors</p><h2 style="margin:0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.035em;color:#fff;text-wrap:pretty" data-x="h2">Where it runs, and who else touches product data.</h2><p style="margin:22px 0 0;font-size:16px;line-height:1.6;color:#A8A29A">Only product and store data leaves Scout; shopper personal data cannot, because Scout never holds it. Each recipient processes what it receives under its own terms.</p></div>
     <div style="background:#141312;border:1px solid #2E2A26;border-radius:12px;overflow:hidden"><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Hosting</span><span style="color:#fff">Google Cloud Platform · us-east1 (South Carolina, US)</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Key management</span><span style="color:#fff">Google Cloud Key Management Service</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Sales channels</span><span style="color:#fff">Only the ones you connect · your feed data</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Marketplace taxonomy APIs</span><span style="color:#fff">Amazon, Walmart, eBay · product identifiers</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Competitive price data</span><span style="color:#fff">Search API provider · public shopping listings looked up by product title and GTIN · no customer data · raw responses deleted within 30 days</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid #1F1D1B;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Recommendations</span><span style="color:#fff">AI model provider · product titles, descriptions, attributes and price signals · no customer or order data · not used to train models</span></div><div style="display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;font-size:14.5px" data-g="2" data-m="copy"><span style="color:#8A857F">Billing</span><span style="color:#fff">Shopify · plan and charge status only</span></div></div>
   </div>
 </section>
-<section style="background:#F7F4EF;padding:88px 70px 96px" data-x="sec">
+<section class="assurance" style="background:#F7F4EF;padding:88px 70px 96px" data-x="sec">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start" data-g="2">
     <div><p style="margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#A0431A">What this page does not claim</p><h2 style="margin:0;font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.035em;text-wrap:pretty" data-x="h2">No certifications. No audit badges. Said plainly.</h2></div>
     <div style="display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:16.5px;line-height:1.65;color:#3F3F46">Scout holds no SOC 2, ISO 27001, HIPAA, or PCI certification, has not commissioned a third-party penetration test, and runs no bug bounty. It is operated by one person. If any of that changes, this page will say so — with the report, not a badge.</p><p style="margin:0;font-size:16.5px;line-height:1.65;color:#3F3F46">If you find a security issue, email <a href="mailto:security@meerkatscout.com">security@meerkatscout.com</a> with steps to reproduce. It reaches the person who can fix it.</p><div style="display:flex;gap:18px;margin-top:6px" data-x="btnrow"><a href="../legal/privacy/" style="font-size:14.5px;font-weight:600" data-m="tap">Privacy Policy →</a><a href="../legal/gdpr/" style="font-size:14.5px;font-weight:600" data-m="tap">GDPR &amp; Data Rights →</a><a href="../legal/terms/" style="font-size:14.5px;font-weight:600" data-m="tap">Terms of Service →</a></div></div>
@@ -269,6 +512,8 @@ summary:focus-visible { outline-offset:-3px }
 // available in its parent below 1152px; (2) the mobile menu toggle. Without JS the CSS fallbacks still apply.
 (function () {
   var doc = document, root = doc.documentElement, fits = [].slice.call(doc.querySelectorAll('[data-fit]')), raf = 0;
+  var contents = doc.querySelector("details.contents");
+  if (contents && window.innerWidth < 1024) contents.open = false;
   function num(v) { return parseFloat(v) || 0; }
   function apply() {
     raf = 0;
@@ -297,7 +542,12 @@ summary:focus-visible { outline-offset:-3px }
   }
   btn.addEventListener('click', function () { set(menu.hidden); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); }
+  });
+  doc.addEventListener('focusin', function (e) {
+    if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
+  });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
 })();
 </script>
