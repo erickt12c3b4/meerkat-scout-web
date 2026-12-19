@@ -46,7 +46,6 @@
   [data-r=pricing]{padding:72px 0 0!important}
   [data-r=pricing-wrap]{padding:0 40px!important}
   [data-r=plans]{gap:16px!important}
-  [data-r=plan-chips]{flex-wrap:wrap;row-gap:12px}
   [data-r=cta]{padding:0 40px!important;min-height:0!important;background-position:right bottom!important;background-size:auto 400px!important}
   [data-r=cta-text]{width:100%!important;min-width:0;max-width:560px;padding:64px 0 56px!important}
   [data-r=cta-btns]{flex-wrap:wrap}
@@ -78,7 +77,6 @@
 @media (max-width:899px){
   [data-r=plans]{flex-direction:column!important;max-width:460px!important;align-items:stretch!important}
   [data-r=plans]>div{margin-top:0!important}
-  [data-r=plan-chips]>span{border-left:0!important;padding:0 12px!important}
   [data-r=cta]{background-size:auto 280px!important;background-position:right -60px bottom!important}
   [data-r=cta-text]{max-width:none;padding:56px 0 250px!important}
 }
@@ -349,4 +347,5 @@
 :is([data-r=price-text],[data-r=conv-text]) span[style*="background:#4E7A57"] svg {stroke:var(--rust)}
 [data-r=conv-text] span[style*="background:#4E7A57"] {box-shadow:inset 0 0 0 1.6px var(--ember)}
 [data-r=conv-text] span[style*="background:#4E7A57"] svg {stroke:var(--ember)}
-[data-r=plan-chips] svg {stroke:var(--rust)}
+[data-r=pricing-wrap] .terms {justify-content:center; width:100%; max-width:1160px; margin-top:34px; box-sizing:border-box}
+@media(max-width:899px){ [data-r=pricing-wrap] .terms {max-width:460px} }
