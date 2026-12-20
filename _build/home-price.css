@@ -1,3 +1,6 @@
+/* On direct visits, settle the page before the greeting or a tap can start. */
+html:has(#scout-greeting:target) {scroll-behavior:auto}
+
 /* Keep the sample workspace's layout fixed as the portrait grows to the left. */
 .price-scout {position:relative; display:block; flex:none; width:92px; height:92px; scroll-margin-top:clamp(120px,65vh,780px)}
 .price-portrait {
