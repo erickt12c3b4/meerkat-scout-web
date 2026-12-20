@@ -3,7 +3,6 @@
   const hero = document.querySelector('.lookout');
   const video = hero.querySelector('video');
   const scout = video.parentElement;
-  const caption = hero.querySelector('figcaption');
   const button = hero.querySelector('button');
   const label = button.querySelector('span');
   const icon = button.querySelector('path');
@@ -11,7 +10,6 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canWebM = video.canPlayType('video/webm; codecs="vp9"');
   const canHEVC = video.canPlayType('video/mp4; codecs="hvc1"');
-  if (!canWebM && !canHEVC) return;
 
   const shoe = hero.querySelector('.shoe');
   const rows = hero.querySelectorAll('.mapping-row');
@@ -52,130 +50,208 @@
     });
   }
 
-  let frame = 0;
-  function sync() {
-    const t = video.currentTime;
-    if (t >= 3.95) showCard(t);
-    if (!video.paused && t < 7.1) frame = requestAnimationFrame(sync);
-  }
-  function control(text, playing) {
+  function control(text, playing = false) {
     label.textContent = text;
+    button.setAttribute('aria-label', text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : ''));
     icon.setAttribute('d', playing ? 'M7 6h2v8H7zM11 6h2v8h-2z' : 'M8 5.9v8.2l6-4.1z');
   }
 
-  // Some browsers decode the color layer but discard alpha. Keep the still
-  // until we see both a clear corner and an opaque pixel on Scout's vest.
+  // A positive codec check doesn't guarantee that the browser decodes alpha.
   function transparent() {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 20;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0, 20, 20);
-    return ctx.getImageData(0, 0, 1, 1).data[3] < 16 &&
-      ctx.getImageData(10, 10, 1, 1).data[3] > 235;
+    const probe = document.createElement('canvas');
+    probe.width = probe.height = 12;
+    const ctx = probe.getContext('2d');
+    ctx.drawImage(video, 0, 0, 12, 12);
+    const data = ctx.getImageData(0, 0, 12, 12).data;
+    return data[3] < 20 && data.some((value, i) => i % 4 === 3 && value > 200);
   }
 
-  // Only reveal a decoded frame. A browser may fire "playing" before its
-  // first frame is readable, or only support the other transparent format.
-  let checkTimer, checkFrame;
-  function cancelCheck() {
-    clearTimeout(checkTimer);
-    if (checkFrame != null) video.cancelVideoFrameCallback(checkFrame);
-    checkFrame = null;
+  // Only used when a native transparent format is unavailable. The H.264
+  // frame carries color on the left and its grayscale matte on the right.
+  function matteRenderer() {
+    const w = video.videoWidth / 2, h = video.videoHeight;
+    const buffer = document.createElement('canvas');
+    buffer.width = w * 2;
+    buffer.height = h;
+    const ctx = buffer.getContext('2d', {willReadFrequently:true});
+    const output = document.createElement('canvas');
+    output.width = w;
+    output.height = h;
+    output.setAttribute('aria-hidden', 'true');
+    const display = output.getContext('2d');
+    scout.append(output);
+    return () => {
+      ctx.drawImage(video, 0, 0);
+      const color = ctx.getImageData(0, 0, w, h);
+      const mask = ctx.getImageData(w, 0, w, h).data;
+      const pixels = color.data;
+      for (let i = 3; i < pixels.length; i += 4) pixels[i] = mask[i - 2];
+      display.putImageData(color, 0, 0);
+    };
   }
-  function verifyFrame(final) {
-    if (video.paused || button.hidden) return;
-    try {
-      if (transparent()) {
-        cancelCheck();
+
+  const apple = /Mac|iPhone|iPad|iPod/.test(navigator.platform) && /Apple/.test(navigator.vendor)
+    || /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const native = apple && canHEVC ? '-apple.mp4' : canWebM ? '.webm' : null;
+  const canMP4 = video.canPlayType('video/mp4; codecs="avc1.64001F"');
+  if (!native && !canMP4) return;
+  video.muted = video.defaultMuted = true;
+  video.playsInline = true;
+  video.disablePictureInPicture = true;
+
+  let usingMatte = !native, draw, frame, lastFrame = -1;
+  let loading, objectURL, visible = false;
+  let wantsPlay = !navigator.connection?.saveData && !/(^|-)2g$/.test(navigator.connection?.effectiveType);
+  function sync() {
+    if (video.paused) return;
+    if (!video.videoWidth) {
+      frame = requestAnimationFrame(sync);
+      return;
+    }
+    const t = video.currentTime;
+    const index = Math.floor(t * 24);
+    if (lastFrame !== index) {
+      lastFrame = index;
+      if (!scout.classList.contains('has-frame')) {
+        if (usingMatte) {
+          draw = matteRenderer();
+          scout.classList.add('with-matte');
+        } else {
+          let clear = false;
+          try { clear = transparent(); } catch { /* Try the compatibility file. */ }
+          if (!clear) {
+            if (t > .35) return failed();
+            frame = requestAnimationFrame(sync);
+            return;
+          }
+        }
         scout.classList.add('has-frame');
-        return;
       }
-    } catch { /* Keep the still visible until the last check. */ }
-    if (final) unavailable();
+      if (draw) draw();
+      if (t >= 3.95) showCard(t);
+    }
+    if (draw || t < 7.1) frame = requestAnimationFrame(sync);
   }
 
-  const formats = [];
-  if (canWebM) formats.push('.webm');
-  if (canHEVC) formats.push('-apple.mp4');
-  if (/Apple/.test(navigator.vendor) || /iPad|iPhone|iPod/.test(navigator.userAgent)) formats.reverse();
-  let format = 0;
-  let clip;
-  function setMode() {
-    const still = motion.matches || format >= formats.length;
-    button.hidden = still;
-    fallback.hidden = !still;
-    if (!still) return;
-    cancelCheck();
-    scout.classList.remove('has-frame');
+  function unload() {
+    loading?.abort();
+    loading = null;
+    cancelAnimationFrame(frame);
     video.pause();
     if (video.hasAttribute('src')) {
       video.removeAttribute('src');
       video.load();
     }
-    cancelAnimationFrame(frame);
+    if (objectURL) URL.revokeObjectURL(objectURL);
+    objectURL = draw = null;
+    lastFrame = -1;
+    scout.querySelector('canvas')?.remove();
+    scout.classList.remove('has-frame', 'with-matte');
     showCard(8);
-    control('See how it works', false);
   }
-  function unavailable() {
-    if (!video.hasAttribute('src')) return;
-    cancelCheck();
-    scout.classList.remove('has-frame');
-    if (++format < formats.length) playClip();
-    else setMode();
-  }
-  function playClip() {
-    // Keep the same resolution on resume, even after a screen rotation.
-    if (!video.hasAttribute('src')) {
-      const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
-      clip = 'assets/scout/hero/scout' + (large ? '-hd' : '');
+  function failed() {
+    unload();
+    if (!usingMatte && canMP4) {
+      usingMatte = true;
+      update();
+    } else {
+      wantsPlay = false;
+      control('Retry animation');
     }
-    const src = clip + formats[format];
-    if (video.getAttribute('src') !== src) video.src = src;
+  }
+
+  async function start() {
+    if (loading || !video.paused) return;
+    if (!video.hasAttribute('src')) {
+      control('Loading…');
+      const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
+      const file = usingMatte ? 'scout-compat.mp4' : 'scout' + (large ? '-hd' : '') + native;
+      const url = 'assets/scout/hero/' + file + '?v=2';
+      if (file.endsWith('.mp4')) {
+        // Pages can return the entire file to a range request. A local blob
+        // lets WebKit seek without depending on byte ranges from the host.
+        const request = new AbortController();
+        loading = request;
+        try {
+          const res = await fetch(url, {signal:request.signal});
+          if (!res.ok) throw new Error('Video unavailable');
+          const blob = await res.blob();
+          if (request.signal.aborted) return;
+          objectURL = URL.createObjectURL(blob);
+          video.src = objectURL;
+        } catch {
+          if (!request.signal.aborted) failed();
+          return;
+        }
+        loading = null;
+        if (!wantsPlay || document.hidden || !visible) return;
+      } else video.src = url;
+    }
     if (video.ended) video.currentTime = 0;
-    video.play().catch(error => {
-      if (video.getAttribute('src') !== src || error.name === 'AbortError') return;
-      if (error.name === 'NotAllowedError') control('Play', false);
-      else unavailable();
-    });
+    const src = video.src;
+    try {
+      await video.play();
+    } catch (error) {
+      if (video.src !== src || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') {
+        wantsPlay = false;
+        control('Play Scout');
+      } else failed();
+    }
+  }
+  function update() {
+    button.hidden = motion.matches;
+    fallback.hidden = !motion.matches;
+    if (motion.matches) return unload();
+    if (!visible || document.hidden || !wantsPlay) {
+      video.pause();
+      control(video.ended ? 'Replay' : video.currentTime ? 'Resume' : 'Play Scout');
+      return;
+    }
+    start();
   }
 
   button.addEventListener('click', () => {
-    if (!video.paused) {
-      video.pause();
-      return;
+    // A tap while buffering should never cancel the user's first play.
+    wantsPlay = video.paused || !scout.classList.contains('has-frame');
+    if (wantsPlay && !visible) {
+      scout.scrollIntoView({block:'center'});
+      visible = true;
     }
-    // When the demo stacks below its controls, reveal the channels without
-    // scrolling the Pause button behind the sticky header.
-    if (button.getBoundingClientRect().top < scout.getBoundingClientRect().top) {
-      const space = button.getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom - 12;
-      const delta = Math.min(space, caption.getBoundingClientRect().bottom + 12 - innerHeight);
-      if (delta > 0) window.scrollBy({top:delta, behavior:'smooth'});
-    }
-    playClip();
+    update();
   });
-  video.addEventListener('play', () => control('Pause', true));
   video.addEventListener('playing', () => {
-    if (button.hidden) return;
-    if (!scout.classList.contains('has-frame')) {
-      cancelCheck();
-      checkTimer = setTimeout(() => verifyFrame(true), 350);
-      if (video.requestVideoFrameCallback) checkFrame = video.requestVideoFrameCallback(() => verifyFrame(false));
-      else verifyFrame(false);
-    }
+    if (!wantsPlay || motion.matches || document.hidden || !visible) return video.pause();
+    control('Pause', true);
     cancelAnimationFrame(frame);
     showCard(video.currentTime);
     sync();
   });
   video.addEventListener('pause', () => {
-    cancelCheck();
     cancelAnimationFrame(frame);
-    if (!button.hidden) control(video.ended ? 'Replay' : 'Resume', false);
+    if (video.paused && !video.ended) control(video.currentTime ? 'Resume' : 'Play Scout');
   });
   video.addEventListener('ended', () => {
-    control('Replay', false);
+    wantsPlay = false;
     showCard(8);
+    control('Replay');
   });
-  video.addEventListener('error', unavailable);
-  motion.addEventListener('change', setMode);
-  setMode();
+  video.addEventListener('error', () => { if (video.error && video.hasAttribute('src')) failed(); });
+  motion.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+
+  // Let the still paint before requesting one silent clip. Play once per
+  // page load, and stop the video clock when the artwork leaves the screen.
+  update();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!('IntersectionObserver' in window)) {
+      visible = true;
+      update();
+      return;
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }, {rootMargin:'-64px 0px 0px'}).observe(scout);
+  }));
 })();

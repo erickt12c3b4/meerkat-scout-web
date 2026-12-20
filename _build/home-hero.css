@@ -19,6 +19,7 @@
 .opening-actions [hidden] {display:none!important}
 .opening-actions a:first-child {padding:0 26px; background:#ac481a; color:#fff; border-radius:9px}
 .opening-actions :is(a span,svg) {color:var(--ember)}
+.lookout .opening-actions button:not([hidden]) {min-width:114px; justify-content:flex-start}
 .opening-actions button:hover {color:var(--ember)}
 .scout-demo {
   --panel:370px; --pad:24px; --radius:20px; --paper:#fffefa;
@@ -45,9 +46,9 @@
   content:""; position:absolute; left:12%; bottom:-1%; width:65%; height:7%; transform:rotate(4deg);
   background:radial-gradient(ellipse,#140b05e8 20%,#140b0577 46%,transparent 71%); filter:blur(4px);
 }
-.scout :is(img,video) {position:relative; display:block; width:100%; height:auto; aspect-ratio:512/672; filter:drop-shadow(3px 9px 8px #24160c35)}
-.scout video {position:absolute; inset:0; opacity:0}
-.scout.has-frame video {opacity:1}
+.scout :is(img,video,canvas) {position:relative; display:block; width:100%; height:auto; aspect-ratio:512/672; filter:drop-shadow(3px 9px 8px #24160c35)}
+.scout :is(video,canvas) {position:absolute; inset:0; opacity:0}
+.scout.has-frame:not(.with-matte) video,.scout.has-frame canvas {opacity:1}
 .scout.has-frame img {visibility:hidden}
 .scout-demo::before {
   content:""; grid-column:2; grid-row:1/4; background:var(--paper); border-radius:var(--radius);
