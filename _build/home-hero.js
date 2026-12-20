@@ -170,7 +170,7 @@
       control('Loading…');
       const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
       const file = usingMatte ? 'scout-compat.mp4' : 'scout' + (large ? '-hd' : '') + native;
-      const url = 'assets/scout/hero/' + file + '?v=2';
+      const url = 'assets/scout/hero/' + file + '?v=3';
       if (file.endsWith('.mp4')) {
         // Pages can return the entire file to a range request. A local blob
         // lets WebKit seek without depending on byte ranges from the host.

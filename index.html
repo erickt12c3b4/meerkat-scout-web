@@ -783,7 +783,7 @@ summary:focus-visible {outline-offset:-4px}
   <figure class="scout-demo" id="scout-demo">
     <div class="forest" aria-hidden="true"></div>
     <div class="scout">
-      <img src="assets/scout/hero/scout-point.webp" srcset="assets/scout/hero/scout-point.webp 512w, assets/scout/hero/scout-point-hd.webp 1024w" sizes="(max-width:420px) 170px, (max-width:699px) 252px, 410px" width="512" height="672" fetchpriority="high" alt="Scout pointing to the example product">
+      <img src="assets/scout/hero/scout-point.webp?v=3" srcset="assets/scout/hero/scout-point.webp?v=3 512w, assets/scout/hero/scout-point-hd.webp?v=3 1024w" sizes="(max-width:420px) 170px, (max-width:699px) 252px, 410px" width="512" height="672" fetchpriority="high" alt="Scout pointing to the example product">
       <video width="512" height="672" playsinline muted preload="none" aria-hidden="true"></video>
     </div>
     <div class="feed-example">
@@ -1066,7 +1066,7 @@ summary:focus-visible {outline-offset:-4px}
       control('Loading…');
       const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
       const file = usingMatte ? 'scout-compat.mp4' : 'scout' + (large ? '-hd' : '') + native;
-      const url = 'assets/scout/hero/' + file + '?v=2';
+      const url = 'assets/scout/hero/' + file + '?v=3';
       if (file.endsWith('.mp4')) {
         // Pages can return the entire file to a range request. A local blob
         // lets WebKit seek without depending on byte ranges from the host.
