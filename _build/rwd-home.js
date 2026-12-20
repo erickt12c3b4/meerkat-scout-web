@@ -14,6 +14,8 @@
       var nat = num(el.getAttribute('data-fit')), p = el.parentElement, ps = getComputedStyle(p), es = getComputedStyle(el);
       var avail = p.clientWidth - num(ps.paddingLeft) - num(ps.paddingRight) - Math.max(0, num(es.marginLeft)) - Math.max(0, num(es.marginRight));
       el.style.zoom = Math.min(1, Math.max(.2, avail / nat)).toFixed(4);
+      // Let the recommendation below the price charts keep its native text size.
+      if (el.dataset.r === 'price-mock') el.style.setProperty('--chart-zoom', el.style.zoom);
     });
   }
   function queue() { if (!raf) raf = requestAnimationFrame(apply); }

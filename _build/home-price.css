@@ -1,8 +1,25 @@
 /* On direct visits, settle the page before the greeting or a tap can start. */
 html:has(#scout-greeting:target) {scroll-behavior:auto}
 
-/* Keep the sample workspace's layout fixed as the portrait grows to the left. */
-.price-scout {position:relative; display:block; flex:none; width:92px; height:92px; scroll-margin-top:clamp(120px,65vh,780px)}
+.price-advice {
+  display:flex; align-items:center; gap:20px; padding:20px 22px; min-height:238px;
+  background:#fdfcfa; --portrait-size:2.32;
+}
+.price-message {min-width:0; flex:1; font-size:17px; line-height:1.45; font-weight:500; color:var(--ink)}
+.price-confidence {
+  display:flex; align-items:center; gap:9px; margin-top:12px;
+  font-size:13px; font-weight:400; color:#6b655e;
+}
+.price-actions {display:flex; flex:none; flex-direction:column; width:190px; gap:10px}
+.price-assurance {
+  display:flex; align-items:center; gap:11px; padding:16px 22px; background:#f7f4ef;
+  border-top:1px solid #ede8e1; font-size:14px; color:#3b3833;
+}
+/* Reserve the space before playback. Only the portrait grows. */
+.price-scout {
+  position:relative; display:block; flex:none; width:92px; aspect-ratio:1;
+  margin-left:34px; scroll-margin-top:min(77vh,100vh - 178px,870px);
+}
 .price-portrait {
   position:absolute; inset:0; display:block; border-radius:50%; background:#f1ede7;
   transform-origin:right center;
@@ -20,10 +37,29 @@ html:has(#scout-greeting:target) {scroll-behavior:auto}
 }
 .price-portrait button:is(:hover,:focus-visible,[data-show]) svg {opacity:1}
 .price-portrait button:focus-visible {outline-offset:2px}
-@media (max-width:460px) {
-  /* Compensate for the mockup zoom when linking here or tapping the still. */
-  .price-scout {scroll-margin-top:min(130vh,1100px)}
-  .price-advice:not(.greeting) .price-portrait button::before {content:""; position:absolute; inset:-20%}
+@media (max-width:767px) {
+  /* Keep the chart and its sidebar together, then use the full card for Scout. */
+  .price-window {display:grid!important; grid-template-columns:80px minmax(0,1fr)}
+  .price-window>div:first-child {grid-row:1 / 4}
+  .price-body {display:contents!important}
+  .price-advice,.price-assurance {grid-column:1 / -1; zoom:calc(1 / var(--chart-zoom,.42))}
+  .price-advice {
+    display:grid; grid-template-columns:min(40%,156px) minmax(0,1fr);
+    gap:16px 20px; padding:20px 16px 16px; --portrait-size:1.54;
+  }
+  .price-scout {width:70%; margin:0 auto; scroll-margin-top:54vh}
+  .price-portrait {transform-origin:center}
+  .price-message {display:contents; font-size:16px; line-height:1.4}
+  .price-message>span:first-child {display:flex; align-items:center; min-height:min(36vw,168px)}
+  .price-confidence,.price-actions {grid-column:1 / -1; justify-content:center; margin:0}
+  .price-actions {width:auto; flex-direction:row; gap:8px; text-align:center}
+  .price-actions>span {display:grid; place-items:center; min-height:44px; padding:10px!important}
+  .price-actions>span:first-child {flex:1}
+  .price-actions>span:last-child {min-width:28%}
+  .price-assurance {padding:14px 16px; line-height:1.5}
+}
+@media (max-height:420px) {
+  .price-scout {scroll-margin-top:50vh}
 }
 @media (prefers-reduced-motion:no-preference) {
   .price-portrait {transition:transform .38s cubic-bezier(.2,.76,.25,1),box-shadow .32s ease}
@@ -31,7 +67,7 @@ html:has(#scout-greeting:target) {scroll-behavior:auto}
   .price-advice {transition:background-color .35s ease}
   .price-advice.greeting {background-color:#fcf6ef}
   .greeting .price-portrait {
-    transform:translate(8px,-15px) scale(1.98); z-index:1;
+    transform:scale(var(--portrait-size)); z-index:1;
     box-shadow:0 0 0 2px var(--pearl),0 0 0 3px var(--rust),0 5px 15px #24160c33;
   }
   .greeting video {opacity:1; transition-delay:0s}

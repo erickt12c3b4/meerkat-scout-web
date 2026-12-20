@@ -57,7 +57,7 @@
       const request = new AbortController();
       loading = request;
       try {
-        const res = await fetch('assets/scout/price-greeting.mp4', {signal:request.signal});
+        const res = await fetch('assets/scout/price-greeting.mp4?v=2', {signal:request.signal});
         if (!res.ok) throw new Error('Greeting unavailable');
         const blob = await res.blob();
         if (request.signal.aborted) return;
@@ -84,6 +84,7 @@
   button.addEventListener('click', () => {
     autoplay = false;
     wanted = video.paused;
+    if (wanted && !visible) portrait.scrollIntoView({block:'center'});
     if (!wanted) control('Play', true);
     update();
   });
@@ -103,7 +104,7 @@
   control('Play', manual);
   update();
 
-  const observer = new IntersectionObserver(entries => {
+  function onVisibility(entries, observer) {
     for (const {target, intersectionRatio} of entries) {
       if (target === portrait) {
         // Wait for room to expand, then allow play until Scout leaves the screen.
@@ -125,6 +126,17 @@
         target.classList.add('in-view');
       }
     }
-  }, {threshold:[0,.35,.9], rootMargin:'-80px 0px -36px'});
-  [range, history, portrait].forEach(el => observer.observe(el));
+  }
+  // Reserve space for the sticky header and the enlarged portrait. A phone
+  // rotated to landscape can have less than 360px of total vertical room.
+  const short = matchMedia('(max-height:359px)');
+  let observer;
+  function observe() {
+    observer?.disconnect();
+    const rootMargin = short.matches ? '-116px 0px -50px' : '-156px 0px -80px';
+    observer = new IntersectionObserver(onVisibility, {threshold:[0,.35,.9], rootMargin});
+    [range, history, portrait].forEach(el => observer.observe(el));
+  }
+  short.addEventListener('change', observe);
+  observe();
 })();
