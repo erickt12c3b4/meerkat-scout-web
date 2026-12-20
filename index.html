@@ -300,44 +300,8 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-r=foot-bar]{padding:18px 20px 28px!important}
   [data-r=diag-text] h2,[data-r=price-text] h2,[data-r=conv-text] h2,[data-r=chan-panel] h2,[data-r=pricing-h2],[data-r=how-head] h2{font-size:34px!important}
 }
-/* The hero's crop and signals live on one 660px stage. Only the stage scales. */
-.lookout {
-  background:radial-gradient(ellipse at 78% 46%,#39271c 0, transparent 52%),#131211;
-  color:var(--pearl); display:grid; grid-template-columns:minmax(0,1fr) 660px;
-  align-items:center; padding:48px var(--gutter) 54px; overflow:hidden;
-}
-.opening-copy {position:relative; z-index:1}
-.opening-copy .kicker,[data-r=diag-text] .kicker,[data-r=conv-text] .kicker {color:var(--ember)}
-#opening {
-  margin:28px 0; font-size:86px; letter-spacing:-.063em; line-height:.99; font-weight:680;
-}
-#opening span, [data-r=diag] h2 span, [data-r=conv] h2 span {color:var(--ember)}
-.opening-copy>p:not(.kicker) {margin:0; color:#d7d0c7; font-size:20px; line-height:1.5; max-width:510px; text-wrap:pretty}
-.opening-actions {display:flex; align-items:center; gap:24px; margin-top:36px; flex-wrap:wrap}
-.opening-actions a {
-  display:inline-flex;align-items:center; justify-content:center; gap:22px; height:54px; color:var(--pearl);
-  font-size:16px; font-weight:600; letter-spacing:-.02em; text-decoration:none;
-}
-.opening-actions a:first-child {background:#ad4512; border-radius:8px; padding:0 24px}
-.opening-actions span {font-size:21px; font-weight:400}
-.opening-actions a+a {text-decoration:underline; text-decoration-color:#8d8177; text-underline-offset:6px}
-.lookout-art {margin:0;position:relative}
-.lens {width:660px; height:554px; margin:auto; position:relative; isolation:isolate}
-.portrait {
-  position:absolute; width:538px; height:538px; top:8px; left:68px;
-  border-radius:50%; box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738, 0 24px 50px #0006;
-}
-.portrait img {border-radius:inherit; object-position:100% 50%}
-.portrait::before,.portrait::after {
-  content:""; position:absolute; inset:-35px; border-radius:50%; z-index:-1;
-  border:1px solid #f58b5238;
-}
-.portrait::after {inset:-68px; border-color:#f58b5220}
-.signals>div {color:#171514; border-radius:14px!important; box-shadow:0 14px 34px #130e0b44!important}
-.signals>div:first-child {left:0!important;top:108px!important}
-.signals>div:nth-child(2){left:14px!important;top:190px!important}
-.signals>div:last-child {left:auto!important;right:-12px;top:315px!important}
-.lookout-art .workspace-label {margin:16px auto 0; color:#d7c9bd}
+[data-r=diag-text] .kicker,[data-r=conv-text] .kicker,
+[data-r=diag] h2 span,[data-r=conv] h2 span {color:var(--ember)}
 [data-r=price-text] h2 span {color:var(--rust)}
 [data-r=diag],[data-r=price],[data-r=conv-row] {
   display:grid!important; grid-template-columns:minmax(0,1fr) 744px; align-items:center!important;
@@ -368,9 +332,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 [data-r=root] :is([data-r=diag-text],[data-r=price-text],[data-r=conv-text]) h2+p {font-size:18px!important}
 [data-r=diag-text]>a,[data-r=conv-text]>a {color:var(--ember)!important}
 @media(max-width:1151px){
-  .lookout {grid-template-columns:1fr; gap:44px; padding-block:64px 44px}
-  #opening {font-size:min(10.6vw,82px)}
-  .lookout-art {min-width:0}
   [data-r=root] :is([data-r=diag],[data-r=price],[data-r=conv-row]) {grid-template-columns:minmax(0,1fr); padding:72px var(--gutter)!important; gap:44px!important}
   [data-r=price] .feature-view {grid-row:auto}
   [data-r=root] [data-r=conv-mock] {width:914px!important;box-sizing:border-box}
@@ -378,14 +339,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-r=root] [data-r=pricing-h2]{font-size:clamp(38px,7.2vw,56px)!important}
 }
 @media(max-width:767px){
-  .lookout {padding-block:40px 30px; gap:38px}
-  .opening-copy .kicker {max-width:290px; font-size:11px}
-  #opening {font-size:clamp(38px,12.4vw,72px); margin:20px 0}
-  .opening-copy>p:not(.kicker) {font-size:17px}
-  .opening-actions {margin-top:24px; gap:18px}
-  .opening-actions a {font-size:15px; height:50px; gap:12px}
-  .opening-actions a:first-child {padding:0 17px}
-  .lookout-art .workspace-label {margin-top:22px}
   [data-r=root] :is([data-r=diag],[data-r=price],[data-r=conv-row]) {padding-block:56px!important;gap:32px!important}
 }
 
@@ -436,13 +389,10 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 [data-r=diag-mock] [style*="text-overflow:ellipsis"] {white-space:normal!important; line-height:1.25}
 
 /* ---- Evidence first ----------------------------------------------------------------------------------------------
-   The hero asks for the trial and states its terms. The product view straddles the hero's lower edge at reading
+   The product view straddles the hero's lower edge at reading
    size; the ten destinations follow as a ledger; the platform index gives the header's "Platform" link a place
    to land. --bridge is how far the product view rises into the hero. */
 :root {--bridge:264px}
-.lookout {padding-bottom:calc(58px + var(--bridge))}
-.opening-actions a:first-child {padding:0 28px}
-.opening-actions a+a {gap:10px}
 .catalog-story {display:flow-root; position:relative; background:var(--pearl); padding:0 var(--gutter) 92px}
 .catalog-view {position:relative; z-index:2; display:grid; justify-items:center; margin:calc(-1 * var(--bridge)) 0 0}
 .dashboard {min-width:0; max-width:100%}
@@ -501,7 +451,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 [data-r=how-card] h3 span {display:block; margin-top:3px; font-weight:500; color:#5b534c}
 @media(max-width:1151px){
   :root {--bridge:150px}
-  .lookout {padding-bottom:calc(36px + var(--bridge))}
   .destinations {padding-top:64px}
   .destinations h2 {font-size:clamp(38px,7.2vw,56px)}
   .ledger {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -523,7 +472,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 }
 @media(max-width:767px){
   :root {--bridge:58px}
-  .lookout {padding-bottom:calc(30px + var(--bridge))}
   .terms {margin-top:22px}
   .catalog-story {padding-bottom:56px}
   .catalog-view .workspace-label {margin-top:18px}
@@ -547,6 +495,197 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 [data-r=conv-text] span[style*="background:#4E7A57"] svg {stroke:var(--ember)}
 [data-r=pricing-wrap] .terms {justify-content:center; width:100%; max-width:1160px; margin-top:34px; box-sizing:border-box}
 @media(max-width:899px){ [data-r=pricing-wrap] .terms {max-width:460px} }
+/* Homepage only. The card, its label and the controls are always real page content. */
+[data-r=hdr-right] {display:flex; align-items:center; justify-content:flex-end; gap:24px; font-size:15px; font-weight:500}
+.home-demo {background:var(--rust); color:white; padding:0 20px; font-weight:600; white-space:nowrap}
+.lookout {
+  display:grid; grid-template-columns:1fr 767px; align-items:center;
+  background:#141210; color:var(--pearl); padding:0 var(--gutter) var(--bridge); overflow:hidden;
+}
+.opening-copy {position:relative; z-index:1; margin-bottom:12px}
+.opening-copy .kicker {color:var(--ember); display:block; white-space:nowrap}
+.opening-copy .kicker::before {display:inline-block; vertical-align:middle; margin-right:12px}
+#opening {font-size:84px; line-height:1.03; font-weight:680; letter-spacing:-.061em; margin:28px 0 25px}
+#opening span {color:var(--ember)}
+.opening-copy>p:not(.kicker) {max-width:505px; color:#e4dcd4; font-size:21px; font-weight:430; line-height:1.48; letter-spacing:-.025em}
+.opening-actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px 27px; margin-top:39px}
+.lookout .opening-actions :is(a,button):not([hidden]) {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:55px;
+  font-size:16px; font-weight:600; letter-spacing:-.02em; cursor:pointer;
+}
+.opening-actions [hidden] {display:none!important}
+.opening-actions a:first-child {padding:0 26px; background:#ac481a; color:#fff; border-radius:9px}
+.opening-actions :is(a span,svg) {color:var(--ember)}
+.opening-actions button:hover {color:var(--ember)}
+.scout-demo {
+  --panel:370px; --pad:24px; --radius:20px; --paper:#fffefa;
+  display:grid; grid-template-columns:minmax(0,1fr) var(--panel);
+  grid-template-rows:auto auto auto auto; align-content:start; position:relative; isolation:isolate;
+  padding:68px 0 48px; min-height:680px; line-height:1.25; letter-spacing:-.02em; color:var(--ink);
+}
+/* Anchor the forest to the card. Its opaque surface covers the original portrait.
+   A second crop of the trail places the rock directly under Scout's boots. */
+.forest {position:absolute; inset:0 -72px 0 -601px; z-index:-2; background:url(assets/img-04.webp) right -24px top -22px/1282px auto no-repeat}
+.forest::before,.forest::after {content:""; position:absolute; inset:0}
+.forest::before {
+  background:url(assets/img-04.webp) right 240px top -13px/1350px auto no-repeat;
+  mask-image:linear-gradient(transparent 568px,black 613px),linear-gradient(90deg,black 62%,transparent 74%);
+  mask-composite:intersect;
+}
+.forest::after {
+  background:linear-gradient(0deg,#141210,transparent 110px),
+    linear-gradient(90deg,#141210 32%,#141210fa 38%,#18130fde 45%,#27190d85 52%,#5230101c 64%,transparent 75%),
+    linear-gradient(180deg,#6c390b4d,transparent 25%,transparent 68%,#21140baa);
+}
+.scout {position:relative; grid-column:1; grid-row:1/-1; align-self:start; width:calc(100% + 13px); margin-top:28px}
+.scout::before {
+  content:""; position:absolute; left:12%; bottom:-1%; width:65%; height:7%; transform:rotate(4deg);
+  background:radial-gradient(ellipse,#140b05e8 20%,#140b0577 46%,transparent 71%); filter:blur(4px);
+}
+.scout :is(img,video) {position:relative; display:block; width:100%; height:auto; aspect-ratio:512/672; filter:drop-shadow(3px 9px 8px #24160c35)}
+.scout video {position:absolute; inset:0; opacity:0}
+.scout.has-frame video {opacity:1}
+.scout.has-frame img {visibility:hidden}
+.scout-demo::before {
+  content:""; grid-column:2; grid-row:1/4; background:var(--paper); border-radius:var(--radius);
+  box-shadow:0 34px 65px -9px #1c0e04b3,0 3px 10px #180f0b24; z-index:-1;
+}
+.feed-example,.feed-route,.feed-output,.scout-demo .workspace-label {grid-column:2; padding-inline:var(--pad)}
+.feed-example {grid-row:1; padding-top:23px}
+.feed-label {display:flex; align-items:center; gap:8px; font-size:16px; font-weight:610; line-height:24px; letter-spacing:-.025em}
+.feed-label:first-child svg {width:24px; height:24px; margin-left:-3px}
+.shoe {display:flex; gap:17px; align-items:center; margin:16px 0 20px}
+.shoe img {width:87px; height:82px; object-fit:cover; border-radius:10px; border:1px solid #e7e2da}
+.shoe strong {display:block; font-size:23px; font-weight:650; letter-spacing:-.05em}
+.shoe code {display:block; margin-top:6px; font:500 13px var(--mono); letter-spacing:.02em; color:#5f5752}
+.rules-label {border-top:1px solid var(--rule); padding-top:18px; margin-bottom:13px}
+.rules-label svg,.mapping-row svg {color:var(--rust)}
+.rules-label span:last-child {display:none}
+.mapping-row {display:grid; grid-template-columns:87px 35px 1fr auto; align-items:center; min-height:35px; font-size:16px; color:#5f5752}
+.mapping-row svg,.feed-output a svg {width:16px}
+.mapping-row b {font-weight:550; color:var(--ink)}
+.feed-route {grid-row:2; margin:10px 0 5px}
+.feed-route svg {display:block; width:100%}
+.feed-output {grid-row:3}
+.feed-output ul {list-style:none; display:grid; grid-template-columns:repeat(3,1fr); font-weight:550}
+.feed-output li {display:flex; flex-direction:column; align-items:center; gap:5px}
+.feed-output li svg {width:33px; height:33px}
+.lookout .feed-output a {
+  display:flex; width:100%; justify-content:center; align-items:center; gap:7px; padding:16px 0 18px;
+  margin-top:19px; border-top:1px solid var(--rule); font-weight:600; font-size:16px; color:var(--rust);
+}
+.lookout .feed-output a:hover {text-decoration:underline; filter:none}
+.lookout .feed-output a:focus-visible {outline-color:var(--rust)!important; outline-offset:-3px}
+.scout-demo .workspace-label {grid-row:4; margin-top:19px; color:#fffcf5; letter-spacing:.09em; text-shadow:0 1px 4px #0b0705}
+.scout-demo .workspace-label::before {background:var(--ember)}
+
+@media(max-width:1151px) {
+  .home-contact {display:none}
+  .lookout {grid-template-columns:100%; padding-inline:0}
+  .opening-copy {text-align:center; margin:50px var(--gutter) 18px}
+  #opening {font-size:clamp(44px,8vw,76px); margin:20px 0}
+  .narrow-break {display:none}
+  .opening-copy>p:not(.kicker) {margin-inline:auto; max-width:610px; text-wrap:balance}
+  .opening-actions {justify-content:center; margin-top:24px}
+  .scout-demo {width:min(767px,100% - 64px); margin:auto; min-height:0; padding:44px 0 35px}
+  .scout {margin-top:auto; margin-bottom:-9px}
+  .forest {inset:-24px -144px 0 -180px; background-position:right 48px top -22px}
+  .forest::before {background-position:right 291px top -75px}
+  .forest::after {
+    background:linear-gradient(#141210,transparent 26%,transparent 72%,#141210),
+      linear-gradient(90deg,#141210,transparent 48%,transparent 84%,#141210);
+  }
+}
+@media(max-width:767px){
+  .opening-copy {margin-top:32px}
+  [data-r=hdr-right] .home-demo {font-size:14px; padding-inline:13px!important}
+  .opening-copy .kicker span {display:none}
+  .scout-demo {--panel:340px}
+}
+@media(max-width:699px) {
+  .lookout {--side:clamp(12px,4.1vw,20px)}
+  .opening-copy {text-align:left; width:min(490px,100% - 2 * var(--gutter)); margin:24px auto 31px}
+  .opening-copy .kicker {font-size:11px; letter-spacing:.1em}
+  .opening-copy .kicker::before {width:25px; margin-right:10px}
+  #opening {font-size:min(13vw,72px); margin:15px 0 13px; line-height:1; letter-spacing:-.057em}
+  .narrow-break {display:initial}
+  .opening-copy>p:not(.kicker) {font-size:16.5px; line-height:1.35; letter-spacing:-.02em}
+  .opening-actions {justify-content:start; gap:8px clamp(12px,4vw,20px); margin-top:18px}
+  .lookout .opening-actions :is(a,button):not([hidden]) {min-height:46px; font-size:15.5px; gap:6px}
+  .opening-actions a:first-child {padding-inline:clamp(11px,3.7vw,17px)}
+  .scout-demo {
+    --panel:clamp(196px,52.8vw,234px); --pad:15px; --radius:15px;
+    width:min(462px,100% - 2 * var(--side)); padding:0 0 32px;
+  }
+  .forest {
+    --fade:clamp(0px,50vw - 251px,68px);
+    inset:-43px calc(-1 * var(--side)) 0; background-position:right -22px top 0; background-size:660px auto;
+    mask-image:linear-gradient(90deg,transparent,black var(--fade),black calc(100% - var(--fade)),transparent);
+  }
+  .forest::before {
+    background-size:705px auto; background-position:left -419px top -14px;
+    mask-image:linear-gradient(transparent 290px,black 315px),linear-gradient(90deg,black 42%,transparent 55%);
+  }
+  .forest::after {
+    background:linear-gradient(#141210,transparent 215px,transparent 281px,#141210 370px),
+      linear-gradient(90deg,#17151466,transparent 53%);
+  }
+  .scout {grid-row:1; width:calc(100% + var(--side) + 3px); margin:0 0 -4px calc(-1 * var(--side)); align-self:end}
+  .scout::before {bottom:1%}
+  .scout-demo::before {grid-row:1}
+  .feed-example {padding-top:14px; padding-bottom:13px}
+  .feed-label {gap:6px; line-height:21px}
+  .feed-label:first-child svg {width:20px; height:20px}
+  .shoe {gap:9px; margin:10px 0 12px}
+  .shoe img {width:54px; height:56px; border-radius:7px}
+  .shoe strong {font-size:clamp(16px,4.35vw,19px); letter-spacing:-.04em; white-space:nowrap}
+  .shoe code {font-size:11.5px; margin-top:4px; letter-spacing:0}
+  .rules-label {padding-top:13px; margin-bottom:2px}
+  .rules-label svg {width:17px}
+  .rules-label span:first-of-type {display:none}
+  .rules-label span:last-child {display:inline}
+  .mapping-row {grid-template-columns:auto 20px 1fr; gap:3px; padding-top:11px; line-height:18px}
+  .mapping-row b {grid-column:1/-1; line-height:20px; font-weight:600}
+  .feed-route {width:2px; height:19px; padding:0; margin:0 auto; background:#e0d2c7}
+  .feed-route svg {display:none}
+  .feed-route::after {content:""; display:block; height:100%; background:var(--ember); transform-origin:top; transform:scaleY(var(--fill,1))}
+  .feed-output {grid-column:1/-1; padding:13px 8px 0; background:var(--paper); border-radius:var(--radius)}
+  .feed-output li svg {width:29px; height:29px}
+  .lookout .feed-output a {margin-top:10px; padding:10px 0}
+  .scout-demo .workspace-label {grid-column:1/-1; font-size:11px; margin-top:23px; padding:0}
+}
+@media(min-width:474px) and (max-width:699px) {
+  .feed-example {display:flex; flex-direction:column; justify-content:space-evenly}
+  .shoe img {width:66px; height:66px}
+}
+@media(max-width:359px) {
+  [data-r=hdr] img {height:26px!important}
+  [data-r=hdr-right] .home-demo {padding-inline:9px!important}
+  .lookout .opening-actions :is(a,button):not([hidden]) {font-size:14px}
+  .scout-demo {--panel:183px; --pad:10px}
+  .forest {background-position:right -38px top 0}
+  .feed-output li {font-size:14px}
+}
+
+/* The video clock drives these values, including when paused or replayed. */
+.shoe,.mapping-row,.feed-output li {position:relative; isolation:isolate}
+.shoe::before,.mapping-row::before,.feed-output li::before {
+  content:""; position:absolute; z-index:-1; border-radius:9px; opacity:var(--highlight,0);
+}
+.shoe::before {inset:-6px -8px; background:#f58b521d; box-shadow:inset 0 0 0 1.25px #b55e33}
+.shoe img {transform:scale(calc(1 + .043 * var(--highlight,0)))}
+.mapping-row::before {
+  inset:1px -9px; border-radius:7px; border-left:2px solid var(--rust); background:#fbe8dc;
+  clip-path:inset(0 var(--reveal,0%) 0 0 round 7px);
+}
+.mapping-row svg {transform:translateX(calc(3px * var(--highlight,0)))}
+.mapping-row b {color:color-mix(in srgb,var(--rust) var(--tint,0%),var(--ink))}
+.feed-route g path {stroke-dasharray:1; stroke-dashoffset:calc(1 - var(--fill,1))}
+.feed-output li::before {inset:-4px 3px -5px; background:#fcecdf}
+.feed-output li svg {transform:translateY(calc(-2px * var(--highlight,0))) scale(calc(1 + .095 * var(--highlight,0)))}
+@media(max-width:699px) {
+  .mapping-row::before {inset:6px -7px -4px}
+}
 /* Shared plan hierarchy for the short and full comparison. */
 .plan {
   position:relative; padding:32px!important; margin-top:0!important; border:1px solid var(--rule)!important;
@@ -620,25 +759,60 @@ summary:focus-visible {outline-offset:-4px}
   :is(.opening-actions,.hero-actions,.destinations-head,.parts) a:hover span[aria-hidden], :is([data-r=diag-text],[data-r=conv-text],[data-r=price-text],[data-r=chan-panel])>a:hover svg {transform:translateX(4px)}
   :is(.channel-links,.related,.briefs) a:hover {transform:translateY(-3px)}
 }
-</style></head><body id="top" class="__variable_geist_0tvmz3h __variable_geist_mono_1diim1n"><noscript><style>html{scroll-behavior:smooth}</style></noscript><div style="width:1440px;margin:0 auto;font-family:&quot;Geist&quot;, system-ui, sans-serif;color:#18181B;background:#F7F6F4;position:relative;overflow:clip;-webkit-font-smoothing:antialiased" data-r="root"><header style="position:sticky;top:0;z-index:40;height:80px;background:rgba(250,249,247,.82);backdrop-filter:saturate(1.25) blur(12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px" data-r="hdr"><a href="#top" aria-label="Meerkat Scout home" style="display:flex;align-items:center;gap:10px"><img src="assets/img-03.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;height:42px;width:auto"></a><nav style="display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500;color:#3F3F46" data-r="nav"><span class="nav-group"><a href="#platform" style="color:#3F3F46" class="ix1">Platform</a><span class="nav-panel"><a href="platform/feed-management/">Feed Management</a><a href="platform/diagnostics/">Diagnostics</a><a href="platform/rules-engine/">Rules Engine</a><a href="platform/price-intelligence/">Price Intelligence</a><a href="platform/conversion-intelligence/">Conversion Intelligence</a></span></span><a href="channels/" style="color:#3F3F46" class="ix1">Channels</a><a href="help/" style="color:#3F3F46" class="ix1">Resources</a><a href="pricing/" style="color:#3F3F46" class="ix1">Pricing</a></nav><div style="display:flex;align-items:center;justify-content:flex-end;gap:20px" data-r="hdr-right"><a href="help/#install" style="font-size:14.5px;font-weight:500;color:#3F3F46" class="ix1" data-r="signin" data-cta="signin">Sign in</a><a data-hdr="demo" href="demo/" style="font-family:inherit;font-size:14.5px;font-weight:600;color:#fff;background:#A84613;border:0;border-radius:6px;padding:11px 20px;cursor:pointer;box-shadow:0 1px 2px rgba(24,24,27,.10)" class="ix2">Book a demo</a><a href="help/#install" data-hdr="trial" data-cta="trial" style="font-family:inherit;font-size:14.5px;font-weight:600;color:#fff;background:#A84613;border:0;border-radius:6px;padding:11px 20px;cursor:pointer;box-shadow:0 1px 2px rgba(24,24,27,.10)">Start free trial</a><button data-r="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ms-menu" style="display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E6E1D9;border-radius:8px;background:#fff;color:#171514;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav id="ms-menu" data-r="menu" aria-label="Menu" hidden="" style="position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;padding:6px 24px 18px;background:#FAF9F7;border-bottom:1px solid #E6E1D9;box-shadow:0 18px 40px rgba(24,24,27,.08)"><a href="#platform" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Platform</a><div class="menu-subs"><a href="platform/feed-management/" class="menu-sub">Feed Management</a><a href="platform/diagnostics/" class="menu-sub">Diagnostics</a><a href="platform/rules-engine/" class="menu-sub">Rules Engine</a><a href="platform/price-intelligence/" class="menu-sub">Price Intelligence</a><a href="platform/conversion-intelligence/" class="menu-sub">Conversion Intelligence</a></div><a href="channels/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Channels</a><a href="help/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Resources</a><a href="pricing/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Pricing</a><a href="help/#install" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:500;color:#52525B" data-cta="signin">Sign in</a><div class="menu-actions"><a href="demo/">Book a demo</a><a href="help/#install" data-cta="trial">Start free trial</a></div></nav></header><section class="lookout" aria-labelledby="opening">
+</style></head><body id="top" class="__variable_geist_0tvmz3h __variable_geist_mono_1diim1n"><noscript><style>html{scroll-behavior:smooth}</style></noscript><div style="width:1440px;margin:0 auto;font-family:&quot;Geist&quot;, system-ui, sans-serif;color:#18181B;background:#F7F6F4;position:relative;overflow:clip;-webkit-font-smoothing:antialiased" data-r="root"><header style="position:sticky;top:0;z-index:40;height:80px;background:rgba(250,249,247,.82);backdrop-filter:saturate(1.25) blur(12px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px" data-r="hdr"><a href="#top" aria-label="Meerkat Scout home" style="display:flex;align-items:center;gap:10px"><img src="assets/img-03.png" width="1510" height="370" alt="Meerkat Scout" style="display:block;height:42px;width:auto"></a><nav style="display:flex;align-items:center;gap:34px;font-size:14.5px;font-weight:500;color:#3F3F46" data-r="nav"><span class="nav-group"><a href="#platform" style="color:#3F3F46" class="ix1">Platform</a><span class="nav-panel"><a href="platform/feed-management/">Feed Management</a><a href="platform/diagnostics/">Diagnostics</a><a href="platform/rules-engine/">Rules Engine</a><a href="platform/price-intelligence/">Price Intelligence</a><a href="platform/conversion-intelligence/">Conversion Intelligence</a></span></span><a href="channels/" style="color:#3F3F46" class="ix1">Channels</a><a href="help/" style="color:#3F3F46" class="ix1">Resources</a><a href="pricing/" style="color:#3F3F46" class="ix1">Pricing</a></nav><div data-r="hdr-right">
+  <a class="home-contact" href="contact/">Contact</a>
+  <a class="home-demo" href="demo/">Request a demo</a>
+  <button data-r="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ms-menu" style="display:none;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #E6E1D9;border-radius:8px;background:#fff;color:#171514;cursor:pointer;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div><nav id="ms-menu" data-r="menu" aria-label="Menu" hidden="" style="position:absolute;left:0;right:0;top:100%;z-index:50;flex-direction:column;padding:6px 24px 18px;background:#FAF9F7;border-bottom:1px solid #E6E1D9;box-shadow:0 18px 40px rgba(24,24,27,.08)"><a href="#platform" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Platform</a><div class="menu-subs"><a href="platform/feed-management/" class="menu-sub">Feed Management</a><a href="platform/diagnostics/" class="menu-sub">Diagnostics</a><a href="platform/rules-engine/" class="menu-sub">Rules Engine</a><a href="platform/price-intelligence/" class="menu-sub">Price Intelligence</a><a href="platform/conversion-intelligence/" class="menu-sub">Conversion Intelligence</a></div><a href="channels/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Channels</a><a href="help/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Resources</a><a href="pricing/" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:600;color:#171514">Pricing</a><a href="help/#install" style="display:block;padding:15px 0;border-bottom:1px solid #EDE9E4;font-size:17px;font-weight:500;color:#52525B" data-cta="signin">Sign in</a><div class="menu-actions"><a href="contact/">Contact</a><a href="help/#install" data-cta="trial">Start free trial</a></div></nav></header><section class="lookout" aria-labelledby="opening">
   <div class="opening-copy">
-    <p class="kicker">Product feed management + commerce intelligence</p>
-    <h1 id="opening">Every product.<br> Ready for<br> <span>every channel.</span></h1>
-    <p>Clean, enrich, validate, and publish your catalog everywhere—then see exactly what to fix and where to grow.</p>
+    <p class="kicker">Product feed management<span> + commerce intelligence</span></p>
+    <h1 id="opening">Every product.<br>Ready for<br class="narrow-break"> <span>every channel.</span></h1>
+    <p>Turn your Shopify catalog into feeds for ten channels. See what needs fixing before you publish.</p>
     <div class="opening-actions">
-      <a href="help/#install" data-cta="trial" data-m="tap">Start free trial</a>
-      <a href="demo/" data-m="tap">Book a demo <span aria-hidden="true">→</span></a>
+      <a href="demo/" data-m="tap">Request a demo</a>
+      <a href="#how" data-m="tap">See how it works <span aria-hidden="true">→</span></a>
+      <button type="button" hidden aria-controls="scout-demo" data-m="tap">
+        <span>See how it works</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/>
+          <path d="M8 5.9v8.2l6-4.1z"/>
+        </svg>
+      </button>
     </div>
-    <ul class="terms">
-      <li>14-day free trial</li>
-      <li>No card required</li>
-      <li>Billed monthly through Shopify</li>
-    </ul>
   </div>
-  <figure class="lookout-art">
-    <div class="lens" data-fit="660" aria-hidden="true">
-      <div class="portrait"><img fetchpriority="high" decoding="async" src="assets/img-04.webp" alt="Scout, the Meerkat Scout mascot, standing watch over a jungle canopy" style="display:block;width:100%;height:100%;object-fit:cover"></div>
-      <div class="signals"><div style="position:absolute;left:748px;top:75px;width:178px;display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #EDE9E4;border-radius:10px;box-shadow:0 10px 28px rgba(24,24,27,.10)"><span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#FDF1E3;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D98B2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><span><span style="display:block;font-size:13.5px;font-weight:600;color:#18181B">Missing GTIN</span><span style="display:block;font-size:11.5px;color:#6B655E;margin-top:2px">SKU-88421</span></span></div><div style="position:absolute;left:752px;top:180px;width:178px;display:flex;align-items:center;gap:11px;padding:13px 14px;background:#fff;border:1px solid #EDE9E4;border-radius:10px;box-shadow:0 10px 28px rgba(24,24,27,.10)"><span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#2E9B63;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span><span style="display:block;font-size:13.5px;font-weight:600;color:#18181B">Approved</span><span style="display:block;font-size:11.5px;color:#6B655E;margin-top:2px">SKU-88421</span></span></div><div style="position:absolute;left:690px;top:288px;width:252px;padding:16px 18px 14px;background:#fff;border:1px solid #EDE9E4;border-radius:10px;box-shadow:0 14px 34px rgba(24,24,27,.12)"><p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#18181B">Feed health</p><div style="display:flex;align-items:center;gap:16px"><div style="position:relative;width:88px;height:88px;flex:none;border-radius:50%;background:conic-gradient(from 0deg,#E1712A 0 24%,#EAE8E4 24% 30.5%,#2E9B63 30.5% 100%)"><div style="position:absolute;inset:11px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1"><span style="font-size:23px;font-weight:700;letter-spacing:-.02em">86</span><span style="font-size:10px;color:#6B655E;margin-top:3px">/100</span></div></div><div style="flex:1;display:flex;flex-direction:column;gap:9px;font-size:11.5px"><span style="display:flex;justify-content:space-between"><span style="color:#71717A">Products</span><span style="font-weight:600;color:#3F3F46">12,847</span></span><span style="display:flex;justify-content:space-between"><span style="color:#71717A">Errors</span><span style="font-weight:600;color:#DC2626">126</span></span><span style="display:flex;justify-content:space-between"><span style="color:#71717A">Warnings</span><span style="font-weight:600;color:#A0431A">384</span></span></div></div><div style="margin-top:14px;padding-top:11px;border-top:1px solid #F1EFEC;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#6B655E"><span>View full report</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8E8E94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></div></div>
+  <figure class="scout-demo" id="scout-demo">
+    <div class="forest" aria-hidden="true"></div>
+    <div class="scout">
+      <img src="assets/scout/hero/scout-point.webp" srcset="assets/scout/hero/scout-point-hd.webp 2x" width="512" height="672" fetchpriority="high" alt="Scout pointing to the example product">
+      <video width="512" height="672" playsinline muted preload="none" aria-hidden="true"></video>
+    </div>
+    <div class="feed-example">
+      <div class="feed-label"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#95BF47" d="M15.3 3.6c-.1 0-.3.1-.5.1l-.4-.9c-.3-.6-.8-.9-1.4-.9h-.1c-.1-.1-.2-.2-.3-.2-.6-.5-1.5-.4-2.2.2C9.8 2.4 9.4 3.3 9.2 4l-1.7.5c-.5.2-.5.2-.6.7L5.4 19.4 16 21.4l4.6-1L18 5.4c0-.3-.2-.4-.4-.4l-1.2-.1-1.1-1.3zm-1.4.6-1 .3v-.2c0-.6-.1-1.1-.2-1.5.5.1.8.7 1.2 1.4zm-1.9.6-2.1.6c.2-.8.6-1.5 1-1.9.2-.2.4-.3.6-.4.4.5.5 1.1.5 1.7zm-1-2.6c.2 0 .3 0 .4.1-.2.1-.4.3-.6.5-.6.6-1 1.6-1.2 2.5l-1.7.5c.5-1.6 1.6-3.5 3.1-3.6z"></path><path fill="#5E8E3E" d="M17.6 5 16.4 5l-1.1-1.3c-.1 0-.2.1-.4.1L16 21.4l4.6-1L18 5.4c0-.3-.2-.4-.4-.4z"></path><path fill="#fff" d="M13 9.1l-.6 2s-.6-.3-1.4-.3c-1.1 0-1.2.7-1.2.9 0 1 2.6 1.4 2.6 3.7 0 1.8-1.2 3-2.7 3-1.9 0-2.8-1.2-2.8-1.2l.5-1.7s1 .9 1.8.9c.5 0 .8-.4.8-.7 0-1.3-2.1-1.4-2.1-3.5 0-1.8 1.3-3.5 3.8-3.5 1 0 1.3.4 1.3.4z"></path></svg> Shopify catalog</div>
+      <div class="shoe">
+        <img src="assets/court-shoe-2.webp" width="87" height="82" alt="">
+        <div><strong>Court Shoe 2</strong><code>NL-CS2-BLK-10</code></div>
+      </div>
+      <div class="feed-label rules-label"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 6h3m5 0h10M3 12h10m6 0h2M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.25"/><circle cx="16.5" cy="12" r="2.25"/><circle cx="10.5" cy="18" r="2.25"/></svg> <span>Scout applies your rules</span><span>Feed rules</span></div>
+      <div class="mapping-row"><span>Vendor</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Brand</span><b>Northline</b></div>
+      <div class="mapping-row"><span>Option 1</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg><span>Color</span><b>Black</b></div>
+    </div>
+    <div class="feed-route" aria-hidden="true">
+      <svg viewBox="0 0 300 37" fill="none" stroke-width="1.45" stroke-linecap="round">
+        <path stroke="#ded6cd" d="M150 0V2 Q150 12 140 12H59Q49 12 49 22V31 M150 0V31 M150 0V2 Q150 12 160 12H241Q251 12 251 22V31"/>
+        <g stroke="#b55223">
+          <path pathLength="1" d="M150 0V2 Q150 12 140 12H59Q49 12 49 22V31"/>
+          <path pathLength="1" d="M150 0V31"/>
+          <path pathLength="1" d="M150 0V2 Q150 12 160 12H241Q251 12 251 22V31"/>
+        </g>
+        <g fill="#b55223"><circle cx="49" cy="31" r="2.8"/><circle cx="150" cy="31" r="2.8"/><circle cx="251" cy="31" r="2.8"/></g>
+      </svg>
+    </div>
+    <div class="feed-output">
+      <ul aria-label="Example channels">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="9.2" y="2.6" width="5.6" height="16.4" rx="2.8" fill="#FBBC04" transform="rotate(24 12 5.6)"></rect><rect x="9.2" y="2.6" width="5.6" height="16.4" rx="2.8" fill="#4285F4" transform="rotate(-24 12 5.6)"></rect><circle cx="6.7" cy="17.9" r="3.5" fill="#34A853"></circle></svg>Google Ads</li>
+        <li><svg width="18" height="18" viewBox="0 -3 24 24" aria-hidden="true" style="flex:none"><path fill="#0866FF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.526-1.548.5-.187.881-.27 1.095-.27z"></path></svg>Meta</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><path fill="#18181B" d="M16.6 5.8A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6c0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.5z"></path></svg>TikTok</li>
+      </ul>
+      <a href="channels/" data-m="tap">All ten channels <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </div>
     <figcaption class="workspace-label">Sample workspace</figcaption>
   </figure>
@@ -718,5 +892,186 @@ summary:focus-visible {outline-offset:-4px}
     if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
+})();
+// The still and the link to #how work without JS, video support or motion.
+(function () {
+  const hero = document.querySelector('.lookout');
+  const video = hero.querySelector('video');
+  const scout = video.parentElement;
+  const caption = hero.querySelector('figcaption');
+  const button = hero.querySelector('button');
+  const label = button.querySelector('span');
+  const icon = button.querySelector('path');
+  const fallback = button.previousElementSibling;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const canWebM = video.canPlayType('video/webm; codecs="vp9"');
+  const canHEVC = video.canPlayType('video/mp4; codecs="hvc1"');
+  if (!canWebM && !canHEVC) return;
+
+  const shoe = hero.querySelector('.shoe');
+  const rows = hero.querySelectorAll('.mapping-row');
+  const route = hero.querySelector('.feed-route');
+  const channels = hero.querySelectorAll('.feed-output li');
+  const dots = route.querySelectorAll('circle');
+  const paths = route.querySelectorAll('g path');
+  const narrow = matchMedia('(max-width:699px)');
+  const lengths = [];
+
+  function ease(t) {
+    t = Math.max(0, Math.min(1, t));
+    return t * t * (3 - 2 * t);
+  }
+  function pulse(t, rise, hold, end) {
+    return ease(t / rise) * (1 - ease((t - hold) / (end - hold)));
+  }
+
+  function showCard(t) {
+    shoe.style.setProperty('--highlight', pulse(t - 3.99, .27, .5, .92));
+    rows.forEach((row, i) => {
+      const dt = t - 4.51 - i * .49;
+      row.style.setProperty('--highlight', pulse(dt, .22, .48, .93));
+      row.style.setProperty('--reveal', (1 - ease(dt / .36)) * 100 + '%');
+      row.style.setProperty('--tint', pulse(dt - .15, .13, .36, .78) * 100 + '%');
+    });
+    const progress = ease((t - 5.43) / .64);
+    route.style.setProperty('--fill', progress);
+    if (!narrow.matches) paths.forEach((path, i) => {
+      if (!lengths[i]) lengths[i] = path.getTotalLength();
+      const point = path.getPointAtLength(progress * lengths[i]);
+      dots[i].setAttribute('cx', point.x);
+      dots[i].setAttribute('cy', point.y);
+      dots[i].style.opacity = Math.min(1, progress * 12);
+    });
+    channels.forEach((channel, i) => {
+      channel.style.setProperty('--highlight', pulse(t - 5.99 - i * .095, .18, .36, .81));
+    });
+  }
+
+  let frame = 0;
+  function sync() {
+    const t = video.currentTime;
+    if (t >= 3.95) showCard(t);
+    if (!video.paused && t < 7.1) frame = requestAnimationFrame(sync);
+  }
+  function control(text, playing) {
+    label.textContent = text;
+    icon.setAttribute('d', playing ? 'M7 6h2v8H7zM11 6h2v8h-2z' : 'M8 5.9v8.2l6-4.1z');
+  }
+
+  // Some browsers decode the color layer but discard alpha. Keep the still
+  // until we see both a clear corner and an opaque pixel on Scout's vest.
+  function transparent() {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 20;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, 20, 20);
+    return ctx.getImageData(0, 0, 1, 1).data[3] < 16 &&
+      ctx.getImageData(10, 10, 1, 1).data[3] > 235;
+  }
+
+  // Only reveal a decoded frame. A browser may fire "playing" before its
+  // first frame is readable, or only support the other transparent format.
+  let checkTimer, checkFrame;
+  function cancelCheck() {
+    clearTimeout(checkTimer);
+    if (checkFrame != null) video.cancelVideoFrameCallback(checkFrame);
+    checkFrame = null;
+  }
+  function verifyFrame(final) {
+    if (video.paused || button.hidden) return;
+    try {
+      if (transparent()) {
+        cancelCheck();
+        scout.classList.add('has-frame');
+        return;
+      }
+    } catch { /* Keep the still visible until the last check. */ }
+    if (final) unavailable();
+  }
+
+  const formats = [];
+  if (canWebM) formats.push('.webm');
+  if (canHEVC) formats.push('-apple.mp4');
+  if (/Apple/.test(navigator.vendor) || /iPad|iPhone|iPod/.test(navigator.userAgent)) formats.reverse();
+  let format = 0;
+  let clip;
+  function setMode() {
+    const still = motion.matches || format >= formats.length;
+    button.hidden = still;
+    fallback.hidden = !still;
+    if (!still) return;
+    cancelCheck();
+    scout.classList.remove('has-frame');
+    video.pause();
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+    cancelAnimationFrame(frame);
+    showCard(8);
+    control('See how it works', false);
+  }
+  function unavailable() {
+    if (!video.hasAttribute('src')) return;
+    cancelCheck();
+    scout.classList.remove('has-frame');
+    if (++format < formats.length) playClip();
+    else setMode();
+  }
+  function playClip() {
+    // Keep the same resolution on resume, even after a screen rotation.
+    if (!video.hasAttribute('src')) {
+      const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
+      clip = 'assets/scout/hero/scout' + (large ? '-hd' : '');
+    }
+    const src = clip + formats[format];
+    if (video.getAttribute('src') !== src) video.src = src;
+    if (video.ended) video.currentTime = 0;
+    video.play().catch(error => {
+      if (video.getAttribute('src') !== src || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') control('Play', false);
+      else unavailable();
+    });
+  }
+
+  button.addEventListener('click', () => {
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+    // When the demo stacks below its controls, reveal the channels without
+    // scrolling the Pause button behind the sticky header.
+    if (button.getBoundingClientRect().top < scout.getBoundingClientRect().top) {
+      const space = button.getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom - 12;
+      const delta = Math.min(space, caption.getBoundingClientRect().bottom + 12 - innerHeight);
+      if (delta > 0) window.scrollBy({top:delta, behavior:'smooth'});
+    }
+    playClip();
+  });
+  video.addEventListener('play', () => control('Pause', true));
+  video.addEventListener('playing', () => {
+    if (button.hidden) return;
+    if (!scout.classList.contains('has-frame')) {
+      cancelCheck();
+      checkTimer = setTimeout(() => verifyFrame(true), 350);
+      if (video.requestVideoFrameCallback) checkFrame = video.requestVideoFrameCallback(() => verifyFrame(false));
+      else verifyFrame(false);
+    }
+    cancelAnimationFrame(frame);
+    showCard(video.currentTime);
+    sync();
+  });
+  video.addEventListener('pause', () => {
+    cancelCheck();
+    cancelAnimationFrame(frame);
+    if (!button.hidden) control(video.ended ? 'Replay' : 'Resume', false);
+  });
+  video.addEventListener('ended', () => {
+    control('Replay', false);
+    showCard(8);
+  });
+  video.addEventListener('error', unavailable);
+  motion.addEventListener('change', setMode);
+  setMode();
 })();
 </script></body></html>

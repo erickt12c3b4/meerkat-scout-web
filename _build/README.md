@@ -31,7 +31,8 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css` | Page-specific additions, appended to `rwd-pages.css` for that page only (`demo`, `contact`, `pricing`, `platform-price-intelligence`, `platform-rules-engine`). |
-| `home-responsive.css` | Responsive CSS for the homepage (includes the original `data-r` hooks and the new hero, catalog and workspace layouts). |
+| `home-responsive.css` | Homepage layouts, including the original `data-r` hooks, catalog and workspace. |
+| `home-hero.css`, `home-hero.js` | Homepage hero layout and playback. The card follows the clip's time. Scout's transparent video in `assets/scout/hero/` loads on request. The still and the link to `#how` work with reduced motion or without video support. |
 | `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
 | `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle, and the initial state of the contents disclosure on narrow screens. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
