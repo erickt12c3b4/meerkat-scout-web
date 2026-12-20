@@ -167,7 +167,7 @@ function build(html, route) {
   const slug = route.replace(/\//g, '-') || 'home';
   const extra = path.join('pages', slug + '.css');
   const layout = route === ''
-    ? src('home-responsive.css') + '\n' + src('home-hero.css')
+    ? ['home-responsive.css', 'home-hero.css', 'home-price.css'].map(src).join('\n')
     : src('rwd-pages.css') + (fs.existsSync(path.join(BUILD, extra)) ? '\n' + src(extra) : '');
   const family = route.split('/')[0];
   const collection = ['platform', 'channels'].includes(family) ? family
@@ -179,7 +179,7 @@ function build(html, route) {
     ...(route === '' || route === 'pricing' ? [src('plans.css')] : []),
     src('interaction.css')
   ].join('\n');
-  const js = route === '' ? src('rwd-home.js') + '\n' + src('home-hero.js') : src('rwd.js');
+  const js = route === '' ? ['rwd-home.js', 'home-hero.js', 'home-price.js'].map(src).join('\n') : src('rwd.js');
   let n = 0;
   out = out
     .replace(/<style id="ms-responsive">\n[\s\S]*?\n<\/style>/, () => (n++, `<style id="ms-responsive">\n${style}\n</style>`))

@@ -33,6 +33,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `pages/<slug>.css` | Page-specific additions, appended to `rwd-pages.css` for that page only (`demo`, `contact`, `pricing`, `platform-price-intelligence`, `platform-rules-engine`). |
 | `home-responsive.css` | Homepage layouts, including the original `data-r` hooks, catalog and workspace. |
 | `home-hero.css`, `home-hero.js` | Homepage hero layout and playback. After the first paint Scout plays once when visible. The card follows the video clock. Data Saver and 2G wait for a tap. Reduced motion keeps the still and the link to `#how`. The H.264 compatibility file contains color and matte side by side for browsers that discard native video transparency. |
+| `home-price.css`, `home-price.js` | Homepage Price Intelligence charts and Scout's greeting. The charts animate on entry. The recommendation portrait loads `assets/scout/price-greeting.mp4` when visible and returns to the original portrait after playing once. Reduced motion keeps the whole section static. |
 | `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
 | `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle, and the initial state of the contents disclosure on narrow screens. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
