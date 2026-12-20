@@ -3,6 +3,7 @@
   const hero = document.querySelector('.lookout');
   const video = hero.querySelector('video');
   const scout = video.parentElement;
+  const still = scout.querySelector('img');
   const button = hero.querySelector('button');
   const label = button.querySelector('span');
   const icon = button.querySelector('path');
@@ -114,7 +115,7 @@
       lastFrame = index;
       if (!scout.classList.contains('has-frame')) {
         if (usingMatte) {
-          draw = matteRenderer();
+          if (!draw) draw = matteRenderer();
           scout.classList.add('with-matte');
         } else {
           let clear = false;
@@ -133,10 +134,16 @@
     if (draw || t < 7.1) frame = requestAnimationFrame(sync);
   }
 
+  function restoreStill() {
+    cancelAnimationFrame(frame);
+    lastFrame = -1;
+    scout.classList.remove('has-frame', 'with-matte');
+    showCard(8);
+  }
   function unload() {
     loading?.abort();
     loading = null;
-    cancelAnimationFrame(frame);
+    restoreStill();
     video.pause();
     if (video.hasAttribute('src')) {
       video.removeAttribute('src');
@@ -144,10 +151,7 @@
     }
     if (objectURL) URL.revokeObjectURL(objectURL);
     objectURL = draw = null;
-    lastFrame = -1;
     scout.querySelector('canvas')?.remove();
-    scout.classList.remove('has-frame', 'with-matte');
-    showCard(8);
   }
   function failed() {
     unload();
@@ -215,7 +219,7 @@
     // A tap while buffering should never cancel the user's first play.
     wantsPlay = video.paused || !scout.classList.contains('has-frame');
     if (wantsPlay && !visible) {
-      scout.scrollIntoView({block:'center'});
+      if (scout.getBoundingClientRect().top >= innerHeight) scout.scrollIntoView({block:'center'});
       visible = true;
     }
     update();
@@ -233,7 +237,8 @@
   });
   video.addEventListener('ended', () => {
     wantsPlay = false;
-    showCard(8);
+    // Return to the exact opening artwork. Keep the clip ready for Replay.
+    restoreStill();
     control('Replay');
   });
   video.addEventListener('error', () => { if (video.error && video.hasAttribute('src')) failed(); });
@@ -242,8 +247,7 @@
 
   // Let the still paint before requesting one silent clip. Play once per
   // page load, and stop the video clock when the artwork leaves the screen.
-  update();
-  requestAnimationFrame(() => requestAnimationFrame(() => {
+  function observe() {
     if (!('IntersectionObserver' in window)) {
       visible = true;
       update();
@@ -253,5 +257,11 @@
       visible = entry.isIntersecting;
       update();
     }, {rootMargin:'-64px 0px 0px'}).observe(scout);
-  }));
+  }
+  function afterPaint() {
+    requestAnimationFrame(() => requestAnimationFrame(observe));
+  }
+  update();
+  if (still.decode) still.decode().then(afterPaint, afterPaint);
+  else afterPaint();
 })();
