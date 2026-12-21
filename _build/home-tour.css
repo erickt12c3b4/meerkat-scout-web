@@ -1,0 +1,188 @@
+/* A four-stop walkthrough of the existing sample. The scene bleeds above the panel. */
+#how {
+  position:relative; isolation:isolate; overflow:clip; scroll-margin-top:80px;
+  background:#fffdf9; color:var(--ink); padding:76px var(--gutter) 66px;
+}
+#how>svg {z-index:-1; width:100%; height:auto}
+#how>.kicker {justify-content:center}
+#how>.kicker::after {content:""; height:2px; width:32px; background:currentColor}
+#tour-title {
+  text-align:center; font-size:clamp(38px,5.55vw,60px); line-height:1.03; letter-spacing:-.055em;
+  font-weight:690; margin:18px 0 0; text-wrap:balance;
+}
+#tour-title span {color:var(--rust)}
+.tour {
+  --paper:#faf6ef; --curve:22px;
+  display:grid; grid-template-columns:46% minmax(0,1fr); position:relative;
+  max-width:1220px; margin:72px auto 0; border-radius:var(--curve);
+  background:var(--paper); box-shadow:inset 0 0 0 1px #e7ddcf,0 15px 38px -16px #57301128;
+}
+.tour-scene {position:relative; min-width:0; pointer-events:none}
+@media(min-width:768px) {
+  .tour:not(.tour-ready) .tour-scene {position:sticky; top:140px; align-self:start; height:clamp(305px,33vw,470px)}
+  .tour:not(.tour-ready) .tour-scene::before {inset:0; border-radius:var(--curve)}
+}
+.tour-scene::before {
+  content:""; position:absolute; inset:0 -11% 0 0; border-radius:var(--curve) 0 0 var(--curve);
+  background:linear-gradient(90deg,transparent 48%,var(--paper) 99%),url(assets/img-15.webp) right 36% / 270% auto;
+}
+.tour-scout {
+  position:absolute; left:48%; transform:translateX(-50%); bottom:0; height:110%; aspect-ratio:1;
+  max-height:540px; max-width:100%; overflow:hidden;
+}
+.tour-pose {position:absolute; top:0; container-type:inline-size; visibility:hidden}
+.tour-pose.is-current {visibility:visible}
+.tour-pose img {display:block; width:100%; height:auto}
+.tour-wave {width:108%; left:-2%; --x:58.1%; --y:36.35%; --angle:6deg; --tag:8.7cqw}
+.tour-look {width:95%; left:2%; --x:47.8%; --y:33.1%; --angle:2deg; --tag:10.3cqw}
+.tour-look::before {
+  content:""; position:absolute; left:8%; top:8.7%; width:14%; aspect-ratio:1; border-radius:50%;
+  background:linear-gradient(115deg,transparent 40%,#ffedc7a6 50%,transparent 60%) 100% 0 / 340% 100%;
+}
+.tour-point {width:92%; left:10%; --x:40.55%; --y:34.25%; --angle:-2deg; --tag:10cqw}
+.tour-grin {width:98%; left:1%; --x:51.2%; --y:36.6%; --angle:5deg; --tag:9.65cqw}
+/* Match the hero's single-line Scout badge without rewriting the original art. */
+.tour-pose::after {
+  content:"Scout"; position:absolute; left:var(--x); top:var(--y);
+  transform:translate(-50%,-50%) rotate(var(--angle)) skewX(-5deg);
+  display:grid; place-items:center; width:var(--tag); height:calc(var(--tag) * .54);
+  background:linear-gradient(110deg,#e6c291,#ffeac5 70%,#edcaa0); color:#321d10;
+  border-radius:.35cqw; box-shadow:0 0 0 .14cqw #805635,0 .25cqw .35cqw #34170088;
+  font-size:calc(var(--tag) * .34); font-weight:780; letter-spacing:-.035em; line-height:1;
+}
+.tour-guide {position:relative; min-width:0; padding:44px 10% 44px 5%}
+.tour-steps:not([hidden]) {
+  display:grid; grid-template-columns:repeat(4,1fr); position:relative; isolation:isolate;
+  margin:0 -5% 32px;
+}
+.tour-steps::before,.tour-steps::after {
+  content:""; position:absolute; z-index:-1; inset:19px 12.5% auto; height:2px; background:var(--rule);
+}
+.tour-steps::after {background:var(--rust); transform:scaleX(var(--progress)); transform-origin:left; transition:transform .3s ease}
+.tour button {cursor:pointer; font-weight:620; letter-spacing:-.015em; border-radius:9px}
+.tour-steps button {
+  display:grid; justify-items:center; align-content:start; gap:8px; min-width:0;
+  color:#62594f; line-height:1.35; font-size:16px;
+}
+.tour-steps button span {
+  display:grid; place-items:center; width:40px; height:40px; border:1px solid #c7b9a8;
+  border-radius:50%; background:var(--paper); box-shadow:0 0 0 5px var(--paper);
+  font:600 15px/1 var(--mono); transition:background .18s ease, box-shadow .18s ease;
+}
+.tour-steps button[aria-selected=true] {color:var(--rust)}
+.tour-steps button[aria-selected=true] span {
+  color:white; border-color:var(--rust); background:var(--rust); box-shadow:0 0 0 5px #f1dfce;
+}
+.tour-stories {display:grid; gap:32px}
+.tour-story {display:flex; flex-direction:column; min-width:0; scroll-margin-top:100px; border-radius:8px}
+/* Overlap equally sized panels so neither Scout nor the next button jumps on selection. */
+.tour-ready .tour-story {grid-area:1/1; visibility:hidden}
+.tour-ready .tour-story.is-current {visibility:visible}
+.tour-story h3 {font-size:32px; letter-spacing:-.045em; line-height:1.12; font-weight:670; text-wrap:balance}
+.tour-story p {font-size:18px; line-height:1.5; color:#574e45; margin:12px 0 22px; text-wrap:pretty}
+.tour-sample {
+  margin-top:auto; display:flex; align-items:center; gap:14px; min-height:87px; padding:16px 19px;
+  font-size:17px; font-weight:620; line-height:1.4; letter-spacing:-.015em;
+  background:white; border:1px solid var(--rule); border-radius:12px; box-shadow:0 4px 12px #52321708;
+}
+.tour-sample small {display:block; font-weight:450; font-size:15px; color:#62594f; overflow-wrap:anywhere}
+.tour-sample strong {color:var(--ink); margin-left:4px}
+.tour-icon,.tour-check {display:grid; flex:none; place-items:center; border-radius:12px; width:46px; height:46px; background:#f7f4ef}
+.tour-icon svg {width:31px; height:31px}
+.tour-check {width:36px; height:36px; border-radius:50%; background:#f1f7f2; color:#307347; border:1px solid #c4dfcd}
+.tour-check svg {width:20px; height:20px}
+#tour-connect .tour-check,.tour-impact {margin-left:auto}
+.tour-logos {display:flex; gap:8px; margin-right:auto}
+.tour-logos svg {width:40px; height:40px; padding:7px; border:1px solid #ede5dc; border-radius:9px}
+.tour-impact {color:#22643a; background:#f1f7f2; border:1px solid #c4dfcd; font-size:14px; padding:3px 9px; border-radius:6px; white-space:nowrap}
+.tour-foot {display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:24px}
+.tour-next:not([hidden]) {
+  display:flex; align-items:center; justify-content:center; gap:12px; min-height:max(48px,44px / var(--z)); min-width:152px;
+  background:var(--rust); color:white; font-size:16px;
+}
+.tour-next:not(.tour-repeat) path+path,.tour-repeat path:first-child {display:none}
+.tour-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.tour-note {
+  display:flex; justify-content:center; align-items:center; gap:10px; margin:32px auto 0;
+  color:#443c35; font-size:16px; line-height:1.5; text-wrap:pretty;
+}
+@media(hover:hover) and (pointer:fine) {
+  .tour-steps button[aria-selected=false]:hover {color:var(--rust); filter:none}
+  .tour-steps button[aria-selected=false]:hover span {background:white; border-color:var(--rust)}
+  .tour-next:hover {background:#8b350f}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tour-visible .tour-pose.is-current {animation:tour-arrive .42s cubic-bezier(.2,.75,.22,1) both}
+  .tour-visible .tour-look.is-current::before {animation:tour-glint .72s .25s ease-in-out}
+  .tour-visible .is-current .tour-sample {animation:tour-arrive .35s ease-out both}
+  .tour-visible .is-current .tour-check path {stroke-dasharray:28; animation:tour-tick .45s .3s ease both}
+  .tour-visible .is-current .tour-logos svg,.tour-visible .is-current .tour-impact {animation:tour-arrive .32s .12s ease-out both}
+  .tour-visible .is-current .tour-logos svg:nth-child(2) {animation-delay:.22s}
+  .tour-visible .is-current .tour-logos svg:nth-child(3) {animation-delay:.32s}
+  .tour-visible .is-current .tour-logos svg:nth-child(4) {animation-delay:.42s}
+  @keyframes tour-arrive {from {opacity:.2; transform:translateY(10px)}}
+  @keyframes tour-glint {to {background-position:0 0}}
+  @keyframes tour-tick {from {stroke-dashoffset:28} to {stroke-dashoffset:0}}
+}
+@media(min-width:768px) and (max-width:1151px) {
+  .tour {grid-template-columns:41% minmax(0,1fr); margin-top:58px}
+  .tour-guide {padding:32px 7% 32px 3%}
+  .tour-scene::before {inset-inline-end:-19%; background-size:auto, max(270%,980px) auto}
+  .tour-scout {height:min(38vw,104%); left:51%}
+  .tour-steps:not([hidden]) {margin-bottom:24px}
+  .tour-story h3 {font-size:clamp(25px,3.1vw,32px)}
+  .tour-story p {font-size:17px}
+}
+@media(max-width:900px) {
+  .tour-sample {padding:12px; gap:10px; min-height:75px; font-size:16px}
+  .tour-sample small {font-size:14px}
+  .tour-icon {width:34px; height:38px}
+  .tour-check {width:30px; height:30px}
+  .tour-logos {gap:4px}
+  .tour-logos svg {width:32px; height:32px; padding:4px}
+  .tour-impact {padding:3px 6px; font-size:13px}
+  .tour-next:not([hidden]) {min-width:130px; gap:7px}
+  .tour-steps button {font-size:15px}
+  .tour-foot .workspace-label {font-size:11px; gap:6px}
+}
+@media(max-width:767px) {
+  #how {padding-block:46px; scroll-margin-top:64px}
+  #tour-title {margin-top:12px; font-size:clamp(36px,9vw,46px)}
+  #tour-title span {display:block}
+  .tour {display:block; --curve:16px; margin-top:45px; max-width:490px}
+  .tour-scene {height:clamp(159px,45vw,216px)}
+  .tour-scene::before {
+    inset:0; border-radius:var(--curve) var(--curve) 0 0;
+    background:linear-gradient(0deg,#40160026,transparent 58%),url(assets/img-15.webp) right 35% / 270% auto;
+  }
+  .tour-scout {height:116%; aspect-ratio:1.22; left:50%}
+  .tour-guide {padding:20px 16px 18px}
+  .tour-steps:not([hidden]) {margin:0 -10px 20px}
+  .tour-steps button {font-size:14px; gap:6px}
+  .tour-steps button span {width:32px; height:32px; font-size:13px}
+  .tour-steps::before,.tour-steps::after {top:15px}
+  .tour-story h3 {font-size:clamp(22px,5.95vw,26px); line-height:1.15}
+  .tour-story p {font-size:16px; line-height:1.4; margin:8px 0 16px}
+  .tour-foot {margin-top:16px}
+  .tour-next:not([hidden]) {min-height:46px; font-size:15px; min-width:122px}
+  .tour-note {max-width:490px; margin-top:22px; align-items:start}
+  .tour-note svg {margin-top:2px}
+}
+@media(max-width:399px) {
+  .tour-guide {padding-inline:13px}
+  .tour-sample {padding:10px; gap:8px; font-size:15px}
+  .tour-sample small {font-size:13px}
+  .tour-icon {width:30px; height:34px}
+  .tour-check {width:26px; height:26px}
+  .tour-check svg {width:16px; height:16px}
+  .tour-impact {font-size:12px}
+  .tour-foot .workspace-label {font-size:10px}
+}
+@media(max-width:359px) {
+  .tour-steps button {font-size:13px}
+  .tour-foot .workspace-label {letter-spacing:0}
+  .tour-sample {padding-inline:8px}
+  .tour-icon {display:none}
+  .tour-logos svg {width:27px; height:27px; padding:3px}
+  .tour-next:not([hidden]) {min-width:114px}
+}
