@@ -303,6 +303,134 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* Keep the issue and store activity beside Scout’s line of sight. */
+@media (min-width:1152px) {
+  section.platform-opening:has(.conversion-scene) {grid-template-columns:1fr clamp(820px,56vw,928px)}
+  .platform-opening:has(.conversion-scene) .capability {padding-right:36px}
+  .platform-opening:has(.conversion-scene) h1 {font-size:clamp(66px,4.65vw,82px)!important}
+}
+.conversion-scene {
+  --portrait:54%;
+  position:relative; isolation:isolate; overflow:hidden; margin:0; min-width:0; min-height:680px;
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+  background:linear-gradient(90deg,#171514 2%,#241b14d9 29%,transparent 62%),
+    linear-gradient(#f8ebd8 8%,#f5d7a8 37%,#7f6746 60%,#241b14 95%);
+}
+.conversion-land {
+  position:absolute; inset:0 0 0 auto; width:var(--portrait); z-index:-2;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+}
+.conversion-land :is(img,video) {
+  position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:50% 48%;
+}
+.conversion-land video {visibility:hidden}
+.conversion-scene.has-film video {visibility:visible}
+.conversion-scene::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(0deg,#151311,transparent 14%);
+}
+.conversion-example {width:46%; margin:28px 0 54px 4%}
+.conversion-card {
+  padding:16px; border-radius:16px; background:white; color:var(--ink); box-shadow:0 18px 46px #17151436;
+}
+.conversion-product {display:grid; gap:12px; align-items:center}
+.conversion-product img {width:100%; height:clamp(172px,10vw,196px); object-fit:cover; border-radius:9px}
+.conversion-product strong {font-size:22px; line-height:1.18; letter-spacing:-.035em}
+.conversion-review,.conversion-activity>div:first-child {
+  text-transform:uppercase; letter-spacing:.075em; font-size:11px; line-height:1.3; font-weight:700;
+}
+.conversion-review {
+  justify-self:start; padding:6px 10px; border-radius:6px; color:var(--rust); background:#fff4e8;
+}
+.conversion-issue {
+  display:flex; align-items:center; gap:9px; padding:9px 12px; margin:12px 0 16px;
+  font-size:13px; font-weight:600; line-height:1.35; color:var(--rust); background:#fff4e8; border-radius:8px;
+}
+.conversion-issue span {
+  display:grid; place-items:center; border-radius:50%; flex:none; width:18px; height:18px;
+  background:#e5813a; font-size:12px; font-weight:800; color:var(--ink);
+}
+.conversion-activity {color:#60574f; font-size:13px; font-variant-numeric:tabular-nums; border-radius:4px}
+.conversion-activity strong {color:var(--ink)}
+.conversion-metrics {display:grid; grid-template-columns:1fr 1fr; margin:11px 0}
+.conversion-metrics strong {display:block; font-size:26px; font-weight:760; letter-spacing:-.035em; line-height:1.15}
+.conversion-metrics>div+div {padding-left:16px; border-left:1px solid #e6dfd7}
+.conversion-revenue {display:flex; justify-content:space-between; padding-top:10px; border-top:1px solid #e6dfd7}
+.conversion-link {
+  display:flex; align-items:center; justify-content:center; gap:8px; margin-top:16px; width:100%;
+  border-radius:8px; background:var(--rust); font-size:15px; font-weight:600; min-height:44px; color:white;
+}
+.conversion-link:hover {background:#873511}
+.conversion-note {
+  margin:10px 0 0; padding:6px 10px; background:#171514c9; border-radius:8px;
+  font-size:13px; line-height:1.45; color:#faf7f1; text-align:center; text-wrap:balance;
+}
+.conversion-scene .workspace-label {
+  position:absolute; left:50%; bottom:24px; transform:translateX(-50%); width:max-content;
+  color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
+}
+.conversion-scene .workspace-label::before {background:var(--ember)}
+.conversion-scene .conversion-control:not([hidden]) {
+  position:absolute; bottom:16px; right:20px; display:grid; place-items:center; padding:0; width:48px; height:48px;
+  background:#171514db; color:white; border-radius:50%; border:1px solid #fff9;
+}
+.conversion-scene .conversion-control:hover {background:var(--ink); border-color:var(--ember)}
+.conversion-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
+@media (prefers-reduced-motion:no-preference) {
+  .conversion-issue,.conversion-activity,.conversion-activity strong,.conversion-review {
+    transition:box-shadow .16s, color .16s, background-color .16s;
+  }
+  .conversion-scene[data-cue=issue] .conversion-issue {box-shadow:0 0 0 2px var(--rust)}
+  .conversion-scene[data-cue=activity] .conversion-activity {
+    background:#fff8f0; box-shadow:0 0 0 7px #fff8f0,0 0 0 8px var(--rust);
+  }
+  .conversion-scene[data-cue=activity] .conversion-activity strong {color:var(--rust)}
+  .conversion-scene[data-cue=review] .conversion-review {background:var(--rust); color:white}
+}
+@media (min-width:1152px) and (max-width:1439px) {
+  .conversion-scene .conversion-control:not([hidden]) {width:56px; height:56px}
+  .conversion-link,.platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
+}
+@media (min-width:768px) and (max-height:760px) {
+  .conversion-scene .conversion-control:not([hidden]) {top:16px; bottom:auto}
+}
+@media (min-width:768px) and (max-width:1151px) {
+  .conversion-scene {--portrait:min(54%,480px); --inset:max(0px,50% - 444px)}
+  .conversion-land {right:var(--inset); mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent)}
+  .conversion-example {width:min(46%,406px); margin-left:calc(var(--inset) + 4%)}
+}
+@media (max-width:767px) {
+  .conversion-scene {
+    --shot:min(79vw,346px,max(202px,100svh - 438px));
+    min-height:0; padding:0 var(--gutter) 48px; scroll-margin-top:64px;
+    background:linear-gradient(#f9ebd7 8%,#f7dfbb 52%,#a28a6a 75%,#171514) top / 100% var(--shot) no-repeat #171514;
+  }
+  .conversion-land {
+    position:relative; inset:auto; justify-self:center; width:calc(var(--shot) / .79); height:var(--shot);
+    margin-bottom:-22px;
+    mask-image:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-composite:intersect;
+  }
+  .conversion-land :is(img,video) {object-position:50% 20%}
+  .conversion-example {width:100%; max-width:444px; margin:0 auto}
+  .conversion-product {grid-template-columns:1fr 30%; gap:7px 8px}
+  .conversion-product img {grid-area:1/2/3/3; height:76px}
+  .conversion-product strong {font-size:19px}
+  .conversion-activity>div:first-child {letter-spacing:.04em}
+  .conversion-issue {padding:8px 10px}
+  .conversion-note {background:none; padding:0; margin-top:12px}
+  .conversion-scene .conversion-control:not([hidden]) {top:14px; right:16px; bottom:auto}
+  .conversion-scene .workspace-label {bottom:16px; font-size:11px}
+}
+@media (max-width:767px) and (max-height:720px) {
+  .conversion-card {padding:12px}
+  .conversion-product img {height:65px}
+  .conversion-product strong {font-size:17px}
+  .conversion-metrics {margin:7px 0}
+  .conversion-revenue {padding-top:7px}
+  .conversion-issue {margin:9px 0 12px}
+  .conversion-link,.conversion-note {margin-top:10px}
+}
 /* Capability and workspace. Keep pixel-based examples in a single zoom context. */
 section.platform-opening {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0!important;
@@ -351,9 +479,6 @@ section.platform-opening {
 .platform-stage>[data-fit]{flex:none}
 .feed-example {width:660px!important}
 .feed-example>img {right:-15px!important;bottom:56px!important;height:413px!important}
-.activity-example {height:650px!important;padding-bottom:16px}
-.activity-example>img {right:-25px!important;bottom:55px!important;height:544px!important}
-.activity-example>p {color:#e3dbd3!important}
 .problem-example {position:relative;width:650px;height:544px;display:flex;align-items:center}
 .problem-example>img {position:absolute;right:-38px;bottom:10px;height:500px;width:auto}
 .problem-card {padding:28px;max-width:330px;background:#fff;border-radius:16px;box-shadow:0 14px 30px #0003}
@@ -528,24 +653,34 @@ summary:focus-visible {outline-offset:-4px}
       <a href="#table" style="display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;border:1px solid #D9D2C8;background:#fff;color:#171514;font-size:16px;font-weight:600" data-m="tap">Explore the example</a>
     </div><p style="margin:24px 0 0;font-size:15px;color:#6B655E" data-m="copy">Your data. Clear sources. A useful next step.</p>
   </div>
-  <figure class="platform-stage">
-    <div class="activity-example" style="position:relative;height:700px;display:flex;flex-direction:column;justify-content:center;width:660px;box-sizing:border-box" data-fit="660">
-    <div style="width:366px;padding:14px 14px 14px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 18px 44px rgba(24,24,27,.12);box-sizing:border-box;position:relative;z-index:2">
-      <div style="display:flex;align-items:center;justify-content:space-between"><span style="padding:5px 10px;border-radius:6px;background:#FFF6E8;color:#A0431A;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Review first</span></div>
-      <div style="margin-top:12px;height:182px;border-radius:10px;background:#F3F1EE;overflow:hidden"><img fetchpriority="high" decoding="async" src="../../assets/court-shoe-2.webp" width="1254" height="1254" alt="Northline Court Shoe 2 in black and olive" style="display:block;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply"></div>
-      <p style="margin:14px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em">Northline Court Shoe 2</p>
-      <div style="display:flex;align-items:center;gap:9px;margin-top:10px;padding:8px 12px;border-radius:8px;background:#FFF6E8;color:#A0431A;font-size:13px;font-weight:600"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E5813A;color:#171514;font-size:12px;font-weight:800;line-height:1;flex:none">!</span>Google Shopping · Missing GTIN</div>
-      <p style="margin:16px 0 0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B655E">Historical store activity · Last 30 days</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;margin-top:10px">
-        <div style="display:flex;flex-direction:column;gap:3px;padding-right:16px"><span style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1">41</span><span style="font-size:13px;color:#6B655E">Shopify orders</span></div>
-        <div style="display:flex;flex-direction:column;gap:3px;padding-left:16px;border-left:1px solid #EDE9E4"><span style="font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1">1,920</span><span style="font-size:13px;color:#6B655E">GA4 sessions</span></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #EDE9E4;font-size:13px"><span style="color:#6B655E">Shopify revenue</span><span style="font-weight:700">$5,289</span></div>
-      <span style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;min-height:44px;border-radius:8px;background:#A84613;font-size:14.5px;font-weight:600;color:#fff">Review feed issue <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+  <figure class="conversion-scene">
+    <div class="conversion-land" aria-hidden="true">
+      <img src="../../assets/scout/conversion-intelligence.webp" width="720" height="1280" fetchpriority="high" alt="">
+      <video id="scout-conversion" width="720" height="1280" data-src="../../assets/scout/conversion-intelligence.mp4" muted playsinline preload="none" disablepictureinpicture></video>
     </div>
-    <p style="margin:12px 0 0;width:366px;font-size:12px;color:#6B655E;text-align:center">Sample data shown. Store activity is not attributed to this channel.</p>
-    <img decoding="async" src="../../assets/scout-clipboard-point.webp" width="1122" height="1402" alt="Meerkat Scout with a clipboard, presenting the product card" style="position:absolute;right:-50px;bottom:0;height:590px;width:auto;z-index:3;pointer-events:none">
-  </div>
+    <div class="conversion-example">
+      <div class="conversion-card">
+        <div class="conversion-product">
+          <span class="conversion-review">Review first</span>
+          <img src="../../assets/court-shoe-2.webp" width="1254" height="1254" alt="Northline Court Shoe 2 in black and olive" fetchpriority="high">
+          <strong>Northline Court Shoe 2</strong>
+        </div>
+        <div class="conversion-issue"><span aria-hidden="true">!</span>Google Shopping · Missing GTIN</div>
+        <div class="conversion-activity">
+          <div>Historical store activity · Last 30 days</div>
+          <div class="conversion-metrics">
+            <div><strong>41</strong>Shopify orders</div>
+            <div><strong>1,920</strong>GA4 sessions</div>
+          </div>
+          <div class="conversion-revenue">Shopify revenue <strong>$5,289</strong></div>
+        </div>
+        <a class="conversion-link" href="#table" data-m="tap">Review feed issue <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <p class="conversion-note">Sample data shown. Store activity is not attributed to this channel.</p>
+    </div>
+    <button type="button" class="conversion-control" aria-controls="scout-conversion" aria-label="Play Scout" hidden data-m="tap">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>
+    </button>
     <figcaption class="workspace-label">Sample workspace</figcaption>
   </figure>
 </section>
@@ -664,6 +799,157 @@ summary:focus-visible {outline-offset:-4px}
     if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
+})();
+// One silent play over the opening still. Cue the example from the clip clock, including after pauses.
+(function () {
+  const scene = document.querySelector('.diagnostic-scene, .feed-scene, .conversion-scene');
+  if (!scene) return;
+  const cueAt = scene.classList.contains('feed-scene') ? feedCue
+    : scene.classList.contains('conversion-scene') ? conversionCue : diagnosticsCue;
+  const withCard = cueAt !== diagnosticsCue;
+  const phone = matchMedia('(max-width:767px)');
+  const stacked = matchMedia('(max-width:1151px)');
+  const film = scene.querySelector('video');
+  const land = film.parentElement;
+  const still = land.querySelector('img');
+  const button = scene.querySelector('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !film.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
+  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  const icons = {
+    Play:'M6 4v16l13-8z', Pause:'M8 5v14M16 5v14',
+    Replay:'M3 11a9 9 0 1 1 2 7M3 4v7h7'
+  };
+  let visible = false, ready = false, wantsPlay = !manual, loading, clip, frame;
+  film.muted = true;
+
+  function control(action) {
+    button.title = action + ' Scout';
+    button.setAttribute('aria-label', button.title);
+    button.querySelector('path').setAttribute('d', icons[action] || icons.Play);
+    button.hidden = !ready || motion.matches;
+  }
+  function diagnosticsCue(t) {
+    const trace = Math.max(0, Math.min(1, (t - 3.1) / .55, (5.2 - t) / .35));
+    if (trace > 0) scene.style.setProperty('--trace', trace);
+    else scene.style.removeProperty('--trace');
+    return t < .4 || t >= 5.2 ? '' : t < 1.5 ? 'error' : t < 3.1 ? 'issue' : 'field';
+  }
+  function feedCue(t) {
+    // The paw dips to the live feeds, then holds on the paused schedule.
+    return t < 1.6 || t >= 4.97 ? '' : t < 2.48 ? 'shopping' : t < 3.02 ? 'meta' : 'amazon';
+  }
+  function conversionCue(t) {
+    // Scout looks down at the store activity, then meets the viewer's eye.
+    return t < .45 || t >= 5.05 ? '' : t < 1.78 ? 'issue' : t < 3.78 ? 'activity' : 'review';
+  }
+  function sync() {
+    if (film.paused) return;
+    const cue = cueAt(film.currentTime);
+    if (cue !== scene.dataset.cue) scene.dataset.cue = cue;
+    frame = requestAnimationFrame(sync);
+  }
+  function pause() {
+    cancelAnimationFrame(frame);
+    film.pause();
+  }
+  function reset(action) {
+    wantsPlay = false;
+    loading?.abort();
+    loading = null;
+    pause();
+    scene.classList.remove('has-film');
+    scene.removeAttribute('data-cue');
+    scene.style.removeProperty('--trace');
+    control(action);
+  }
+  function release() {
+    if (!clip) return;
+    film.removeAttribute('src');
+    film.load();
+    URL.revokeObjectURL(clip);
+    clip = null;
+  }
+  function retry() {
+    reset('Retry');
+    release();
+  }
+  async function update() {
+    if (!ready || motion.matches) return;
+    if (!visible || document.hidden || !wantsPlay) return pause();
+    if (loading || !film.paused) return;
+    if (!clip) {
+      // One small local blob lets WebKit replay even if the host ignores range requests.
+      const request = new AbortController();
+      loading = request;
+      try {
+        const response = await fetch(film.dataset.src, {signal:request.signal});
+        if (!response.ok) throw new Error('Clip unavailable');
+        const blob = await response.blob();
+        if (request.signal.aborted) return;
+        clip = URL.createObjectURL(blob);
+        film.src = clip;
+      } catch {
+        if (!request.signal.aborted) retry();
+        return;
+      }
+      loading = null;
+      return update();
+    }
+    try {
+      await film.play();
+    } catch (error) {
+      if (error.name === 'AbortError' || !wantsPlay) return;
+      if (error.name === 'NotAllowedError') reset('Play');
+      else retry();
+    }
+  }
+  button.addEventListener('click', () => {
+    if (!film.paused) {
+      wantsPlay = false;
+      pause();
+      control('Resume');
+      return;
+    }
+    if (film.ended) film.currentTime = 0;
+    wantsPlay = true;
+    if (!visible) {
+      (withCard ? scene : land).scrollIntoView({block:withCard && phone.matches ? 'start' : 'center', behavior:'instant'});
+    }
+    update();
+  });
+  film.addEventListener('playing', () => {
+    if (motion.matches || !visible || !wantsPlay || document.hidden) return pause();
+    scene.classList.add('has-film');
+    control('Pause');
+    cancelAnimationFrame(frame);
+    sync();
+  });
+  film.addEventListener('ended', () => reset('Replay'));
+  film.addEventListener('error', () => { if (film.error && clip) retry(); });
+  motion.addEventListener('change', () => {
+    reset('Play');
+    release();
+  });
+  document.addEventListener('visibilitychange', update);
+  function observe() {
+    ready = true;
+    control('Play');
+    // Wait for the card on stacked layouts so the first highlight is in view.
+    const threshold = withCard ? Array.from({length:51}, (_, i) => i / 50) : .35;
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      const start = stacked.matches ? .97 : .8;
+      const height = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height || innerHeight);
+      const enough = withCard
+        ? entry.intersectionRect.height >= Math.min(height * (visible ? .4 : start), height - 20)
+        : entry.intersectionRatio >= .35;
+      visible = entry.isIntersecting && enough;
+      update();
+    }, {rootMargin:'-64px 0px 0px',threshold}).observe(withCard ? scene : land);
+  }
+  if (still.complete) observe();
+  else still.addEventListener('load', observe, {once:true});
 })();
 </script>
 </body>

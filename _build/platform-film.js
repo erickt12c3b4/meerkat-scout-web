@@ -1,8 +1,10 @@
 // One silent play over the opening still. Cue the example from the clip clock, including after pauses.
 (function () {
-  const scene = document.querySelector('.diagnostic-scene, .feed-scene');
+  const scene = document.querySelector('.diagnostic-scene, .feed-scene, .conversion-scene');
   if (!scene) return;
-  const feed = scene.classList.contains('feed-scene');
+  const cueAt = scene.classList.contains('feed-scene') ? feedCue
+    : scene.classList.contains('conversion-scene') ? conversionCue : diagnosticsCue;
+  const withCard = cueAt !== diagnosticsCue;
   const phone = matchMedia('(max-width:767px)');
   const stacked = matchMedia('(max-width:1151px)');
   const film = scene.querySelector('video');
@@ -35,9 +37,13 @@
     // The paw dips to the live feeds, then holds on the paused schedule.
     return t < 1.6 || t >= 4.97 ? '' : t < 2.48 ? 'shopping' : t < 3.02 ? 'meta' : 'amazon';
   }
+  function conversionCue(t) {
+    // Scout looks down at the store activity, then meets the viewer's eye.
+    return t < .45 || t >= 5.05 ? '' : t < 1.78 ? 'issue' : t < 3.78 ? 'activity' : 'review';
+  }
   function sync() {
     if (film.paused) return;
-    const cue = feed ? feedCue(film.currentTime) : diagnosticsCue(film.currentTime);
+    const cue = cueAt(film.currentTime);
     if (cue !== scene.dataset.cue) scene.dataset.cue = cue;
     frame = requestAnimationFrame(sync);
   }
@@ -106,7 +112,7 @@
     if (film.ended) film.currentTime = 0;
     wantsPlay = true;
     if (!visible) {
-      (feed ? scene : land).scrollIntoView({block:feed && phone.matches ? 'start' : 'center', behavior:'instant'});
+      (withCard ? scene : land).scrollIntoView({block:withCard && phone.matches ? 'start' : 'center', behavior:'instant'});
     }
     update();
   });
@@ -127,18 +133,18 @@
   function observe() {
     ready = true;
     control('Play');
-    // Wait for the schedule on stacked layouts so the first highlight is in view.
-    const threshold = feed ? Array.from({length:51}, (_, i) => i / 50) : .35;
+    // Wait for the card on stacked layouts so the first highlight is in view.
+    const threshold = withCard ? Array.from({length:51}, (_, i) => i / 50) : .35;
     new IntersectionObserver(entries => {
       const entry = entries[entries.length - 1];
       const start = stacked.matches ? .97 : .8;
       const height = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height || innerHeight);
-      const enough = feed
+      const enough = withCard
         ? entry.intersectionRect.height >= Math.min(height * (visible ? .4 : start), height - 20)
         : entry.intersectionRatio >= .35;
       visible = entry.isIntersecting && enough;
       update();
-    }, {rootMargin:'-64px 0px 0px',threshold}).observe(feed ? scene : land);
+    }, {rootMargin:'-64px 0px 0px',threshold}).observe(withCard ? scene : land);
   }
   if (still.complete) observe();
   else still.addEventListener('load', observe, {once:true});

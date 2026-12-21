@@ -25,15 +25,16 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 |---|---|
 | `responsive.mjs` | The build step. Re-derives the `data-g` grid hooks, sets the `data-m` mobile hooks, inlines the CSS + JS below, and points every `data-cta` link at the address in `site.mjs`. Hooks are attributes only. CSS from this folder also styles desktop layouts. |
 | `site.mjs` | **The one place the trial and sign-in buttons get their link** (`START_URL`). Every "Start free trial", "Start your 14-day free trial" and "Sign in" link carries `data-cta="trial"` or `data-cta="signin"`; the build writes their `href`. To switch to the Shopify App Store listing, change that one line and regenerate. |
-| `field-guide.css` | Site-wide color, type and navigation styles. Loaded first. |
+| `field-guide.css` | Site-wide color, type, navigation and closing banners. Scout’s artwork fits the height of wide banners and moves below the text on phones. Loaded first. |
 | `plans.css` | Shared plan cards on home and pricing. |
 | `platform.css`, `channels.css` | Styles shared by pages in each directory. |
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css`, `pages/<slug>.js` | Optional additions for individual sub-pages. The build appends them to `rwd-pages.css` and `rwd.js` on the matching page only. Replace slashes in the route with hyphens. |
-| `platform-film.js` | Feed Management and Diagnostics share playback controls. The matching WebP in `assets/scout/` appears before and after one silent play of the MP4. Highlights follow the video clock. Reduced motion skips the download. Data Saver and 2G wait for a tap. |
+| `platform-film.js` | Feed Management, Diagnostics and Conversion Intelligence share playback controls. The matching WebP in `assets/scout/` appears before and after one silent play of the MP4. Highlights follow the video clock. Reduced motion skips the download. Data Saver and 2G wait for a tap. |
 | `pages/platform-feed-management.css` | Scout points down the feed schedule. On phones the photos move beside the count so the three channel rows fit under Scout. Playback waits for the schedule to come into view. |
 | `pages/platform-diagnostics.css` | Scout looks from the error to its name and then to the field to fix. |
+| `pages/platform-conversion-intelligence.css` | Scout looks from the missing GTIN to the store activity and then back at the viewer for “Review first”. The product photo moves beside the title on phones. |
 | `home-responsive.css` | Homepage layouts, including the original `data-r` hooks, catalog and workspace. |
 | `home-hero.css`, `home-hero.js` | Homepage hero layout and playback. After the first paint Scout plays once when visible. The card follows the video clock. Data Saver and 2G wait for a tap. The hero always links to `#platform`. Reduced motion keeps the still and hides the playback control. The H.264 compatibility file contains color and matte side by side for browsers that discard native video transparency. |
 | `home-price.css`, `home-price.js` | Homepage Price Intelligence. The recommendation uses the full card width on phones. The charts animate on entry and the portrait loads `assets/scout/price-greeting.mp4` once in view. The clip opens with the binoculars scene from `scout-price-hero.webp`, then shows Scout in the forest from `img-04.webp` before returning to the still. Reduced motion keeps the whole section static. |
@@ -68,6 +69,7 @@ NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/platform.cjs ht
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/watch.cjs http://127.0.0.1:3300/  # scan, replay, selection, guide links and reduced motion
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/diagnostics.cjs http://127.0.0.1:3300/  # cues, return to the still, replay and static fallbacks
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/feed-management.cjs http://127.0.0.1:3300/  # schedule visibility, cue order, replay and static fallbacks
+NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/conversion-intelligence.cjs http://127.0.0.1:3300/  # cue visibility, sample data, still and link to the example
 ```
 
 On the WSL dev box WebKit needs extra system libraries and there is no sudo. Unpack the `.deb`s with `dpkg-deb -x`

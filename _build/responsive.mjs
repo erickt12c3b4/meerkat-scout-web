@@ -184,7 +184,7 @@ function build(html, route) {
     ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js']
     : [
         'rwd.js',
-        ...(['platform/feed-management', 'platform/diagnostics'].includes(route) ? ['platform-film.js'] : []),
+        ...(['platform/feed-management', 'platform/diagnostics', 'platform/conversion-intelligence'].includes(route) ? ['platform-film.js'] : []),
         ...(fs.existsSync(path.join(BUILD, pageScript)) ? [pageScript] : [])
       ];
   const js = scripts.map(src).join('\n');
