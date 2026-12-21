@@ -6,7 +6,7 @@
 //      data tables — from the page structure (all pages);
 //   3. inlines the responsive CSS + runtime:
 //        <style id="ms-responsive">  ← shared styles, home or sub-page layout, route-specific CSS, interactions
-//        responsive runtime <script> ← rwd-home.js (homepage) | rwd.js (sub-pages)
+//        responsive runtime <script> ← rwd-home.js (homepage) | rwd.js + optional page script (sub-pages)
 //   4. points every [data-cta] link (trial, sign-in) at the one address kept in _build/site.mjs.
 // Hooks are attributes only. The generated style layer also includes desktop layouts.
 // Run: node _build/responsive.mjs          rewrite pages that differ
@@ -179,7 +179,11 @@ function build(html, route) {
     ...(route === '' || route === 'pricing' ? [src('plans.css')] : []),
     src('interaction.css')
   ].join('\n');
-  const js = route === '' ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js'].map(src).join('\n') : src('rwd.js');
+  const pageScript = path.join('pages', slug + '.js');
+  const scripts = route === ''
+    ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js']
+    : ['rwd.js', ...(fs.existsSync(path.join(BUILD, pageScript)) ? [pageScript] : [])];
+  const js = scripts.map(src).join('\n');
   let n = 0;
   out = out
     .replace(/<style id="ms-responsive">\n[\s\S]*?\n<\/style>/, () => (n++, `<style id="ms-responsive">\n${style}\n</style>`))

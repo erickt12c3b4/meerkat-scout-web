@@ -30,7 +30,8 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `platform.css`, `channels.css` | Styles shared by pages in each directory. |
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
-| `pages/<slug>.css` | Page-specific additions, appended to `rwd-pages.css` for that page only (`demo`, `contact`, `pricing`, `platform-price-intelligence`, `platform-rules-engine`). |
+| `pages/<slug>.css`, `pages/<slug>.js` | Optional additions for individual sub-pages. The build appends them to `rwd-pages.css` and `rwd.js` on the matching page only. Replace slashes in the route with hyphens. |
+| `pages/platform-diagnostics.css`, `pages/platform-diagnostics.js` | The Diagnostics hero shows `assets/scout/diagnostics.webp` before and after one silent play of `diagnostics.mp4`. The clip returns to its opening pose. The error, issue and field highlights follow the video clock. Reduced motion skips the download. Data Saver and 2G wait for a tap. |
 | `home-responsive.css` | Homepage layouts, including the original `data-r` hooks, catalog and workspace. |
 | `home-hero.css`, `home-hero.js` | Homepage hero layout and playback. After the first paint Scout plays once when visible. The card follows the video clock. Data Saver and 2G wait for a tap. The hero always links to `#platform`. Reduced motion keeps the still and hides the playback control. The H.264 compatibility file contains color and matte side by side for browsers that discard native video transparency. |
 | `home-price.css`, `home-price.js` | Homepage Price Intelligence. The recommendation uses the full card width on phones. The charts animate on entry and the portrait loads `assets/scout/price-greeting.mp4` once in view. The clip opens with the binoculars scene from `scout-price-hero.webp`, then shows Scout in the forest from `img-04.webp` before returning to the still. Reduced motion keeps the whole section static. |
@@ -63,6 +64,7 @@ node ~/meerkat-site-new/_build/qa/shots.mjs http://127.0.0.1:3300/ /tmp/qa/revie
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/queue.cjs http://127.0.0.1:3300/  # default recommendation, product selection, evidence and keyboard controls
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/platform.cjs http://127.0.0.1:3300/  # hero link, platform destinations and static fallback
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/watch.cjs http://127.0.0.1:3300/  # scan, replay, selection, guide links and reduced motion
+NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/diagnostics.cjs http://127.0.0.1:3300/  # cues, return to the still, replay and static fallbacks
 ```
 
 On the WSL dev box WebKit needs extra system libraries and there is no sudo. Unpack the `.deb`s with `dpkg-deb -x`

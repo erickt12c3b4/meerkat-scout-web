@@ -1,0 +1,84 @@
+/* The still and the film have identical framing. Keep the example at reading size. */
+.diagnostic-scene {
+  position:relative; isolation:isolate; margin:0; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center; min-height:662px;
+  background:linear-gradient(90deg,#171311fa,#21150fbf 35%,#36221933 71%),
+    url(../../assets/scout/diagnostics.webp) right 43% / 275% auto no-repeat #171311;
+}
+.diagnostic-land {
+  position:absolute; inset:0 0 0 auto; width:clamp(404px,55%,478px); z-index:-2;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+}
+.diagnostic-land :is(img,video) {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 48%;
+}
+.diagnostic-land video {visibility:hidden}
+.diagnostic-scene.has-film video {visibility:visible}
+.diagnostic-scene::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,#151311f5,transparent 17%);
+}
+.diagnostic-scene .problem-card {
+  box-sizing:border-box; width:48%; max-width:405px; padding:clamp(22px,1.65vw,30px);
+  margin:44px 0 64px max(4%,50% - 438px); box-shadow:0 20px 45px #110d0940;
+}
+.problem-heading {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.problem-heading span:first-child,.problem-field span {
+  font-weight:700; font-size:12px; color:#655d55; text-transform:uppercase; letter-spacing:.1em;
+}
+.problem-heading span+span {
+  color:var(--rust); background:#fff6e8; border:1px solid #f3c7ae; border-radius:99px;
+  font-size:13px; font-weight:650; padding:4px 10px;
+}
+.problem-name {margin:14px 0 0; font-size:clamp(31px,2.5vw,38px); font-weight:760; letter-spacing:-.043em; line-height:1.1}
+.problem-explanation {margin:14px 0 0; line-height:1.5; font-size:16px; color:#514b45}
+.problem-field {display:grid; justify-items:start; gap:8px}
+.problem-field code {position:relative; font:500 16px var(--mono); color:var(--rust); background:#fff5e8; padding:4px 8px; border-radius:4px}
+.diagnostic-scene .workspace-label {
+  position:absolute; bottom:25px; left:50%; width:max-content; transform:translateX(-50%);
+  color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
+}
+.diagnostic-scene .workspace-label::before {background:var(--ember)}
+.diagnostic-scene .diagnostic-control:not([hidden]) {
+  position:absolute; bottom:16px; right:20px; z-index:1; display:grid; place-items:center;
+  width:48px; height:48px; border-radius:50%; padding:0;
+  background:#171514db; border:1px solid #fff9; color:white;
+}
+.diagnostic-scene .diagnostic-control:hover {background:var(--ink); border-color:var(--ember)}
+.diagnostic-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
+@media (min-width:1152px) and (max-width:1439px) {
+  .diagnostic-scene .diagnostic-control:not([hidden]) {width:56px; height:56px}
+  .platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
+}
+@media (max-width:1151px) {
+  .diagnostic-scene {min-height:610px}
+  .diagnostic-land {width:clamp(404px,50%,448px)}
+}
+@media (max-width:767px) {
+  .diagnostic-scene {min-height:0; padding:0 var(--gutter) 66px; background:#171514}
+  .diagnostic-land {
+    position:relative; inset:auto; width:min(100vw,524px); height:clamp(220px,72vw,358px);
+    margin:0 0 -20px; justify-self:center; mask-image:linear-gradient(#000 78%,transparent);
+  }
+  .diagnostic-land :is(img,video) {object-position:50% 22%}
+  .diagnostic-scene .problem-card {width:100%; max-width:420px; margin:0 auto; padding:20px}
+  .diagnostic-scene .diagnostic-control:not([hidden]) {top:14px; bottom:auto; right:16px}
+  .diagnostic-scene .workspace-label {bottom:23px; font-size:11px}
+}
+@media (min-width:525px) and (max-width:767px) {
+  .diagnostic-land {
+    mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+    mask-composite:intersect;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .problem-heading span+span,.problem-name,.problem-field code {transition:color .18s,background-color .18s,border-color .18s}
+  [data-cue=error] .problem-heading span+span {color:#fff; background:var(--rust); border-color:var(--rust)}
+  [data-cue=issue] .problem-name {color:var(--rust)}
+  [data-cue=field] .problem-field code {background:#fce7d1}
+  .problem-field code::after {
+    content:""; position:absolute; inset:auto 0 0; height:2px; border-radius:2px; background:var(--rust);
+    transform-origin:left; transform:scaleX(var(--trace,0));
+  }
+}

@@ -288,6 +288,90 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* The still and the film have identical framing. Keep the example at reading size. */
+.diagnostic-scene {
+  position:relative; isolation:isolate; margin:0; overflow:hidden;
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:center; min-height:662px;
+  background:linear-gradient(90deg,#171311fa,#21150fbf 35%,#36221933 71%),
+    url(../../assets/scout/diagnostics.webp) right 43% / 275% auto no-repeat #171311;
+}
+.diagnostic-land {
+  position:absolute; inset:0 0 0 auto; width:clamp(404px,55%,478px); z-index:-2;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+}
+.diagnostic-land :is(img,video) {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 48%;
+}
+.diagnostic-land video {visibility:hidden}
+.diagnostic-scene.has-film video {visibility:visible}
+.diagnostic-scene::after {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,#151311f5,transparent 17%);
+}
+.diagnostic-scene .problem-card {
+  box-sizing:border-box; width:48%; max-width:405px; padding:clamp(22px,1.65vw,30px);
+  margin:44px 0 64px max(4%,50% - 438px); box-shadow:0 20px 45px #110d0940;
+}
+.problem-heading {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.problem-heading span:first-child,.problem-field span {
+  font-weight:700; font-size:12px; color:#655d55; text-transform:uppercase; letter-spacing:.1em;
+}
+.problem-heading span+span {
+  color:var(--rust); background:#fff6e8; border:1px solid #f3c7ae; border-radius:99px;
+  font-size:13px; font-weight:650; padding:4px 10px;
+}
+.problem-name {margin:14px 0 0; font-size:clamp(31px,2.5vw,38px); font-weight:760; letter-spacing:-.043em; line-height:1.1}
+.problem-explanation {margin:14px 0 0; line-height:1.5; font-size:16px; color:#514b45}
+.problem-field {display:grid; justify-items:start; gap:8px}
+.problem-field code {position:relative; font:500 16px var(--mono); color:var(--rust); background:#fff5e8; padding:4px 8px; border-radius:4px}
+.diagnostic-scene .workspace-label {
+  position:absolute; bottom:25px; left:50%; width:max-content; transform:translateX(-50%);
+  color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
+}
+.diagnostic-scene .workspace-label::before {background:var(--ember)}
+.diagnostic-scene .diagnostic-control:not([hidden]) {
+  position:absolute; bottom:16px; right:20px; z-index:1; display:grid; place-items:center;
+  width:48px; height:48px; border-radius:50%; padding:0;
+  background:#171514db; border:1px solid #fff9; color:white;
+}
+.diagnostic-scene .diagnostic-control:hover {background:var(--ink); border-color:var(--ember)}
+.diagnostic-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
+@media (min-width:1152px) and (max-width:1439px) {
+  .diagnostic-scene .diagnostic-control:not([hidden]) {width:56px; height:56px}
+  .platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
+}
+@media (max-width:1151px) {
+  .diagnostic-scene {min-height:610px}
+  .diagnostic-land {width:clamp(404px,50%,448px)}
+}
+@media (max-width:767px) {
+  .diagnostic-scene {min-height:0; padding:0 var(--gutter) 66px; background:#171514}
+  .diagnostic-land {
+    position:relative; inset:auto; width:min(100vw,524px); height:clamp(220px,72vw,358px);
+    margin:0 0 -20px; justify-self:center; mask-image:linear-gradient(#000 78%,transparent);
+  }
+  .diagnostic-land :is(img,video) {object-position:50% 22%}
+  .diagnostic-scene .problem-card {width:100%; max-width:420px; margin:0 auto; padding:20px}
+  .diagnostic-scene .diagnostic-control:not([hidden]) {top:14px; bottom:auto; right:16px}
+  .diagnostic-scene .workspace-label {bottom:23px; font-size:11px}
+}
+@media (min-width:525px) and (max-width:767px) {
+  .diagnostic-land {
+    mask-image:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);
+    mask-composite:intersect;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .problem-heading span+span,.problem-name,.problem-field code {transition:color .18s,background-color .18s,border-color .18s}
+  [data-cue=error] .problem-heading span+span {color:#fff; background:var(--rust); border-color:var(--rust)}
+  [data-cue=issue] .problem-name {color:var(--rust)}
+  [data-cue=field] .problem-field code {background:#fce7d1}
+  .problem-field code::after {
+    content:""; position:absolute; inset:auto 0 0; height:2px; border-radius:2px; background:var(--rust);
+    transform-origin:left; transform:scaleX(var(--trace,0));
+  }
+}
 /* Capability and workspace. Keep pixel-based examples in a single zoom context. */
 section.platform-opening {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0!important;
@@ -513,19 +597,20 @@ summary:focus-visible {outline-offset:-4px}
       <a href="../../help/#install" style="display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:8px;border:1px solid #D9D2C8;font-size:16px;font-weight:600;color:#171514" data-cta="trial" data-m="tap">Start free trial</a>
     </div>
   </div>
-  <figure class="platform-stage">
-    <div class="problem-example" data-fit="650" aria-hidden="true">
-        <div class="problem-card">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-          <span style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Normalized problem</span>
-          <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#A0431A;background:#FFF6E8;border:1px solid #F3C7AE;border-radius:999px;padding:4px 10px">Error</span>
-        </div>
-          <p style="margin:12px 0 0;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05" data-x="lede">Missing GTIN</p>
-          <p style="margin:14px 0 0;font-size:15.5px;line-height:1.55;color:#52525B">The product has no barcode value, so three channels cannot match it to a catalog identity.</p>
-          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655E">Field to fix</span><code style="font-family:'Geist Mono',ui-monospace,monospace;font-size:14px;color:#A0431A;background:#FFF6E8;padding:3px 8px;border-radius:4px;width:fit-content">variants.barcode</code></div>
-        </div>
-        <img src="../../assets/scout-clipboard-point.webp" alt="" decoding="async" width="1122" height="1402">
-      </div>
+  <figure class="diagnostic-scene">
+    <div class="diagnostic-land" aria-hidden="true">
+      <img src="../../assets/scout/diagnostics.webp" alt="" width="720" height="1280" fetchpriority="high">
+      <video id="scout-diagnostics" data-src="../../assets/scout/diagnostics.mp4" width="720" height="1280" muted playsinline preload="none" disablepictureinpicture></video>
+    </div>
+    <div class="problem-card">
+      <div class="problem-heading"><span>Normalized problem</span><span>Error</span></div>
+      <p class="problem-name">Missing GTIN</p>
+      <p class="problem-explanation">The product has no barcode value, so three channels cannot match it to a catalog identity.</p>
+      <div class="problem-field"><span>Field to fix</span><code>variants.barcode</code></div>
+    </div>
+    <button type="button" class="diagnostic-control" aria-controls="scout-diagnostics" aria-label="Play Scout" hidden data-m="tap">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>
+    </button>
     <figcaption class="workspace-label">Sample workspace</figcaption>
   </figure>
 </section>
@@ -689,6 +774,132 @@ summary:focus-visible {outline-offset:-4px}
     if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
+})();
+// Match Scout's gaze to the example. The same still is visible before and after playback.
+(function () {
+  const scene = document.querySelector('.diagnostic-scene');
+  if (!scene) return;
+  const land = scene.querySelector('.diagnostic-land');
+  const still = land.querySelector('img');
+  const film = land.querySelector('video');
+  const button = scene.querySelector('button');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !film.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
+  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  const icons = {
+    Play:'M6 4v16l13-8z', Pause:'M8 5v14M16 5v14',
+    Replay:'M3 11a9 9 0 1 1 2 7M3 4v7h7'
+  };
+  let visible = false, ready = false, wantsPlay = !manual, loading, clip, frame;
+  film.muted = true;
+
+  function control(action) {
+    button.title = action + ' Scout';
+    button.setAttribute('aria-label', button.title);
+    button.querySelector('path').setAttribute('d', icons[action] || icons.Play);
+    button.hidden = !ready || motion.matches;
+  }
+  function sync() {
+    if (film.paused) return;
+    const t = film.currentTime;
+    const cue = t < .4 || t >= 5.2 ? '' : t < 1.5 ? 'error' : t < 3.1 ? 'issue' : 'field';
+    if (cue !== scene.dataset.cue) scene.dataset.cue = cue;
+    const trace = Math.max(0, Math.min(1, (t - 3.1) / .55, (5.2 - t) / .35));
+    if (trace > 0) scene.style.setProperty('--trace', trace);
+    else scene.style.removeProperty('--trace');
+    frame = requestAnimationFrame(sync);
+  }
+  function pause() {
+    cancelAnimationFrame(frame);
+    film.pause();
+  }
+  function reset(action) {
+    wantsPlay = false;
+    loading?.abort();
+    loading = null;
+    pause();
+    scene.classList.remove('has-film');
+    scene.removeAttribute('data-cue');
+    scene.style.removeProperty('--trace');
+    control(action);
+  }
+  function release() {
+    if (!clip) return;
+    film.removeAttribute('src');
+    film.load();
+    URL.revokeObjectURL(clip);
+    clip = null;
+  }
+  function retry() {
+    reset('Retry');
+    release();
+  }
+  async function update() {
+    if (!ready || motion.matches) return;
+    if (!visible || document.hidden || !wantsPlay) return pause();
+    if (loading || !film.paused) return;
+    if (!clip) {
+      // One small local blob lets WebKit replay even if the host ignores range requests.
+      const request = new AbortController();
+      loading = request;
+      try {
+        const response = await fetch(film.dataset.src, {signal:request.signal});
+        if (!response.ok) throw new Error('Clip unavailable');
+        const blob = await response.blob();
+        if (request.signal.aborted) return;
+        clip = URL.createObjectURL(blob);
+        film.src = clip;
+      } catch {
+        if (!request.signal.aborted) retry();
+        return;
+      }
+      loading = null;
+      return update();
+    }
+    try {
+      await film.play();
+    } catch (error) {
+      if (error.name === 'AbortError' || !wantsPlay) return;
+      if (error.name === 'NotAllowedError') reset('Play');
+      else retry();
+    }
+  }
+  button.addEventListener('click', () => {
+    if (!film.paused) {
+      wantsPlay = false;
+      pause();
+      control('Resume');
+      return;
+    }
+    if (film.ended) film.currentTime = 0;
+    wantsPlay = true;
+    if (!visible) land.scrollIntoView({block:'center', behavior:'instant'});
+    update();
+  });
+  film.addEventListener('playing', () => {
+    if (motion.matches || !visible || !wantsPlay || document.hidden) return pause();
+    scene.classList.add('has-film');
+    control('Pause');
+    cancelAnimationFrame(frame);
+    sync();
+  });
+  film.addEventListener('ended', () => reset('Replay'));
+  film.addEventListener('error', () => { if (film.error && clip) retry(); });
+  motion.addEventListener('change', () => {
+    reset('Play');
+    release();
+  });
+  document.addEventListener('visibilitychange', update);
+  function observe() {
+    ready = true;
+    control('Play');
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+      update();
+    }, {rootMargin:'-64px 0px 0px',threshold:.35}).observe(land);
+  }
+  if (still.complete) observe();
+  else still.addEventListener('load', observe, {once:true});
 })();
 </script>
 </body>
