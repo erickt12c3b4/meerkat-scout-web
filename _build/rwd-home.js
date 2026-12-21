@@ -1,6 +1,5 @@
-// Homepage responsive runtime — inlined by build/build-home.js. Two jobs: (1) set --z so 1152–1439px viewports
-// zoom the whole 1440px design to fit, and zoom each [data-fit] mockup to its available width below 1152px;
-// (2) the mobile menu toggle. Everything degrades to the CSS fallbacks in home-responsive.css without JS.
+// Homepage responsive runtime — inlined by responsive.mjs. Fit the 1440px design to smaller desktops,
+// scale [data-fit] mockups on mobile, control the mobile menu and cue the platform examples.
 (function () {
   var doc = document, root = doc.documentElement, fits = [].slice.call(doc.querySelectorAll('[data-fit]')), raf = 0;
   function num(v) { return parseFloat(v) || 0; }
@@ -38,3 +37,17 @@
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
 })();
+
+// Play each platform example once as it comes into view. Links and previews work without JavaScript.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const previews = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .55) continue;
+      const link = entry.target;
+      previews.unobserve(link);
+      link.classList.add('part-enter');
+      link.addEventListener('animationend', () => link.classList.remove('part-enter'), {once:true});
+    }
+  }, {threshold:.55});
+  document.querySelectorAll('#platform .parts a').forEach(link => previews.observe(link));
+}
