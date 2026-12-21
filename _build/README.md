@@ -36,6 +36,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `home-price.css`, `home-price.js` | Homepage Price Intelligence. The recommendation uses the full card width on phones. The charts animate on entry and the portrait loads `assets/scout/price-greeting.mp4` once in view. The clip opens with the binoculars scene from `scout-price-hero.webp`, then shows Scout in the forest from `img-04.webp` before returning to the still. Reduced motion keeps the whole section static. |
 | `home-conversion.css`, `home-conversion.js` | The homepage opportunity queue at `#opportunity-queue`. Each product in `index.html` is followed by its recommendation and source details. The same markup becomes a side panel on desktop and an inline disclosure on phones. With JavaScript disabled all recommendations are readable. |
 | `home-tour.css`, `home-tour.js` | How Scout works at `#how`. The four steps in `index.html` use approved poses from `assets/scout/` in order. Each pose has its own badge coordinates. Without JavaScript all four examples are readable together. |
+| `home-watch.css`, `home-watch.js` | Homepage channel scan at `#channels`. The viewfinder and reflections use the existing image and ten inline marks. Lens positions are relative to the uncropped `img-15.webp`. The scan advances once in view. Only a visitor selection updates the detail and guide link. Without JavaScript, all ten channels link directly to their guides. |
 | `interaction.css` | Shared keyboard focus, pointer hover and reduced-motion styles, appended after each page's layout rules. |
 | `rwd.js` / `rwd-home.js` | Responsive runtime: zoom-to-fit for fixed-width mockups (`[data-fit]`), the 1152–1439px zoom, the mobile menu toggle, and the initial state of the contents disclosure on narrow screens. |
 | `qa/audit.mjs` | The QA run: WebKit, iPhone 12 / iPhone SE / Galaxy S8 / iPad / 1440 desktop, full-page screenshots and measurements. |
@@ -62,6 +63,7 @@ node ~/meerkat-site-new/_build/qa/audit.mjs http://127.0.0.1:3300/ /tmp/qa/shots
 node ~/meerkat-site-new/_build/qa/shots.mjs http://127.0.0.1:3300/ /tmp/qa/review  # desktop/ and iphone/ review shots
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/queue.cjs http://127.0.0.1:3300/  # choices, evidence, reset and keyboard controls
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/tour.cjs http://127.0.0.1:3300/   # steps, poses, keyboard navigation and static fallback
+NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/watch.cjs http://127.0.0.1:3300/  # scan, replay, selection, guide links and reduced motion
 ```
 
 On the WSL dev box WebKit needs extra system libraries and there is no sudo. Unpack the `.deb`s with `dpkg-deb -x`
