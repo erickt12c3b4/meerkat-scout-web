@@ -1,10 +1,13 @@
-// Match Scout's gaze to the example. The same still is visible before and after playback.
+// One silent play over the opening still. Cue the example from the clip clock, including after pauses.
 (function () {
-  const scene = document.querySelector('.diagnostic-scene');
+  const scene = document.querySelector('.diagnostic-scene, .feed-scene');
   if (!scene) return;
-  const land = scene.querySelector('.diagnostic-land');
+  const feed = scene.classList.contains('feed-scene');
+  const phone = matchMedia('(max-width:767px)');
+  const stacked = matchMedia('(max-width:1151px)');
+  const film = scene.querySelector('video');
+  const land = film.parentElement;
   const still = land.querySelector('img');
-  const film = land.querySelector('video');
   const button = scene.querySelector('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!('IntersectionObserver' in window) || !film.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
@@ -22,14 +25,20 @@
     button.querySelector('path').setAttribute('d', icons[action] || icons.Play);
     button.hidden = !ready || motion.matches;
   }
-  function sync() {
-    if (film.paused) return;
-    const t = film.currentTime;
-    const cue = t < .4 || t >= 5.2 ? '' : t < 1.5 ? 'error' : t < 3.1 ? 'issue' : 'field';
-    if (cue !== scene.dataset.cue) scene.dataset.cue = cue;
+  function diagnosticsCue(t) {
     const trace = Math.max(0, Math.min(1, (t - 3.1) / .55, (5.2 - t) / .35));
     if (trace > 0) scene.style.setProperty('--trace', trace);
     else scene.style.removeProperty('--trace');
+    return t < .4 || t >= 5.2 ? '' : t < 1.5 ? 'error' : t < 3.1 ? 'issue' : 'field';
+  }
+  function feedCue(t) {
+    // The paw dips to the live feeds, then holds on the paused schedule.
+    return t < 1.6 || t >= 4.97 ? '' : t < 2.48 ? 'shopping' : t < 3.02 ? 'meta' : 'amazon';
+  }
+  function sync() {
+    if (film.paused) return;
+    const cue = feed ? feedCue(film.currentTime) : diagnosticsCue(film.currentTime);
+    if (cue !== scene.dataset.cue) scene.dataset.cue = cue;
     frame = requestAnimationFrame(sync);
   }
   function pause() {
@@ -96,7 +105,9 @@
     }
     if (film.ended) film.currentTime = 0;
     wantsPlay = true;
-    if (!visible) land.scrollIntoView({block:'center', behavior:'instant'});
+    if (!visible) {
+      (feed ? scene : land).scrollIntoView({block:feed && phone.matches ? 'start' : 'center', behavior:'instant'});
+    }
     update();
   });
   film.addEventListener('playing', () => {
@@ -116,10 +127,18 @@
   function observe() {
     ready = true;
     control('Play');
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .35;
+    // Wait for the schedule on stacked layouts so the first highlight is in view.
+    const threshold = feed ? Array.from({length:51}, (_, i) => i / 50) : .35;
+    new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      const start = stacked.matches ? .97 : .8;
+      const height = Math.min(entry.boundingClientRect.height, entry.rootBounds?.height || innerHeight);
+      const enough = feed
+        ? entry.intersectionRect.height >= Math.min(height * (visible ? .4 : start), height - 20)
+        : entry.intersectionRatio >= .35;
+      visible = entry.isIntersecting && enough;
       update();
-    }, {rootMargin:'-64px 0px 0px',threshold:.35}).observe(land);
+    }, {rootMargin:'-64px 0px 0px',threshold}).observe(feed ? scene : land);
   }
   if (still.complete) observe();
   else still.addEventListener('load', observe, {once:true});
