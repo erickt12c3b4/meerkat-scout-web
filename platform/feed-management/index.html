@@ -982,8 +982,21 @@ summary:focus-visible {outline-offset:-4px}
     cancelAnimationFrame(frame);
     sync();
   });
-  // The Conversion Intelligence clip settles on eye contact. Keep its last frame until replay.
-  film.addEventListener('ended', () => reset('Replay', cueAt === conversionCue));
+  // WebKit can discard the final video frame offscreen. Load a matching still
+  // only after playback begins, leaving the opening poster intact on slow links.
+  const ending = still.dataset.ending;
+  if (ending) {
+    film.addEventListener('playing', () => {
+      const portrait = new Image(film.width, film.height);
+      portrait.alt = '';
+      portrait.onload = () => {
+        still.replaceWith(portrait);
+        if (film.ended) scene.classList.remove('has-film');
+      };
+      portrait.src = ending;
+    }, {once:true});
+  }
+  film.addEventListener('ended', () => reset('Replay', ending && still.isConnected));
   film.addEventListener('error', () => { if (film.error && clip) retry(); });
   motion.addEventListener('change', () => {
     reset('Play');

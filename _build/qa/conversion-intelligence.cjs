@@ -38,7 +38,13 @@ async function check(browser, width, height, mode) {
       }
       await page.waitForSelector('[aria-label="Replay Scout"]');
       assert.ok(await film.evaluate(v => v.ended && v.paused && v.muted && v.playsInline && !v.loop));
-      assert.ok(await film.isVisible(), 'Hold the final front-facing frame over the opening still');
+      const ending = scene.locator('.conversion-land img[src$="conversion-intelligence-end.webp"]');
+      await ending.waitFor();
+      assert.ok(await film.isHidden());
+      await page.evaluate(() => window.scrollTo({top:document.body.scrollHeight, behavior:'instant'}));
+      await scene.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+      assert.ok(await ending.evaluate(img => img.complete && img.naturalWidth > 0));
+      assert.equal(await button.getAttribute('aria-label'), 'Replay Scout');
       assert.equal(await scene.getAttribute('data-cue'), null);
       assert.equal(requests, 1);
     }
