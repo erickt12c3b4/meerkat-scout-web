@@ -31,7 +31,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css`, `pages/<slug>.js` | Optional additions for individual sub-pages. The build appends them to `rwd-pages.css` and `rwd.js` on the matching page only. Replace slashes in the route with hyphens. |
-| `platform-film.js` | Feed Management, Diagnostics and Conversion Intelligence share playback controls. The matching WebP in `assets/scout/` appears before and after one silent play of the MP4. Highlights follow the video clock. Reduced motion skips the download. Data Saver and 2G wait for a tap. |
+| `platform-film.js` | Feed Management, Diagnostics and Conversion Intelligence share playback controls. Each opens on a WebP in `assets/scout/` and plays the MP4 once, silently. Feed Management and Diagnostics return to the opening still. Conversion Intelligence holds the final frame of Scout looking at the viewer until replay. Highlights follow the video clock. Reduced motion skips the download. Data Saver and 2G wait for a tap. |
 | `pages/platform-feed-management.css` | Scout points down the feed schedule. On phones the photos move beside the count so the three channel rows fit under Scout. Playback waits for the schedule to come into view. |
 | `pages/platform-diagnostics.css` | Scout looks from the error to its name and then to the field to fix. |
 | `pages/platform-conversion-intelligence.css` | Scout looks from the missing GTIN to the store activity and then back at the viewer for “Review first”. The product photo moves beside the title on phones. |

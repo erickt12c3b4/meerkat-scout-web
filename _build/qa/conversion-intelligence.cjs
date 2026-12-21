@@ -37,8 +37,8 @@ async function check(browser, width, height, mode) {
         assert.ok(await film.isVisible());
       }
       await page.waitForSelector('[aria-label="Replay Scout"]');
-      assert.ok(await film.evaluate(v => v.ended && v.muted && v.playsInline && !v.loop));
-      assert.ok(await film.isHidden());
+      assert.ok(await film.evaluate(v => v.ended && v.paused && v.muted && v.playsInline && !v.loop));
+      assert.ok(await film.isVisible(), 'Hold the final front-facing frame over the opening still');
       assert.equal(await scene.getAttribute('data-cue'), null);
       assert.equal(requests, 1);
     }

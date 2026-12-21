@@ -51,12 +51,12 @@
     cancelAnimationFrame(frame);
     film.pause();
   }
-  function reset(action) {
+  function reset(action, holdEnd = false) {
     wantsPlay = false;
     loading?.abort();
     loading = null;
     pause();
-    scene.classList.remove('has-film');
+    scene.classList.toggle('has-film', holdEnd);
     scene.removeAttribute('data-cue');
     scene.style.removeProperty('--trace');
     control(action);
@@ -123,7 +123,8 @@
     cancelAnimationFrame(frame);
     sync();
   });
-  film.addEventListener('ended', () => reset('Replay'));
+  // The Conversion Intelligence clip settles on eye contact. Keep its last frame until replay.
+  film.addEventListener('ended', () => reset('Replay', cueAt === conversionCue));
   film.addEventListener('error', () => { if (film.error && clip) retry(); });
   motion.addEventListener('change', () => {
     reset('Play');
