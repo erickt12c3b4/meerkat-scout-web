@@ -167,7 +167,7 @@ function build(html, route) {
   const slug = route.replace(/\//g, '-') || 'home';
   const extra = path.join('pages', slug + '.css');
   const layout = route === ''
-    ? ['home-responsive.css', 'home-hero.css', 'home-price.css', 'home-conversion.css', 'home-tour.css'].map(src).join('\n')
+    ? ['home-responsive.css', 'home-hero.css', 'home-price.css', 'home-conversion.css', 'home-tour.css', 'home-watch.css'].map(src).join('\n')
     : src('rwd-pages.css') + (fs.existsSync(path.join(BUILD, extra)) ? '\n' + src(extra) : '');
   const family = route.split('/')[0];
   const collection = ['platform', 'channels'].includes(family) ? family
@@ -179,7 +179,7 @@ function build(html, route) {
     ...(route === '' || route === 'pricing' ? [src('plans.css')] : []),
     src('interaction.css')
   ].join('\n');
-  const js = route === '' ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-tour.js'].map(src).join('\n') : src('rwd.js');
+  const js = route === '' ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-tour.js', 'home-watch.js'].map(src).join('\n') : src('rwd.js');
   let n = 0;
   out = out
     .replace(/<style id="ms-responsive">\n[\s\S]*?\n<\/style>/, () => (n++, `<style id="ms-responsive">\n${style}\n</style>`))
