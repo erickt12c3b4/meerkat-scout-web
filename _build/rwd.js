@@ -18,7 +18,15 @@
       var avail = (p.clientWidth - num(ps.paddingLeft) - num(ps.paddingRight) - num(ps.columnGap) * (cols - 1)) / cols
         - Math.max(0, num(es.marginLeft)) - Math.max(0, num(es.marginRight));
       var f = el.hasAttribute('data-spill') ? .9 : 1; // compositions that spill past their box keep a 5% margin each side
-      el.style.zoom = avail >= nat ? '1' : Math.max(.2, f * avail / nat).toFixed(4);
+      var scale = avail >= nat ? 1 : Math.max(.2, f * avail / nat);
+      // Scale phone previews as a unit. WebKit's minimum font size otherwise
+      // reflows text inside fixed cards over the sample workspace caption.
+      if (w < 768 && p.classList.contains('channel-preview')) {
+        el.style.setProperty('--preview-scale', scale.toFixed(4));
+        el.style.setProperty('--preview-offset', (scale - 1) * el.offsetHeight / 2 + 'px');
+      } else {
+        el.style.zoom = scale.toFixed(4);
+      }
     });
   }
   function queue() { if (!raf) raf = requestAnimationFrame(apply); }

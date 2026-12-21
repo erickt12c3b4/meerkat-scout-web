@@ -472,8 +472,8 @@ section.platform-opening {
 .market-example {position:relative;width:690px;height:580px}
 /* Keep the two orbits concentric with the 498px portrait as data-fit zooms it. */
 .market-example .workspace-rings {inset:-40px 0 auto; height:578px}
-.market-example .workspace-rings span {width:97cqmin}
-.market-example .workspace-rings span+span {width:92cqmin}
+.market-example .workspace-rings span {--diameter:97%}
+.market-example .workspace-rings span+span {--diameter:92%}
 .market-view {margin:0 auto;width:498px;height:498px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738}
 .market-view img {object-position:82% center!important}
 .market-example>[data-g] {
@@ -820,7 +820,15 @@ summary:focus-visible {outline-offset:-4px}
       var avail = (p.clientWidth - num(ps.paddingLeft) - num(ps.paddingRight) - num(ps.columnGap) * (cols - 1)) / cols
         - Math.max(0, num(es.marginLeft)) - Math.max(0, num(es.marginRight));
       var f = el.hasAttribute('data-spill') ? .9 : 1; // compositions that spill past their box keep a 5% margin each side
-      el.style.zoom = avail >= nat ? '1' : Math.max(.2, f * avail / nat).toFixed(4);
+      var scale = avail >= nat ? 1 : Math.max(.2, f * avail / nat);
+      // Scale phone previews as a unit. WebKit's minimum font size otherwise
+      // reflows text inside fixed cards over the sample workspace caption.
+      if (w < 768 && p.classList.contains('channel-preview')) {
+        el.style.setProperty('--preview-scale', scale.toFixed(4));
+        el.style.setProperty('--preview-offset', (scale - 1) * el.offsetHeight / 2 + 'px');
+      } else {
+        el.style.zoom = scale.toFixed(4);
+      }
     });
   }
   function queue() { if (!raf) raf = requestAnimationFrame(apply); }

@@ -311,17 +311,21 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
    The rings sit behind the cards and never affect the mockup's measured size. */
 .workspace-rings {
   position:absolute; inset:0 0 44px; z-index:-1; pointer-events:none;
-  container-type:size; display:grid; place-items:center;
+  container-type:size; display:grid; grid-template:100% / 100%; place-items:center;
 }
 .workspace-rings span {
-  --turn:-78deg;
-  grid-area:1/1; position:relative; width:95cqmin; aspect-ratio:1;
+  --turn:-78deg; --diameter:95%;
+  grid-area:1/1; position:relative; width:var(--diameter); aspect-ratio:1;
   border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
   transform:rotate(var(--turn));
 }
 .workspace-rings span+span {
   --turn:99deg;
-  width:89cqmin; border-color:#f58b526b;
+  --diameter:89%; border-color:#f58b526b;
+}
+/* Use percentages so WebKit applies the page and mockup zoom just once. */
+@container (min-aspect-ratio:1/1) {
+  .workspace-rings span {width:auto; height:var(--diameter)}
 }
 /* A warm point with a short fading trail, rotating as a single layer. */
 .workspace-rings span::before {
@@ -535,6 +539,10 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .channel-intro h1,.channel-title h1 {font-size:clamp(38px,11.25vw,60px)!important; line-height:1.04!important; margin:20px 0}
   .channel-intro>p,.channel-facts dd {font-size:17px}
   .channel-preview {padding:28px 14px 24px}
+  .channel-preview [data-fit] {
+    align-self:center; margin-inline:0!important; margin-block:var(--preview-offset,0);
+    transform:scale(var(--preview-scale,1));
+  }
   .channel-facts {grid-template-columns:minmax(108px,.8fr) minmax(0,1.2fr); gap:24px 16px; padding-block:26px}
   .channel-facts>div:nth-child(2) {padding-left:12px}
   .channel-facts>div:last-child {grid-column:1/-1; padding:20px 0 0; border:0; border-top:1px solid var(--rule)}
@@ -672,7 +680,15 @@ summary:focus-visible {outline-offset:-4px}
       var avail = (p.clientWidth - num(ps.paddingLeft) - num(ps.paddingRight) - num(ps.columnGap) * (cols - 1)) / cols
         - Math.max(0, num(es.marginLeft)) - Math.max(0, num(es.marginRight));
       var f = el.hasAttribute('data-spill') ? .9 : 1; // compositions that spill past their box keep a 5% margin each side
-      el.style.zoom = avail >= nat ? '1' : Math.max(.2, f * avail / nat).toFixed(4);
+      var scale = avail >= nat ? 1 : Math.max(.2, f * avail / nat);
+      // Scale phone previews as a unit. WebKit's minimum font size otherwise
+      // reflows text inside fixed cards over the sample workspace caption.
+      if (w < 768 && p.classList.contains('channel-preview')) {
+        el.style.setProperty('--preview-scale', scale.toFixed(4));
+        el.style.setProperty('--preview-offset', (scale - 1) * el.offsetHeight / 2 + 'px');
+      } else {
+        el.style.zoom = scale.toFixed(4);
+      }
     });
   }
   function queue() { if (!raf) raf = requestAnimationFrame(apply); }

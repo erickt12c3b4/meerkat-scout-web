@@ -68,6 +68,7 @@ python3 -m http.server 3300 --directory ~/meerkat-site-new &   # serve the branc
 node ~/meerkat-site-new/_build/qa/audit.mjs http://127.0.0.1:3300/ /tmp/qa/shots   # add --no-shots to skip screenshots
 node ~/meerkat-site-new/_build/qa/shots.mjs http://127.0.0.1:3300/ /tmp/qa/review  # desktop/ and iphone/ review shots
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/queue.cjs http://127.0.0.1:3300/  # default recommendation, product selection, evidence and keyboard controls
+NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/workspaces.cjs http://127.0.0.1:3300/  # ring sizing, reduced motion and Google Ads sample
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/platform.cjs http://127.0.0.1:3300/  # hero link, platform destinations and static fallback
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/watch.cjs http://127.0.0.1:3300/  # scan, selection, guide links and reduced motion
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/diagnostics.cjs http://127.0.0.1:3300/  # cues, return to the still and static fallbacks

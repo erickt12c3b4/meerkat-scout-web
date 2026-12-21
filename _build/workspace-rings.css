@@ -2,17 +2,21 @@
    The rings sit behind the cards and never affect the mockup's measured size. */
 .workspace-rings {
   position:absolute; inset:0 0 44px; z-index:-1; pointer-events:none;
-  container-type:size; display:grid; place-items:center;
+  container-type:size; display:grid; grid-template:100% / 100%; place-items:center;
 }
 .workspace-rings span {
-  --turn:-78deg;
-  grid-area:1/1; position:relative; width:95cqmin; aspect-ratio:1;
+  --turn:-78deg; --diameter:95%;
+  grid-area:1/1; position:relative; width:var(--diameter); aspect-ratio:1;
   border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
   transform:rotate(var(--turn));
 }
 .workspace-rings span+span {
   --turn:99deg;
-  width:89cqmin; border-color:#f58b526b;
+  --diameter:89%; border-color:#f58b526b;
+}
+/* Use percentages so WebKit applies the page and mockup zoom just once. */
+@container (min-aspect-ratio:1/1) {
+  .workspace-rings span {width:auto; height:var(--diameter)}
 }
 /* A warm point with a short fading trail, rotating as a single layer. */
 .workspace-rings span::before {

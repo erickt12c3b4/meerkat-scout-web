@@ -39,8 +39,8 @@ section.platform-opening {
 .market-example {position:relative;width:690px;height:580px}
 /* Keep the two orbits concentric with the 498px portrait as data-fit zooms it. */
 .market-example .workspace-rings {inset:-40px 0 auto; height:578px}
-.market-example .workspace-rings span {width:97cqmin}
-.market-example .workspace-rings span+span {width:92cqmin}
+.market-example .workspace-rings span {--diameter:97%}
+.market-example .workspace-rings span+span {--diameter:92%}
 .market-view {margin:0 auto;width:498px;height:498px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738}
 .market-view img {object-position:82% center!important}
 .market-example>[data-g] {

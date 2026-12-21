@@ -191,6 +191,10 @@
   .channel-intro h1,.channel-title h1 {font-size:clamp(38px,11.25vw,60px)!important; line-height:1.04!important; margin:20px 0}
   .channel-intro>p,.channel-facts dd {font-size:17px}
   .channel-preview {padding:28px 14px 24px}
+  .channel-preview [data-fit] {
+    align-self:center; margin-inline:0!important; margin-block:var(--preview-offset,0);
+    transform:scale(var(--preview-scale,1));
+  }
   .channel-facts {grid-template-columns:minmax(108px,.8fr) minmax(0,1.2fr); gap:24px 16px; padding-block:26px}
   .channel-facts>div:nth-child(2) {padding-left:12px}
   .channel-facts>div:last-child {grid-column:1/-1; padding:20px 0 0; border:0; border-top:1px solid var(--rule)}
