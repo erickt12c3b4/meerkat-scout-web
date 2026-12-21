@@ -41,8 +41,10 @@
   [data-r=hero] .plan-note {justify-content:flex-start; margin-top:24px!important; font-size:17px!important}
   [data-r=cards] {margin-top:32px!important}
   .pricing-title h1 {font-size:clamp(42px,12.6vw,64px)!important}
-  [data-r=cta] [data-r=cta-text]{padding:54px 0 258px!important}
   [data-r=lower] {padding:48px var(--gutter)!important}
+}
+@media(max-width:767px){
+  [data-r=cta-text] [data-x=btnrow] a {width:100%}
 }
 @media(min-width:1152px){
   [data-r=hero] {padding-top:44px!important}

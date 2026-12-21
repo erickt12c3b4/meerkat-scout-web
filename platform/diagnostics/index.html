@@ -69,6 +69,29 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
 .kicker::before {content:""; width:32px; height:2px; flex:none; background:currentColor}
 .workspace-label {font-weight:500; letter-spacing:.06em; gap:9px; justify-content:center; color:#62594f}
 .workspace-label::before {content:""; width:6px; height:6px; background:currentColor; border-radius:50%}
+/* The 3:1 closing artwork has Scout on the right. Size it by height so
+   wide banners keep his head in frame. Home and pricing use data-r. */
+:is([data-x=cta],[data-r=cta]) {
+  background-size:auto 100%!important;
+  background-position:right bottom!important;
+}
+/* Blend the edge of the artwork into the rest of the banner. */
+:is([data-x=cta],[data-r=cta])::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to left,transparent 900px,#0b0a09 1370px);
+}
+@media(max-width:1151px){
+  :is([data-x=cta],[data-r=cta]) {padding:0 var(--gutter)!important; min-height:0!important; background-size:auto 400px!important}
+  :is([data-x=cta],[data-r=cta])::before {background:linear-gradient(to top,transparent 347px,#0b0a09 400px)}
+  :is([data-x=cta-text],[data-r=cta-text]) {width:100%!important; min-width:0; max-width:560px!important; padding:64px 0 56px!important}
+}
+@media(max-width:899px){
+  :is([data-x=cta],[data-r=cta]) {background-size:auto 280px!important; background-position:right -60px bottom!important}
+  :is([data-x=cta],[data-r=cta])::before {
+    background:linear-gradient(to top,transparent 242px,#0b0a09 280px),linear-gradient(to left,transparent 545px,#0b0a09 775px);
+  }
+  :is([data-x=cta-text],[data-r=cta-text]) {max-width:none!important; padding:56px 0 268px!important}
+}
 :is([data-x=cta-text],[data-r=cta-text]) h2 {
   font-size:clamp(36px,5.4vw,72px)!important;
   line-height:1!important;
@@ -209,8 +232,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-g="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   [data-x=mascot]{display:none!important}
   [data-fit]{zoom:.75;margin-left:auto!important;margin-right:auto!important}
-  [data-x=cta]{padding:0 40px!important;min-height:0!important;background-position:right bottom!important;background-size:auto 400px!important}
-  [data-x=cta-text]{width:100%!important;min-width:0;max-width:560px;padding:64px 0 56px!important}
   [data-x=cta-btns]{flex-wrap:wrap}
   [data-x=foot-grid]{grid-template-columns:repeat(4,1fr)!important;padding:44px 40px 0!important}
   [data-x=foot-brand]{grid-column:1/-1}
@@ -257,8 +278,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-g="3"]{grid-template-columns:minmax(0,1fr)!important}
   [data-g="3"][data-gc]>:nth-child(2){display:none!important}
   [data-m~=thead]:has(+[data-g="3"]){display:none!important}
-  [data-x=cta]{background-size:auto 280px!important;background-position:right -60px bottom!important}
-  [data-x=cta-text]{max-width:none;padding:56px 0 250px!important}
 }
 @media (max-width:767px){
   [data-fit]{zoom:.42}
@@ -272,7 +291,6 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-g="2s"]{grid-template-columns:auto minmax(0,1fr)!important}
   [data-x=thead],[data-m~=thead]{display:none!important}
   [data-g=ico3]>:nth-child(3){grid-column:2}
-  [data-x=cta]{padding:0 20px!important}
   [data-x=cta] h2{font-size:34px!important}
   [data-x=cta-btns]>a{width:100%}
   /* wide data tables keep their columns and scroll sideways inside their own card */
