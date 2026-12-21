@@ -1,68 +1,60 @@
-// Each answer follows its product in the DOM, including when CSS puts it in the side panel.
-// Without JS all answers remain readable and the native evidence disclosures still work.
+// Each recommendation follows its product in the DOM. Without JS all three stay readable.
 (function () {
   const queue = document.getElementById('opportunity-queue');
   if (!queue) return;
-  const intro = queue.querySelector('.queue-intro');
-  const reveal = queue.querySelector('.queue-reveal');
-  const reset = queue.querySelector('.queue-reset');
   const status = queue.querySelector('.queue-announcement');
   const choices = [...queue.querySelectorAll('.queue-choice')];
-  const first = queue.querySelector('#pick-shoe');
   const panel = choice => document.getElementById(choice.getAttribute('aria-controls'));
   const stacked = matchMedia('(max-width:767px)');
+  let selected = choices[0];
 
-  function show(selected) {
-    queue.classList.remove('queue-arrived');
+  // On wide screens the side panel always has a product. On phones each row can close.
+  function render() {
+    if (!stacked.matches && !selected) selected = choices[0];
     for (const choice of choices) {
       const chosen = selected === choice;
       choice.setAttribute('aria-expanded', String(chosen));
-      panel(choice).hidden = !chosen;
-      if (!chosen) panel(choice).querySelector('details').open = false;
+      choice.setAttribute('aria-disabled', String(chosen && !stacked.matches));
+      const answer = panel(choice);
+      answer.hidden = !chosen;
+      if (!chosen) answer.querySelector('details').open = false;
     }
-    intro.hidden = !!selected;
-    reset.hidden = !selected;
-    status.textContent = selected
-      ? panel(selected).querySelector('h4').textContent + '. ' + panel(selected).querySelector('.queue-reason').textContent
-      : '';
   }
 
   function choose(choice) {
-    show(choice);
+    if (selected === choice && !stacked.matches) return;
+    selected = selected === choice ? null : choice;
+    render();
     choice.focus({preventScroll:true});
+    const answer = panel(choice);
+    status.textContent = selected
+      ? answer.querySelector('h4').textContent + '. ' + answer.querySelector('.queue-reason').textContent
+      : '';
+    if (!selected) return;
     // Opening another row can collapse a tall answer above the tapped product.
     const start = stacked.matches ? choice : queue;
-    const top = start.getBoundingClientRect().top;
-    const bottom = panel(choice).getBoundingClientRect().bottom;
-    if (top < 80 || bottom > innerHeight) start.scrollIntoView({block:'start', behavior:'instant'});
+    if (start.getBoundingClientRect().top < 80 || answer.getBoundingClientRect().bottom > innerHeight) {
+      start.scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
 
-  function restart() {
-    show(null);
-    reveal.focus({preventScroll:true});
-    if (queue.getBoundingClientRect().top < 80) queue.scrollIntoView({block:'start', behavior:'instant'});
-  }
-
-  show(null);
+  render();
   queue.classList.add('queue-ready');
+  stacked.addEventListener('change', render);
   choices.forEach(choice => {
     choice.disabled = false;
-    choice.addEventListener('click', () => panel(choice).hidden ? choose(choice) : restart());
+    choice.addEventListener('click', () => choose(choice));
     const evidence = panel(choice).querySelector('details');
     evidence.addEventListener('toggle', () => {
-      if (evidence.open) {
-        panel(choice).scrollIntoView({block:'nearest', behavior:'instant'});
-      }
+      if (evidence.open) panel(choice).scrollIntoView({block:'nearest', behavior:'instant'});
     });
   });
-  reveal.addEventListener('click', () => choose(first));
-  reset.addEventListener('click', restart);
 
   if ('IntersectionObserver' in window) {
     const entry = new IntersectionObserver(([item]) => {
       if (!item.isIntersecting) return;
       entry.disconnect();
-      if (!intro.hidden) queue.classList.add('queue-arrived');
+      queue.classList.add('queue-arrived');
     }, {threshold:.35});
     entry.observe(queue.querySelector('.queue-body'));
   }

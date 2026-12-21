@@ -740,7 +740,7 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
 .queue-heading {flex-wrap:wrap; gap:8px}
 .queue h3,.queue h4 {font-size:28px; font-weight:680; line-height:1.15; letter-spacing:-.04em; margin:0; text-wrap:balance}
 .queue .workspace-label {font-size:11px; color:var(--rust); gap:7px}
-.queue-sources,.queue-sources span,.queue-foot>span,.queue-reset,.queue-reveal,.queue-signals dt {
+.queue-sources,.queue-sources span,.queue-foot>span,.queue-signals dt {
   display:flex; gap:7px; align-items:center;
 }
 .queue-sources {
@@ -753,36 +753,22 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   padding:15px 12px 15px 14px; text-align:left; border:1px solid #e1dbd2; background:#fff;
   border-radius:12px; min-width:0; scroll-margin-top:100px;
 }
-.queue-choice:disabled {cursor:default}
+.queue-choice:disabled,.queue-choice[aria-disabled=true] {cursor:default}
 .queue-choice img {width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:8px}
 .queue-product {display:grid; gap:5px; color:var(--quiet); font-size:13px; line-height:1.4}
 .queue-product strong {font-size:16px; color:var(--ink); line-height:1.24; letter-spacing:-.024em; font-weight:680}
 .queue-state {color:#403a34; font-weight:520}
 .queue-choice svg {color:var(--rust)}
 .queue-choice[aria-expanded=true] {background:#fff7ef; border-color:var(--rust); box-shadow:inset 0 0 0 .5px var(--rust)}
-.queue-intro,.queue-answer {
+.queue-answer {
   border:1px solid #e6dcd1; border-radius:12px; display:flex; flex-direction:column; min-width:0;
+  background:#fff; gap:12px; scroll-margin-block:96px 14px; padding:18px;
 }
-.queue-intro {
-  overflow:hidden; text-align:center; background:linear-gradient(160deg,#f3e7d8,#fff9f1 65%);
-}
-.queue-guide {position:relative; flex:1; min-height:186px; isolation:isolate; overflow:hidden; border-bottom:1px solid #eadfce}
-.queue-guide::before {
-  content:""; position:absolute; left:50%; bottom:-90px; transform:translateX(-50%);
-  width:260px; height:260px; border-radius:50%; border:1px solid #a0431a35;
-  box-shadow:0 0 0 24px #f9efe3,0 0 0 25px #a0431a26,0 0 0 52px #f9efe3,0 0 0 53px #a0431a18;
-}
-.queue-guide img {position:absolute; top:4px; left:50%; width:294px; max-width:none; height:auto; transform:translateX(-50%)}
-.queue-intro>div:last-child {padding:22px 20px 24px; background:#fffcf8}
 .queue h4 {font-size:23px}
-.queue-intro p {margin:10px auto 18px; max-width:28ch; color:#554e46}
-.queue .queue-reveal,.queue-evidence summary {
+.queue-evidence summary {
   display:flex; align-items:center; justify-content:center; gap:10px; min-height:var(--tap);
   background:var(--rust); color:#fff; border-radius:8px; font-size:15px; font-weight:620;
   margin:0 auto; padding:10px 18px;
-}
-.queue-answer {
-  background:#fff; gap:12px; scroll-margin-block:96px 14px; padding:18px;
 }
 .queue-verdict {font-size:13px; color:var(--quiet); font-weight:550}
 .queue-verdict strong {
@@ -824,13 +810,12 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
 }
 .queue-foot {color:var(--quiet); min-height:var(--tap); margin-top:8px; font-size:13px}
 .queue-foot>span {gap:9px}
-.queue .queue-reset {min-height:var(--tap); color:var(--rust); flex:none; font-size:14px; font-weight:600}
 
 @media(min-width:768px) {
   .queue-body {grid-template-columns:1.06fr 1fr; align-items:stretch}
   .queue-choice {grid-column:1; min-height:calc(150px + (var(--tap) - 44px) / 3)}
-  .queue-answer,.queue-intro {grid-column:2}
-  .queue-ready :is(.queue-answer,.queue-intro) {grid-row:1 / 4}
+  .queue-answer {grid-column:2}
+  .queue-ready .queue-answer {grid-row:1 / 4}
 }
 @media(max-width:767px) {
   .queue {padding:18px 14px 12px; scroll-margin-top:78px}
@@ -838,13 +823,6 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   .queue .workspace-label {font-size:10.5px}
   .queue-sources {font-size:12px; gap:6px 12px; padding-bottom:14px; margin-bottom:14px}
   .queue-body {gap:10px}
-  .queue-intro {flex-direction:row; align-items:stretch; text-align:left}
-  .queue-intro>div:last-child {flex:1; padding:16px 12px 8px 0; background:transparent}
-  .queue-guide {flex:0 0 34%; min-height:132px; border:none}
-  .queue-guide::before {display:none}
-  .queue-guide img {width:114%; height:94%; object-fit:contain; top:3%; left:49%}
-  .queue-intro p {max-width:none; margin:6px 0 0; line-height:1.35}
-  .queue .queue-reveal {background:transparent; color:var(--rust); padding:8px 0; margin:0; font-size:14px; gap:6px}
   .queue-choice {grid-template-columns:clamp(53px,16vw,78px) minmax(0,1fr) 16px; gap:10px; padding:13px 10px}
   .queue-choice[aria-expanded=true] svg {transform:rotate(90deg)}
   .queue-answer {padding:16px}
@@ -857,34 +835,27 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   .queue-choice {gap:7px; padding-inline:8px}
   .queue-sources {gap:4px 8px}
   .queue-sources span {gap:3px}
-  .queue-intro>div:last-child {padding-right:7px}
-  .queue-intro h4 {font-size:18px}
   .queue-answer {padding:13px}
 }
 @media(hover:hover) and (pointer:fine) {
   .queue button:hover {filter:none}
-  .queue-choice:enabled:hover {border-color:var(--rust); background:#fffaf5}
-  .queue-choice:enabled:hover svg,.queue-reveal:hover svg {translate:2px}
-  .queue-reset:hover {text-decoration:underline; text-underline-offset:3px}
+  .queue-choice[aria-expanded=false]:hover {border-color:var(--rust); background:#fffaf5}
+  .queue-choice[aria-expanded=false]:hover svg {translate:2px}
   .queue-evidence:not([open]) summary:hover {background:#833613}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .queue-arrived .queue-choice svg {animation:queue-invite .68s ease-in-out}
-  .queue-arrived .queue-choice:nth-of-type(2) svg {animation-delay:.19s}
-  .queue-arrived .queue-choice:nth-of-type(3) svg {animation-delay:.38s}
-  .queue-choice svg,.queue-reveal svg {transition:translate .18s ease, transform .18s ease}
+  .queue-choice svg {transition:translate .18s ease, transform .18s ease}
   .queue-ready .queue-choice {transition:background-color .2s ease, border-color .2s ease}
-  .queue-ready .queue-signals>div,#pick-shoe[aria-expanded=true] .queue-state {animation:queue-signal .78s ease-in-out}
+  .queue-arrived .queue-signals>div,.queue-arrived #pick-shoe[aria-expanded=true] .queue-state {animation:queue-signal .78s ease-in-out}
   .queue-signals>div:nth-child(2) {animation-delay:.32s}
   .queue-signals>div:nth-child(3) {animation-delay:.64s}
-  .queue-ready .queue-answer h4 {animation:queue-decision .72s ease-out 1.15s}
+  .queue-arrived .queue-answer h4 {animation:queue-decision .72s ease-out 1.15s}
   .queue-evidence[open] .queue-trace>span+span::before {animation:queue-link .4s ease-out both}
   .queue-evidence[open] .queue-trace>span:last-child::before {animation-delay:.38s}
   .queue-evidence[open] .queue-trace>span>span {animation:queue-source .56s ease-out}
   .queue-evidence[open] .queue-trace>span:nth-child(2)>span {animation-delay:.34s}
   .queue-evidence[open] .queue-trace>span:last-child>span {animation-delay:.68s}
 }
-@keyframes queue-invite {45% {translate:4px; stroke-width:2.5}}
 @keyframes queue-signal {45% {color:var(--rust); background:#fceddf; box-shadow:0 0 0 5px #fceddf}}
 @keyframes queue-decision {35% {color:var(--rust)}}
 @keyframes queue-link {from {transform:scaleX(0)} to {transform:scaleX(1)}}
@@ -1515,7 +1486,7 @@ summary:focus-visible {outline-offset:-4px}
       <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4v12l10-6z"></path></svg>
     </button>
   </span>
-</span><span class="price-message"><span>Similar listings are clustered below your current price. Review pricing before your next feed publication.</span><span class="price-confidence"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A857F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>High confidence<span style="color:#6B655E">·</span>Checked 18 min ago</span></span><span class="price-actions"><span style="font-family:inherit;font-size:14px;font-weight:600;color:#fff;background:#A0431A;border:0;border-radius:8px;padding:13px 18px;cursor:default" class="ix8">Review recommendation</span><span style="font-family:inherit;font-size:14px;font-weight:600;color:#2B2926;background:#fff;border:1px solid #DDD6CD;border-radius:8px;padding:13px 18px;cursor:default" class="ix9">Dismiss</span></span></div><div class="price-assurance"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5B554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span><strong style="font-weight:700">Scout recommends. You decide.</strong> Your storefront price is never changed automatically.</span></div></div></div></div><figcaption class="workspace-label">Sample workspace</figcaption></figure></section><section id="conversion-intelligence" data-screen-label="Conversion intelligence" style="position:relative;z-index:1;background:#161616;padding:92px 0 96px;overflow:hidden;scroll-margin-top:88px" data-r="conv"><div aria-hidden="true" style="position:absolute;right:0;top:60px;width:1000px;height:820px;pointer-events:none;background:radial-gradient(closest-side,rgba(194,87,30,.20),rgba(22,22,22,0) 72%)"></div><img src="assets/img-06.webp" alt="" width="700" height="394" loading="lazy" decoding="async" aria-hidden="true" style="position:absolute;left:-300px;top:-40px;width:820px;opacity:.11;filter:grayscale(1) brightness(.45);-webkit-mask-image:radial-gradient(56% 56% at 60% 45%,#000 10%,transparent 76%);mask-image:radial-gradient(56% 56% at 60% 45%,#000 10%,transparent 76%);pointer-events:none"><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" aria-hidden="true" style="position:absolute;left:0;top:0;opacity:.5;pointer-events:none"><g stroke="#242220" stroke-width="1"><path d="M-40 640C160 570 300 690 520 630 740 570 900 700 1180 620 1320 580 1420 600 1500 580"></path><path d="M-40 700C160 630 300 750 520 690 740 630 900 760 1180 680 1320 640 1420 660 1500 640"></path></g></svg><div style="position:relative;z-index:2;display:flex;align-items:flex-start;gap:56px;padding:0 60px" data-r="conv-row" data-m="frow"><div style="width:430px;flex:none;padding-top:70px" data-r="conv-text"><p class="kicker">Conversion intelligence</p><h2 style="margin:0;font-size:52px;line-height:1.07;font-weight:800;letter-spacing:-.035em;color:#fff">Which feed problems <span>come first?</span></h2><p style="margin:26px 0 30px;font-size:17px;line-height:1.6;color:#A8A29A">Scout connects feed quality with Shopify orders and GA4 activity—so you can prioritize products by commercial impact without relying on numbers it can't explain.</p><div style="display:flex;flex-direction:column;gap:17px"><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Connect feed status to product performance</span></span><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Prioritize the clearest opportunities</span></span><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Exclude unmatched data instead of guessing</span></span></div><a href="platform/conversion-intelligence/" style="display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:17px;font-weight:600;color:#E2703A" class="ix11" data-m="tap">Explore conversion intelligence<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><span style="display:flex;align-items:center;gap:14px;margin-top:34px;padding:22px 0;border-top:1px solid #262422;border-bottom:1px solid #262422"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2571E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="font-size:16.5px;color:#EDEAE6">Every number links back to its source.</span></span></div>
+</span><span class="price-message"><span>Similar listings are clustered below your current price. Review pricing before your next feed publication.</span><span class="price-confidence"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A857F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>High confidence<span style="color:#6B655E">·</span>Checked 18 min ago</span></span><span class="price-actions"><span style="font-family:inherit;font-size:14px;font-weight:600;color:#fff;background:#A0431A;border:0;border-radius:8px;padding:13px 18px;cursor:default" class="ix8">Review recommendation</span><span style="font-family:inherit;font-size:14px;font-weight:600;color:#2B2926;background:#fff;border:1px solid #DDD6CD;border-radius:8px;padding:13px 18px;cursor:default" class="ix9">Dismiss</span></span></div><div class="price-assurance"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5B554E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg><span><strong style="font-weight:700">Scout recommends. You decide.</strong> Your storefront price is never changed automatically.</span></div></div></div></div><figcaption class="workspace-label">Sample workspace</figcaption></figure></section><section id="conversion-intelligence" data-screen-label="Conversion intelligence" style="position:relative;z-index:1;background:#161616;padding:92px 0 96px;overflow:hidden;scroll-margin-top:88px" data-r="conv"><div aria-hidden="true" style="position:absolute;right:0;top:60px;width:1000px;height:820px;pointer-events:none;background:radial-gradient(closest-side,rgba(194,87,30,.20),rgba(22,22,22,0) 72%)"></div><svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" aria-hidden="true" style="position:absolute;left:0;top:0;opacity:.5;pointer-events:none"><g stroke="#242220" stroke-width="1"><path d="M-40 640C160 570 300 690 520 630 740 570 900 700 1180 620 1320 580 1420 600 1500 580"></path><path d="M-40 700C160 630 300 750 520 690 740 630 900 760 1180 680 1320 640 1420 660 1500 640"></path></g></svg><div style="position:relative;z-index:2;display:flex;align-items:flex-start;gap:56px;padding:0 60px" data-r="conv-row" data-m="frow"><div style="width:430px;flex:none;padding-top:70px" data-r="conv-text"><p class="kicker">Conversion intelligence</p><h2 style="margin:0;font-size:52px;line-height:1.07;font-weight:800;letter-spacing:-.035em;color:#fff">Which feed problems <span>come first?</span></h2><p style="margin:26px 0 30px;font-size:17px;line-height:1.6;color:#A8A29A">Compare feed status with Shopify orders and GA4 activity to prioritize fixes by commercial impact.</p><div style="display:flex;flex-direction:column;gap:17px"><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Connect feed status to product performance</span></span><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Prioritize the clearest opportunities</span></span><span style="display:flex;align-items:center;gap:14px"><span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#4E7A57;flex:none"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-size:16px;color:#EDEAE6">Exclude unmatched data instead of guessing</span></span></div><a href="platform/conversion-intelligence/" style="display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-size:17px;font-weight:600;color:#E2703A" class="ix11" data-m="tap">Explore conversion intelligence<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><span style="display:flex;align-items:center;gap:14px;margin-top:34px;padding:22px 0;border-top:1px solid #262422;border-bottom:1px solid #262422"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2571E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg><span style="font-size:16.5px;color:#EDEAE6">Every number links back to its source.</span></span></div>
 <div class="queue" id="opportunity-queue" data-r="conv-mock" role="group" aria-labelledby="queue-title">
   <svg class="queue-icons" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
@@ -1536,14 +1507,6 @@ summary:focus-visible {outline-offset:-4px}
     <span><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg>GA4 connected</span>
   </div>
   <div class="queue-body">
-    <div class="queue-intro" hidden>
-      <div class="queue-guide" aria-hidden="true"><img src="assets/scout-clipboard.webp" width="1122" height="1402" alt="" loading="lazy" decoding="async"></div>
-      <div>
-        <h4>Where would you start?</h4>
-        <p>Pick a product and see what Scout recommends.</p>
-        <button class="queue-reveal" type="button" data-m="tap">Show Scout’s pick <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg></button>
-      </div>
-    </div>
     <button type="button" class="queue-choice" id="pick-shoe" aria-expanded="true" aria-controls="answer-shoe" disabled data-m="tap">
       <img src="assets/img-11.webp" width="84" height="84" loading="lazy" decoding="async" alt="">
       <span class="queue-product">
@@ -1554,14 +1517,14 @@ summary:focus-visible {outline-offset:-4px}
       <svg aria-hidden="true"><use href="#queue-chevron"></use></svg>
     </button>
     <div class="queue-answer" id="answer-shoe" role="region" aria-labelledby="pick-shoe">
-      <div class="queue-verdict"><span>Scout’s first pick</span><strong>High priority</strong></div>
+      <div class="queue-verdict"><span>Recommendation</span><strong>High priority</strong></div>
       <h4>Fix the missing GTIN</h4>
       <dl class="queue-signals">
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-google"></use></svg>Google Shopping</dt><dd>Rejected</dd></div>
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-shopify"></use></svg>Shopify</dt><dd>38 matched orders</dd></div>
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg>GA4</dt><dd>1,420 product views</dd></div>
       </dl>
-      <p class="queue-reason">Google Shopping rejected the shoe. Its matched orders show past demand, so Scout puts this fix first.</p>
+      <p class="queue-reason">Google Shopping rejected the shoe. Its matched orders show past demand, making this fix the top priority.</p>
       <details class="queue-evidence">
         <summary><span>View evidence</span><span>Hide evidence</span><svg aria-hidden="true"><use href="#queue-chevron"></use></svg></summary>
         <div class="queue-trace">
@@ -1569,7 +1532,7 @@ summary:focus-visible {outline-offset:-4px}
           <span><span><svg aria-hidden="true"><use href="#queue-match"></use></svg></span>Product match</span>
           <span><span><svg aria-hidden="true" class="queue-brand"><use href="#queue-shopify"></use></svg><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg></span>Shopify + GA4</span>
         </div>
-        <p>Scout links records by product ID. It doesn’t assign store orders or views to Google Shopping.</p>
+        <p>Records are matched by product ID. Store orders and views aren’t attributed to Google Shopping.</p>
       </details>
     </div>
     <button type="button" class="queue-choice" id="pick-tennis" aria-expanded="true" aria-controls="answer-tennis" disabled data-m="tap">
@@ -1582,14 +1545,14 @@ summary:focus-visible {outline-offset:-4px}
       <svg aria-hidden="true"><use href="#queue-chevron"></use></svg>
     </button>
     <div class="queue-answer" id="answer-tennis" role="region" aria-labelledby="pick-tennis">
-      <div class="queue-verdict"><span>Scout’s assessment</span><strong>Review</strong></div>
+      <div class="queue-verdict"><span>Recommendation</span><strong>Review</strong></div>
       <h4>Review the listing</h4>
       <dl class="queue-signals">
         <div><dt><svg aria-hidden="true"><use href="#queue-feed"></use></svg>Feed status</dt><dd>Approved</dd></div>
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-shopify"></use></svg>Shopify</dt><dd>No matched orders</dd></div>
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg>GA4</dt><dd>2,184 product views</dd></div>
       </dl>
-      <p class="queue-reason">The tennis balls have more views than the shoe, but no matched orders. Scout puts the blocked shoe first.</p>
+      <p class="queue-reason">The tennis balls have more views than the shoe, but no matched orders. The blocked shoe takes priority.</p>
       <details class="queue-evidence">
         <summary><span>View evidence</span><span>Hide evidence</span><svg aria-hidden="true"><use href="#queue-chevron"></use></svg></summary>
         <div class="queue-trace">
@@ -1597,7 +1560,7 @@ summary:focus-visible {outline-offset:-4px}
           <span><span><svg aria-hidden="true"><use href="#queue-match"></use></svg></span>Product match</span>
           <span><span><svg aria-hidden="true" class="queue-brand"><use href="#queue-shopify"></use></svg><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg></span>Shopify + GA4</span>
         </div>
-        <p>Scout checks for orders with the same product ID. A missing match doesn’t rule out a sale.</p>
+        <p>Orders are matched by product ID. A missing match doesn’t rule out a sale.</p>
       </details>
     </div>
     <button type="button" class="queue-choice" id="pick-headphones" aria-expanded="true" aria-controls="answer-headphones" disabled data-m="tap">
@@ -1610,14 +1573,14 @@ summary:focus-visible {outline-offset:-4px}
       <svg aria-hidden="true"><use href="#queue-chevron"></use></svg>
     </button>
     <div class="queue-answer" id="answer-headphones" role="region" aria-labelledby="pick-headphones">
-      <div class="queue-verdict"><span>Scout’s assessment</span><strong>Watch</strong></div>
+      <div class="queue-verdict"><span>Recommendation</span><strong>Watch</strong></div>
       <h4>Inspect distribution</h4>
       <dl class="queue-signals">
         <div><dt><svg aria-hidden="true"><use href="#queue-feed"></use></svg>Feed status</dt><dd>Approved</dd></div>
         <div><dt><svg aria-hidden="true"><use href="#queue-feed"></use></svg>Distribution</dt><dd>4 channels active</dd></div>
         <div><dt><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg>GA4</dt><dd>No GA4 activity</dd></div>
       </dl>
-      <p class="queue-reason">GA4 shows no recent traffic. Scout would fix the blocked shoe before checking where the headphones appear.</p>
+      <p class="queue-reason">GA4 shows no recent traffic. Fix the blocked shoe before checking where the headphones appear.</p>
       <details class="queue-evidence">
         <summary><span>View evidence</span><span>Hide evidence</span><svg aria-hidden="true"><use href="#queue-chevron"></use></svg></summary>
         <div class="queue-trace">
@@ -1625,13 +1588,12 @@ summary:focus-visible {outline-offset:-4px}
           <span><span><svg aria-hidden="true"><use href="#queue-match"></use></svg></span>Product match</span>
           <span><span><svg aria-hidden="true" class="queue-brand"><use href="#queue-ga4"></use></svg></span>GA4</span>
         </div>
-        <p>Scout checks GA4 for the same product ID. Missing data is kept separate from zero activity.</p>
+        <p>GA4 records are matched by product ID. Missing data is kept separate from zero activity.</p>
       </details>
     </div>
   </div>
   <div class="queue-foot">
     <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Unmatched records are excluded from prioritization.</span>
-    <button type="button" class="queue-reset" hidden data-m="tap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"></path></svg>Choose again</button>
   </div>
   <span class="queue-announcement" role="status"></span>
 </div>
@@ -2274,71 +2236,63 @@ summary:focus-visible {outline-offset:-4px}
   short.addEventListener('change', observe);
   observe();
 })();
-// Each answer follows its product in the DOM, including when CSS puts it in the side panel.
-// Without JS all answers remain readable and the native evidence disclosures still work.
+// Each recommendation follows its product in the DOM. Without JS all three stay readable.
 (function () {
   const queue = document.getElementById('opportunity-queue');
   if (!queue) return;
-  const intro = queue.querySelector('.queue-intro');
-  const reveal = queue.querySelector('.queue-reveal');
-  const reset = queue.querySelector('.queue-reset');
   const status = queue.querySelector('.queue-announcement');
   const choices = [...queue.querySelectorAll('.queue-choice')];
-  const first = queue.querySelector('#pick-shoe');
   const panel = choice => document.getElementById(choice.getAttribute('aria-controls'));
   const stacked = matchMedia('(max-width:767px)');
+  let selected = choices[0];
 
-  function show(selected) {
-    queue.classList.remove('queue-arrived');
+  // On wide screens the side panel always has a product. On phones each row can close.
+  function render() {
+    if (!stacked.matches && !selected) selected = choices[0];
     for (const choice of choices) {
       const chosen = selected === choice;
       choice.setAttribute('aria-expanded', String(chosen));
-      panel(choice).hidden = !chosen;
-      if (!chosen) panel(choice).querySelector('details').open = false;
+      choice.setAttribute('aria-disabled', String(chosen && !stacked.matches));
+      const answer = panel(choice);
+      answer.hidden = !chosen;
+      if (!chosen) answer.querySelector('details').open = false;
     }
-    intro.hidden = !!selected;
-    reset.hidden = !selected;
-    status.textContent = selected
-      ? panel(selected).querySelector('h4').textContent + '. ' + panel(selected).querySelector('.queue-reason').textContent
-      : '';
   }
 
   function choose(choice) {
-    show(choice);
+    if (selected === choice && !stacked.matches) return;
+    selected = selected === choice ? null : choice;
+    render();
     choice.focus({preventScroll:true});
+    const answer = panel(choice);
+    status.textContent = selected
+      ? answer.querySelector('h4').textContent + '. ' + answer.querySelector('.queue-reason').textContent
+      : '';
+    if (!selected) return;
     // Opening another row can collapse a tall answer above the tapped product.
     const start = stacked.matches ? choice : queue;
-    const top = start.getBoundingClientRect().top;
-    const bottom = panel(choice).getBoundingClientRect().bottom;
-    if (top < 80 || bottom > innerHeight) start.scrollIntoView({block:'start', behavior:'instant'});
+    if (start.getBoundingClientRect().top < 80 || answer.getBoundingClientRect().bottom > innerHeight) {
+      start.scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
 
-  function restart() {
-    show(null);
-    reveal.focus({preventScroll:true});
-    if (queue.getBoundingClientRect().top < 80) queue.scrollIntoView({block:'start', behavior:'instant'});
-  }
-
-  show(null);
+  render();
   queue.classList.add('queue-ready');
+  stacked.addEventListener('change', render);
   choices.forEach(choice => {
     choice.disabled = false;
-    choice.addEventListener('click', () => panel(choice).hidden ? choose(choice) : restart());
+    choice.addEventListener('click', () => choose(choice));
     const evidence = panel(choice).querySelector('details');
     evidence.addEventListener('toggle', () => {
-      if (evidence.open) {
-        panel(choice).scrollIntoView({block:'nearest', behavior:'instant'});
-      }
+      if (evidence.open) panel(choice).scrollIntoView({block:'nearest', behavior:'instant'});
     });
   });
-  reveal.addEventListener('click', () => choose(first));
-  reset.addEventListener('click', restart);
 
   if ('IntersectionObserver' in window) {
     const entry = new IntersectionObserver(([item]) => {
       if (!item.isIntersecting) return;
       entry.disconnect();
-      if (!intro.hidden) queue.classList.add('queue-arrived');
+      queue.classList.add('queue-arrived');
     }, {threshold:.35});
     entry.observe(queue.querySelector('.queue-body'));
   }

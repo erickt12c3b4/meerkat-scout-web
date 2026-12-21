@@ -20,7 +20,7 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
 .queue-heading {flex-wrap:wrap; gap:8px}
 .queue h3,.queue h4 {font-size:28px; font-weight:680; line-height:1.15; letter-spacing:-.04em; margin:0; text-wrap:balance}
 .queue .workspace-label {font-size:11px; color:var(--rust); gap:7px}
-.queue-sources,.queue-sources span,.queue-foot>span,.queue-reset,.queue-reveal,.queue-signals dt {
+.queue-sources,.queue-sources span,.queue-foot>span,.queue-signals dt {
   display:flex; gap:7px; align-items:center;
 }
 .queue-sources {
@@ -33,36 +33,22 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   padding:15px 12px 15px 14px; text-align:left; border:1px solid #e1dbd2; background:#fff;
   border-radius:12px; min-width:0; scroll-margin-top:100px;
 }
-.queue-choice:disabled {cursor:default}
+.queue-choice:disabled,.queue-choice[aria-disabled=true] {cursor:default}
 .queue-choice img {width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:8px}
 .queue-product {display:grid; gap:5px; color:var(--quiet); font-size:13px; line-height:1.4}
 .queue-product strong {font-size:16px; color:var(--ink); line-height:1.24; letter-spacing:-.024em; font-weight:680}
 .queue-state {color:#403a34; font-weight:520}
 .queue-choice svg {color:var(--rust)}
 .queue-choice[aria-expanded=true] {background:#fff7ef; border-color:var(--rust); box-shadow:inset 0 0 0 .5px var(--rust)}
-.queue-intro,.queue-answer {
+.queue-answer {
   border:1px solid #e6dcd1; border-radius:12px; display:flex; flex-direction:column; min-width:0;
+  background:#fff; gap:12px; scroll-margin-block:96px 14px; padding:18px;
 }
-.queue-intro {
-  overflow:hidden; text-align:center; background:linear-gradient(160deg,#f3e7d8,#fff9f1 65%);
-}
-.queue-guide {position:relative; flex:1; min-height:186px; isolation:isolate; overflow:hidden; border-bottom:1px solid #eadfce}
-.queue-guide::before {
-  content:""; position:absolute; left:50%; bottom:-90px; transform:translateX(-50%);
-  width:260px; height:260px; border-radius:50%; border:1px solid #a0431a35;
-  box-shadow:0 0 0 24px #f9efe3,0 0 0 25px #a0431a26,0 0 0 52px #f9efe3,0 0 0 53px #a0431a18;
-}
-.queue-guide img {position:absolute; top:4px; left:50%; width:294px; max-width:none; height:auto; transform:translateX(-50%)}
-.queue-intro>div:last-child {padding:22px 20px 24px; background:#fffcf8}
 .queue h4 {font-size:23px}
-.queue-intro p {margin:10px auto 18px; max-width:28ch; color:#554e46}
-.queue .queue-reveal,.queue-evidence summary {
+.queue-evidence summary {
   display:flex; align-items:center; justify-content:center; gap:10px; min-height:var(--tap);
   background:var(--rust); color:#fff; border-radius:8px; font-size:15px; font-weight:620;
   margin:0 auto; padding:10px 18px;
-}
-.queue-answer {
-  background:#fff; gap:12px; scroll-margin-block:96px 14px; padding:18px;
 }
 .queue-verdict {font-size:13px; color:var(--quiet); font-weight:550}
 .queue-verdict strong {
@@ -104,13 +90,12 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
 }
 .queue-foot {color:var(--quiet); min-height:var(--tap); margin-top:8px; font-size:13px}
 .queue-foot>span {gap:9px}
-.queue .queue-reset {min-height:var(--tap); color:var(--rust); flex:none; font-size:14px; font-weight:600}
 
 @media(min-width:768px) {
   .queue-body {grid-template-columns:1.06fr 1fr; align-items:stretch}
   .queue-choice {grid-column:1; min-height:calc(150px + (var(--tap) - 44px) / 3)}
-  .queue-answer,.queue-intro {grid-column:2}
-  .queue-ready :is(.queue-answer,.queue-intro) {grid-row:1 / 4}
+  .queue-answer {grid-column:2}
+  .queue-ready .queue-answer {grid-row:1 / 4}
 }
 @media(max-width:767px) {
   .queue {padding:18px 14px 12px; scroll-margin-top:78px}
@@ -118,13 +103,6 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   .queue .workspace-label {font-size:10.5px}
   .queue-sources {font-size:12px; gap:6px 12px; padding-bottom:14px; margin-bottom:14px}
   .queue-body {gap:10px}
-  .queue-intro {flex-direction:row; align-items:stretch; text-align:left}
-  .queue-intro>div:last-child {flex:1; padding:16px 12px 8px 0; background:transparent}
-  .queue-guide {flex:0 0 34%; min-height:132px; border:none}
-  .queue-guide::before {display:none}
-  .queue-guide img {width:114%; height:94%; object-fit:contain; top:3%; left:49%}
-  .queue-intro p {max-width:none; margin:6px 0 0; line-height:1.35}
-  .queue .queue-reveal {background:transparent; color:var(--rust); padding:8px 0; margin:0; font-size:14px; gap:6px}
   .queue-choice {grid-template-columns:clamp(53px,16vw,78px) minmax(0,1fr) 16px; gap:10px; padding:13px 10px}
   .queue-choice[aria-expanded=true] svg {transform:rotate(90deg)}
   .queue-answer {padding:16px}
@@ -137,34 +115,27 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
   .queue-choice {gap:7px; padding-inline:8px}
   .queue-sources {gap:4px 8px}
   .queue-sources span {gap:3px}
-  .queue-intro>div:last-child {padding-right:7px}
-  .queue-intro h4 {font-size:18px}
   .queue-answer {padding:13px}
 }
 @media(hover:hover) and (pointer:fine) {
   .queue button:hover {filter:none}
-  .queue-choice:enabled:hover {border-color:var(--rust); background:#fffaf5}
-  .queue-choice:enabled:hover svg,.queue-reveal:hover svg {translate:2px}
-  .queue-reset:hover {text-decoration:underline; text-underline-offset:3px}
+  .queue-choice[aria-expanded=false]:hover {border-color:var(--rust); background:#fffaf5}
+  .queue-choice[aria-expanded=false]:hover svg {translate:2px}
   .queue-evidence:not([open]) summary:hover {background:#833613}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .queue-arrived .queue-choice svg {animation:queue-invite .68s ease-in-out}
-  .queue-arrived .queue-choice:nth-of-type(2) svg {animation-delay:.19s}
-  .queue-arrived .queue-choice:nth-of-type(3) svg {animation-delay:.38s}
-  .queue-choice svg,.queue-reveal svg {transition:translate .18s ease, transform .18s ease}
+  .queue-choice svg {transition:translate .18s ease, transform .18s ease}
   .queue-ready .queue-choice {transition:background-color .2s ease, border-color .2s ease}
-  .queue-ready .queue-signals>div,#pick-shoe[aria-expanded=true] .queue-state {animation:queue-signal .78s ease-in-out}
+  .queue-arrived .queue-signals>div,.queue-arrived #pick-shoe[aria-expanded=true] .queue-state {animation:queue-signal .78s ease-in-out}
   .queue-signals>div:nth-child(2) {animation-delay:.32s}
   .queue-signals>div:nth-child(3) {animation-delay:.64s}
-  .queue-ready .queue-answer h4 {animation:queue-decision .72s ease-out 1.15s}
+  .queue-arrived .queue-answer h4 {animation:queue-decision .72s ease-out 1.15s}
   .queue-evidence[open] .queue-trace>span+span::before {animation:queue-link .4s ease-out both}
   .queue-evidence[open] .queue-trace>span:last-child::before {animation-delay:.38s}
   .queue-evidence[open] .queue-trace>span>span {animation:queue-source .56s ease-out}
   .queue-evidence[open] .queue-trace>span:nth-child(2)>span {animation-delay:.34s}
   .queue-evidence[open] .queue-trace>span:last-child>span {animation-delay:.68s}
 }
-@keyframes queue-invite {45% {translate:4px; stroke-width:2.5}}
 @keyframes queue-signal {45% {color:var(--rust); background:#fceddf; box-shadow:0 0 0 5px #fceddf}}
 @keyframes queue-decision {35% {color:var(--rust)}}
 @keyframes queue-link {from {transform:scaleX(0)} to {transform:scaleX(1)}}
