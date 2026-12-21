@@ -181,10 +181,10 @@ function build(html, route) {
   ].join('\n');
   const pageScript = path.join('pages', slug + '.js');
   const scripts = route === ''
-    ? ['rwd-home.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js']
+    ? ['rwd-home.js', 'skip-film.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js']
     : [
         'rwd.js',
-        ...(['platform/feed-management', 'platform/diagnostics', 'platform/conversion-intelligence'].includes(route) ? ['platform-film.js'] : []),
+        ...(['platform/feed-management', 'platform/diagnostics', 'platform/conversion-intelligence'].includes(route) ? ['skip-film.js', 'platform-film.js'] : []),
         ...(fs.existsSync(path.join(BUILD, pageScript)) ? [pageScript] : [])
       ];
   const js = scripts.map(src).join('\n');

@@ -22,12 +22,18 @@ async function check(browser, width, height, options = {}) {
     assert.deepEqual(await links.evaluateAll(items => items.map(a => a.getAttribute('href'))),
       features.map(slug => 'platform/' + slug + '/'));
 
-    const button = page.locator('.scout-control');
+    assert.equal(await page.locator('.scout-demo button, .price-portrait button, video[controls]').count(), 0);
     if (options.reducedMotion === 'reduce' || options.javaScriptEnabled === false) {
-      assert.ok(await button.isHidden());
-    } else if (await button.isVisible()) {
-      const box = await button.boundingBox();
-      assert.ok(box.width >= 44 && box.height >= 44);
+      assert.ok(await page.locator('video').evaluateAll(videos => videos.every(v => !v.currentSrc)));
+    } else if (width === 1440) {
+      for (const [target, active] of [['.scout','.scout.has-frame'], ['.price-scout','.price-advice.greeting']]) {
+        const portrait = page.locator(target);
+        await portrait.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
+        await page.locator(active).waitFor();
+        await page.keyboard.press('Escape');
+        assert.ok(await portrait.locator('video').evaluate(v => v.paused));
+        assert.equal(await page.locator(active).count(), 0);
+      }
     }
     const [primary, secondary] = await Promise.all([demo.boundingBox(), explore.boundingBox()]);
     assert.ok(primary.height >= 44 && secondary.height >= 44);

@@ -5,28 +5,16 @@
   const cueAt = scene.classList.contains('feed-scene') ? feedCue
     : scene.classList.contains('conversion-scene') ? conversionCue : diagnosticsCue;
   const withCard = cueAt !== diagnosticsCue;
-  const phone = matchMedia('(max-width:767px)');
   const stacked = matchMedia('(max-width:1151px)');
   const film = scene.querySelector('video');
   const land = film.parentElement;
   const still = land.querySelector('img');
-  const button = scene.querySelector('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   if (!('IntersectionObserver' in window) || !film.canPlayType('video/mp4; codecs="avc1.64001F"')) return;
-  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
-  const icons = {
-    Play:'M6 4v16l13-8z', Pause:'M8 5v14M16 5v14',
-    Replay:'M3 11a9 9 0 1 1 2 7M3 4v7h7'
-  };
-  let visible = false, ready = false, wantsPlay = !manual, loading, clip, frame;
+  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType)) return;
+  let visible = false, finished = false, loading, clip, frame;
   film.muted = true;
 
-  function control(action) {
-    button.title = action + ' Scout';
-    button.setAttribute('aria-label', button.title);
-    button.querySelector('path').setAttribute('d', icons[action] || icons.Play);
-    button.hidden = !ready || motion.matches;
-  }
   function diagnosticsCue(t) {
     const trace = Math.max(0, Math.min(1, (t - 3.1) / .55, (5.2 - t) / .35));
     if (trace > 0) scene.style.setProperty('--trace', trace);
@@ -51,33 +39,29 @@
     cancelAnimationFrame(frame);
     film.pause();
   }
-  function reset(action, holdEnd = false) {
-    wantsPlay = false;
+  function finish(holdEnd = false) {
+    finished = true;
     loading?.abort();
     loading = null;
     pause();
     scene.classList.toggle('has-film', holdEnd);
     scene.removeAttribute('data-cue');
     scene.style.removeProperty('--trace');
-    control(action);
   }
-  function release() {
+  function fallback() {
+    finish();
     if (!clip) return;
     film.removeAttribute('src');
     film.load();
     URL.revokeObjectURL(clip);
     clip = null;
   }
-  function retry() {
-    reset('Retry');
-    release();
-  }
   async function update() {
-    if (!ready || motion.matches) return;
-    if (!visible || document.hidden || !wantsPlay) return pause();
+    if (finished || motion.matches) return;
+    if (!visible || document.hidden) return pause();
     if (loading || !film.paused) return;
     if (!clip) {
-      // One small local blob lets WebKit replay even if the host ignores range requests.
+      // A local blob lets WebKit play even if the host ignores range requests.
       const request = new AbortController();
       loading = request;
       try {
@@ -88,7 +72,7 @@
         clip = URL.createObjectURL(blob);
         film.src = clip;
       } catch {
-        if (!request.signal.aborted) retry();
+        if (!request.signal.aborted) fallback();
         return;
       }
       loading = null;
@@ -97,29 +81,12 @@
     try {
       await film.play();
     } catch (error) {
-      if (error.name === 'AbortError' || !wantsPlay) return;
-      if (error.name === 'NotAllowedError') reset('Play');
-      else retry();
+      if (error.name !== 'AbortError' && !finished) fallback();
     }
   }
-  button.addEventListener('click', () => {
-    if (!film.paused) {
-      wantsPlay = false;
-      pause();
-      control('Resume');
-      return;
-    }
-    if (film.ended) film.currentTime = 0;
-    wantsPlay = true;
-    if (!visible) {
-      (withCard ? scene : land).scrollIntoView({block:withCard && phone.matches ? 'start' : 'center', behavior:'instant'});
-    }
-    update();
-  });
   film.addEventListener('playing', () => {
-    if (motion.matches || !visible || !wantsPlay || document.hidden) return pause();
+    if (motion.matches || !visible || finished || document.hidden) return pause();
     scene.classList.add('has-film');
-    control('Pause');
     cancelAnimationFrame(frame);
     sync();
   });
@@ -132,21 +99,19 @@
       portrait.alt = '';
       portrait.onload = () => {
         still.replaceWith(portrait);
-        if (film.ended) scene.classList.remove('has-film');
+        if (finished) scene.classList.remove('has-film');
       };
       portrait.src = ending;
     }, {once:true});
   }
-  film.addEventListener('ended', () => reset('Replay', ending && still.isConnected));
-  film.addEventListener('error', () => { if (film.error && clip) retry(); });
+  onScoutFinish(film, () => finish(film.ended && ending && still.isConnected));
+  film.addEventListener('error', () => { if (film.error && clip) fallback(); });
   motion.addEventListener('change', () => {
-    reset('Play');
-    release();
+    if (motion.matches) fallback();
+    else update();
   });
   document.addEventListener('visibilitychange', update);
   function observe() {
-    ready = true;
-    control('Play');
     // Wait for the card on stacked layouts so the first highlight is in view.
     const threshold = withCard ? Array.from({length:51}, (_, i) => i / 50) : .35;
     new IntersectionObserver(entries => {

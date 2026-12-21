@@ -65,12 +65,6 @@
   color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
 }
 .conversion-scene .workspace-label::before {background:var(--ember)}
-.conversion-scene .conversion-control:not([hidden]) {
-  position:absolute; bottom:16px; right:20px; display:grid; place-items:center; padding:0; width:48px; height:48px;
-  background:#171514db; color:white; border-radius:50%; border:1px solid #fff9;
-}
-.conversion-scene .conversion-control:hover {background:var(--ink); border-color:var(--ember)}
-.conversion-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
 @media (prefers-reduced-motion:no-preference) {
   .conversion-issue,.conversion-activity,.conversion-activity strong,.conversion-review {
     transition:box-shadow .16s, color .16s, background-color .16s;
@@ -83,11 +77,7 @@
   .conversion-scene[data-cue=review] .conversion-review {background:var(--rust); color:white}
 }
 @media (min-width:1152px) and (max-width:1439px) {
-  .conversion-scene .conversion-control:not([hidden]) {width:56px; height:56px}
   .conversion-link,.platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
-}
-@media (min-width:768px) and (max-height:760px) {
-  .conversion-scene .conversion-control:not([hidden]) {top:16px; bottom:auto}
 }
 @media (min-width:768px) and (max-width:1151px) {
   .conversion-scene {--portrait:min(54%,480px); --inset:max(0px,50% - 444px)}
@@ -114,7 +104,6 @@
   .conversion-activity>div:first-child {letter-spacing:.04em}
   .conversion-issue {padding:8px 10px}
   .conversion-note {background:none; padding:0; margin-top:12px}
-  .conversion-scene .conversion-control:not([hidden]) {top:14px; right:16px; bottom:auto}
   .conversion-scene .workspace-label {bottom:16px; font-size:11px}
 }
 @media (max-width:767px) and (max-height:720px) {

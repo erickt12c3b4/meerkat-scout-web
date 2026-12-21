@@ -13,13 +13,13 @@ async function check(browser, width, height, mode) {
   page.setDefaultTimeout(15000);
   const scene = page.locator('.feed-scene');
   const film = scene.locator('video');
-  const button = scene.locator('button');
   const show = () => scene.evaluate(el => el.scrollIntoView({block:'start', behavior:'instant'}));
   let requests = 0;
   page.on('request', request => { if (request.url().endsWith('/feed-management.mp4')) requests++; });
   try {
     await page.goto(url.href);
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(await scene.locator('button,video[controls]').count(), 0);
     const rows = scene.locator('tbody tr');
     assert.deepEqual(await rows.locator('th>span').evaluateAll(items => items.map(item => item.lastChild.textContent)), ['Google Shopping','Meta','Amazon']);
     assert.deepEqual(await rows.locator('.feed-state').allTextContents(), ['Live','Live','Paused']);
@@ -28,11 +28,10 @@ async function check(browser, width, height, mode) {
     const card = await scene.locator('.feed-card').boundingBox();
     assert.ok(card.x >= 0 && card.x + card.width <= width);
     if (mobile) assert.equal(requests, 0);
-    if (mode === 'tap') await button.tap();
-    else if (width < 1152) await show();
+    if (width < 1152) await show();
     if (mode === 'static' || mode === 'no-js') {
       await page.waitForTimeout(300);
-      assert.ok(await button.isHidden() && await film.isHidden());
+      assert.ok(await film.isHidden());
       assert.equal(requests, 0);
       return;
     }
@@ -42,15 +41,15 @@ async function check(browser, width, height, mode) {
       assert.ok(box.y >= 64 && box.y + box.height <= height, cue + ' must be visible during its highlight');
       assert.ok(await film.isVisible());
     }
-    await page.waitForSelector('[aria-label="Replay Scout"]');
+    await film.waitFor({state:'hidden'});
     assert.ok(await film.evaluate(v => v.ended && v.muted && v.playsInline && !v.loop));
     assert.ok(await film.isHidden());
     assert.equal(await scene.getAttribute('data-cue'), null);
-    if (mobile) await button.tap();
-    else await button.click();
-    await page.waitForSelector('[data-cue="shopping"]');
-    await button.press('Space');
-    assert.equal(await button.getAttribute('aria-label'), 'Resume Scout');
+    await page.evaluate(() => window.scrollTo({top:document.body.scrollHeight, behavior:'instant'}));
+    await page.waitForTimeout(250);
+    await show();
+    await page.waitForTimeout(500);
+    assert.ok(await film.evaluate(v => v.ended && v.paused));
     assert.equal(requests, 1);
   } finally {
     await page.close();
@@ -59,7 +58,7 @@ async function check(browser, width, height, mode) {
 async function run() {
   const browser = await webkit.launch({executablePath:process.env.WEBKIT_EXECUTABLE_PATH});
   try {
-    for (const size of [[390,844,'scroll'], [375,667,'tap'], [1440,900,'load'], [768,1024,'static'], [360,740,'no-js']]) {
+    for (const size of [[390,844,'scroll'], [375,667,'scroll'], [1440,900,'load'], [768,1024,'static'], [360,740,'no-js']]) {
       await check(browser, ...size);
       console.log('Passed', ...size);
     }

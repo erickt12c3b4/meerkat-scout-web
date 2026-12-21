@@ -83,14 +83,7 @@
   font-size:15px; font-weight:560; line-height:1.4; color:#fff; letter-spacing:-.015em;
   background:#19130ff0; border:1px solid #ffffff40; padding:6px 13px; border-radius:30px;
 }
-.watch-replay:not([hidden]) {
-  pointer-events:auto; position:absolute; z-index:2; left:var(--gutter); bottom:44px;
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  min-height:max(46px,44px / var(--z)); min-width:154px; gap:9px; padding:0 15px; border-radius:30px;
-  background:#16120fe6; color:white; border:1px solid #fff7e778; font-size:15px; font-weight:550;
-}
-#channels :is(.watch-replay,.watch-intro a):focus-visible {outline-color:#ffa573!important}
-.watch-replay svg {color:#ffab7d}
+#channels .watch-intro a:focus-visible {outline-color:#ffa573!important}
 
 /* Real-sized controls replace the old zoomed dashboard. */
 .watch-console {
@@ -158,10 +151,9 @@
 .watch-trust svg {color:var(--ember); flex:none}
 @media(hover:hover) and (pointer:fine) {
   .watch-channel:hover,.watch-detail a:hover {border-color:var(--rust); filter:none}
-  .watch-replay:hover {border-color:var(--ember); background:#151311}
   .watch-intro a:hover {text-decoration:underline; text-underline-offset:5px}
 }
-/* The arch opens once. The scan can then be paused or replayed independently. */
+/* The arch opens once. Suspend the scan while the scene is off screen. */
 @media(prefers-reduced-motion:no-preference) {
   [data-scan=waiting] .watch-window {clip-path:inset(6% 15% 6% 9% round 44% 44% 3% 3%)}
   .watch-open .watch-window {animation:watch-open .94s cubic-bezier(.25,.7,.24,1) both}
@@ -176,14 +168,11 @@
   @keyframes watch-focus {from {opacity:.76; transform:scale(.86)}}
   /* Clear the previous row on the same frame as the next reflection. */
   .watch-channel {transition:none}
-  #channels:is([data-scan=paused],.watch-away) .watch-scene *,
-  #channels:is([data-scan=paused],.watch-away) .watch-scene ::before,
-  #channels:is([data-scan=paused],.watch-away) .watch-scene ::after {animation-play-state:paused!important}
+  #channels.watch-away .watch-scene *,
+  #channels.watch-away .watch-scene ::before,
+  #channels.watch-away .watch-scene ::after {animation-play-state:paused!important}
 }
 .watch-caption:empty {visibility:hidden}
-@media(min-width:1152px) {
-  .watch-replay:not([hidden]) {left:52%; bottom:80px}
-}
 @media(max-width:1151px) {
   .watch-stage {grid-template-columns:46% minmax(0,1fr); padding:0; row-gap:0}
   .watch-intro {padding:56px var(--gutter) 56px 12px; align-self:center}
@@ -195,7 +184,6 @@
   .watch-land::after {background:linear-gradient(90deg,transparent 57%,var(--night) 85%)}
   .watch-window::after {content:""; position:absolute; inset:0; background:linear-gradient(0deg,var(--night),transparent 27%)}
   .watch-caption {font-size:13px; padding:4px 10px}
-  .watch-replay:not([hidden]) {bottom:24px}
   .watch-console {grid-column:1/-1; margin:0 var(--gutter) 42px}
   .watch-trust {display:block; padding-block:30px 38px}
   .watch-trust h3 {margin-bottom:26px}
@@ -225,7 +213,6 @@
   }
   .watch-sight {--dial:clamp(84px,23vw,130px); left:77.8%}
   .watch-caption {top:calc(100% + 12px)}
-  .watch-replay:not([hidden]) {left:auto; right:var(--gutter); bottom:24px; font-size:14px; min-width:135px; gap:7px; padding:0 10px}
   .watch-console {margin:0 var(--gutter) 36px; border-radius:15px; padding:18px 14px}
   .watch-heading {flex-direction:column-reverse; align-items:flex-start; gap:6px}
   .watch-heading h3 {font-size:clamp(20px,5.65vw,24px)}
@@ -259,7 +246,6 @@
 }
 @media(max-width:399px) and (max-height:710px) {
   .watch-scene {height:248px}
-  .watch-replay:not([hidden]) {bottom:10px}
   .watch-console {padding-block:14px}
   .watch-summary {margin-block:9px}
   .watch-ready .watch-channel {min-height:47px}

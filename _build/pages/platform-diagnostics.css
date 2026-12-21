@@ -40,15 +40,7 @@
   color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
 }
 .diagnostic-scene .workspace-label::before {background:var(--ember)}
-.diagnostic-scene .diagnostic-control:not([hidden]) {
-  position:absolute; bottom:16px; right:20px; z-index:1; display:grid; place-items:center;
-  width:48px; height:48px; border-radius:50%; padding:0;
-  background:#171514db; border:1px solid #fff9; color:white;
-}
-.diagnostic-scene .diagnostic-control:hover {background:var(--ink); border-color:var(--ember)}
-.diagnostic-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
 @media (min-width:1152px) and (max-width:1439px) {
-  .diagnostic-scene .diagnostic-control:not([hidden]) {width:56px; height:56px}
   .platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
 }
 @media (max-width:1151px) {
@@ -63,7 +55,6 @@
   }
   .diagnostic-land :is(img,video) {object-position:50% 22%}
   .diagnostic-scene .problem-card {width:100%; max-width:420px; margin:0 auto; padding:20px}
-  .diagnostic-scene .diagnostic-control:not([hidden]) {top:14px; bottom:auto; right:16px}
   .diagnostic-scene .workspace-label {bottom:23px; font-size:11px}
 }
 @media (min-width:525px) and (max-width:767px) {

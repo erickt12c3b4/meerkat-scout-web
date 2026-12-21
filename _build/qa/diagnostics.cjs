@@ -10,11 +10,9 @@ async function check(browser, width, height, options = {}) {
   const scene = page.locator('.diagnostic-scene');
   const land = scene.locator('.diagnostic-land');
   const film = land.locator('video');
-  const control = scene.locator('button');
   const show = () => scene.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
-  const press = () => mobile ? control.tap() : control.click();
-  // Hold the first request until the opening pose is captured. The button changes from Play to Replay.
-  const capture = () => land.screenshot({style:'.diagnostic-control{visibility:hidden!important}'});
+  // Hold the first request until the opening pose is captured.
+  const capture = () => land.screenshot();
   let release, requests = 0;
   const hold = new Promise(resolve => { release = resolve; });
   await page.route('**/diagnostics.mp4', async route => {
@@ -25,6 +23,7 @@ async function check(browser, width, height, options = {}) {
   try {
     await page.goto(url.href);
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(await scene.locator('button,video[controls]').count(), 0);
     await show();
     const box = await scene.locator('.problem-card').boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= width);
@@ -33,7 +32,7 @@ async function check(browser, width, height, options = {}) {
     const initial = await capture();
     release();
     if (options.reducedMotion === 'reduce' || options.javaScriptEnabled === false) {
-      assert.ok(await control.isHidden() && await film.isHidden());
+      assert.ok(await film.isHidden());
       assert.equal(requests, 0);
       console.log('Passed static fallback', width, options);
       return;
@@ -42,7 +41,7 @@ async function check(browser, width, height, options = {}) {
       await page.waitForSelector('[data-cue="' + cue + '"]');
       assert.ok(await film.isVisible());
     }
-    await page.waitForSelector('[aria-label="Replay Scout"]');
+    await film.waitFor({state:'hidden'});
     assert.ok(await film.evaluate(v => v.ended && v.paused && v.muted && v.playsInline && !v.loop));
     assert.ok(await film.isHidden());
     assert.equal(await scene.getAttribute('data-cue'), null);
@@ -52,14 +51,8 @@ async function check(browser, width, height, options = {}) {
     await show();
     await page.waitForTimeout(500);
     assert.ok(await film.evaluate(v => v.ended));
-    await press();
-    await page.waitForSelector('[data-cue="error"]');
-    await press();
-    assert.equal(await control.getAttribute('aria-label'), 'Resume Scout');
-    await control.press('Space');
-    await page.waitForSelector('[aria-label="Pause Scout"]');
     assert.equal(requests, 1);
-    console.log('Passed playback, still and replay', width);
+    console.log('Passed single playback and still', width);
   } finally {
     release();
     await page.close();

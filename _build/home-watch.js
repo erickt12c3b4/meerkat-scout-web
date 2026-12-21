@@ -9,11 +9,10 @@
   const lenses = section.querySelectorAll('.watch-lens');
   const target = sight.querySelector('.watch-focus');
   const caption = sight.querySelector('.watch-caption');
-  const replay = section.querySelector('.watch-replay');
   const detail = section.querySelector('.watch-detail');
   const link = detail.querySelector('a');
   const motion = matchMedia('(prefers-reduced-motion:reduce)');
-  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  const saveData = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
   const supported = 'IntersectionObserver' in window && video.canPlayType('video/mp4; codecs="avc1.64001F"');
   const channels = [...section.querySelectorAll('.watch-channel')].map(anchor => {
     // With JS off these are plain links to the ten destination guides.
@@ -34,21 +33,8 @@
   let selected = channels[0];
   let lit, frame, loading, clip;
   let visible = false, ready = false;
-  const controls = {
-    idle:['Play scan', 'M6 4v16l13-8z'],
-    running:['Pause scan', 'M8 5v14M16 5v14'],
-    paused:['Resume scan', 'M6 4v16l13-8z'],
-    done:['Replay scan', 'M3 11a9 9 0 1 1 2 7M3 4v7h7']
-  };
   video.muted = true;
 
-  function state(value) {
-    section.dataset.scan = value;
-    replay.hidden = motion.matches || !supported || !ready || value === 'waiting';
-    const [label, path] = controls[value] || controls.done;
-    replay.querySelector('span').textContent = label;
-    replay.querySelector('path').setAttribute('d', path);
-  }
   function aim(channel) {
     if (lit === channel) return;
     lit?.button.classList.remove('is-scanning');
@@ -70,16 +56,15 @@
     loading = null;
     section.classList.remove('watch-film');
     lit?.button.classList.remove('is-scanning');
-    state(value);
+    section.dataset.scan = value;
     aim(selected);
   }
-  // A touch can land on the controls with Scout above the sticky header.
-  // Bring the viewfinder back only on a deliberate action, never on entry.
-  function showScene(withDetails) {
+  // Keep the selected channel's viewfinder and guide together on phones.
+  function showScene() {
     const compact = innerWidth < 768 && innerHeight < 800;
     const headroom = sight.getBoundingClientRect().top - (compact ? 84 : 112);
     const below = detail.getBoundingClientRect().bottom + (compact ? 8 : 22) - innerHeight;
-    const shift = Math.min(headroom, withDetails ? Math.max(0, below) : 0);
+    const shift = Math.min(headroom, Math.max(0, below));
     if (Math.abs(shift) > 1) window.scrollBy({top:shift, behavior:'instant'});
   }
   function select(channel) {
@@ -95,7 +80,7 @@
     detail.querySelector('p').textContent = channel.method;
     link.setAttribute('href', channel.href);
     link.setAttribute('aria-label', 'View channel guide for ' + channel.name);
-    if (innerWidth < 768 && innerHeight >= 600) showScene(true);
+    if (innerWidth < 768 && innerHeight >= 600) showScene();
   }
 
   // The reflected marks are tracked into the film, 18 frames each at 24 fps.
@@ -107,7 +92,7 @@
     aim(channels[Math.min(index, channels.length - 1)]);
     frame = video.requestVideoFrameCallback?.(sync) ?? requestAnimationFrame(sync);
   }
-  function retry() {
+  function fallback() {
     if (clip) {
       video.removeAttribute('src');
       video.load();
@@ -123,8 +108,7 @@
     if (!inView) return pause();
     if (section.dataset.scan === 'waiting') {
       section.classList.add('watch-open');
-      if (manual) return stop('idle');
-      state('running');
+      section.dataset.scan = 'running';
     }
     if (section.dataset.scan !== 'running' || loading || !video.paused) return;
     if (!clip) {
@@ -139,7 +123,7 @@
         clip = URL.createObjectURL(blob);
         video.src = clip;
       } catch {
-        if (!request.signal.aborted) retry();
+        if (!request.signal.aborted) fallback();
         return;
       }
       loading = null;
@@ -149,8 +133,7 @@
       await video.play();
     } catch (error) {
       if (error.name === 'AbortError' || section.dataset.scan !== 'running') return;
-      if (error.name === 'NotAllowedError') stop('idle');
-      else retry();
+      fallback();
     }
   }
   video.addEventListener('playing', () => {
@@ -158,32 +141,19 @@
     section.classList.add('watch-film');
     if (frame == null) sync();
   });
-  video.addEventListener('ended', () => stop());
-  video.addEventListener('error', retry);
-  replay.addEventListener('click', () => {
-    if (section.dataset.scan === 'running') {
-      state('paused');
-      return pause();
-    }
-    showScene(false);
-    if (section.dataset.scan !== 'paused') {
-      if (clip) video.currentTime = 0;
-      lit = null;
-    }
-    state('running');
-    update();
-  });
+  onScoutFinish(video, () => stop());
+  video.addEventListener('error', fallback);
   channels.forEach(channel => {
     channel.button.addEventListener('click', () => select(channel));
     channel.button.setAttribute('aria-pressed', String(channel === selected));
   });
   section.classList.add('watch-ready');
-  state('waiting');
-  if (!supported) return stop();
+  if (!supported || motion.matches) return stop();
+  if (saveData) return stop('idle');
+  section.dataset.scan = 'waiting';
   function loaded() {
     ready = photo.naturalWidth > 0;
     if (!ready) return stop();
-    state(section.dataset.scan);
     update();
   }
   if (photo.complete) loaded();

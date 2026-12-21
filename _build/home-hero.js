@@ -4,8 +4,6 @@
   const video = hero.querySelector('video');
   const scout = video.parentElement;
   const still = scout.querySelector('img');
-  const button = hero.querySelector('.scout-control');
-  const icon = button.querySelector('path');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canWebM = video.canPlayType('video/webm; codecs="vp9"');
   const canHEVC = video.canPlayType('video/mp4; codecs="hvc1"');
@@ -47,12 +45,6 @@
     channels.forEach((channel, i) => {
       channel.style.setProperty('--highlight', pulse(t - 5.99 - i * .095, .18, .36, .81));
     });
-  }
-
-  function control(text, playing = false) {
-    button.title = text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : '');
-    button.setAttribute('aria-label', button.title);
-    icon.setAttribute('d', playing ? 'M7 6h2v8H7zM11 6h2v8h-2z' : 'M8 5.9v8.2l6-4.1z');
   }
 
   // A positive codec check doesn't guarantee that the browser decodes alpha.
@@ -158,14 +150,12 @@
       update();
     } else {
       wantsPlay = false;
-      control('Retry animation');
     }
   }
 
   async function start() {
     if (loading || !video.paused) return;
     if (!video.hasAttribute('src')) {
-      control('Loading…');
       const large = scout.clientWidth * devicePixelRatio > 560 && !navigator.connection?.saveData;
       const file = usingMatte ? 'scout-compat.mp4' : 'scout' + (large ? '-hd' : '') + native;
       const url = 'assets/scout/hero/' + file + '?v=3';
@@ -189,7 +179,6 @@
         if (!wantsPlay || document.hidden || !visible) return;
       } else video.src = url;
     }
-    if (video.ended) video.currentTime = 0;
     const src = video.src;
     try {
       await video.play();
@@ -197,46 +186,26 @@
       if (video.src !== src || error.name === 'AbortError') return;
       if (error.name === 'NotAllowedError') {
         wantsPlay = false;
-        control('Play Scout');
+        unload();
       } else failed();
     }
   }
   function update() {
-    button.hidden = motion.matches;
     if (motion.matches) return unload();
-    if (!visible || document.hidden || !wantsPlay) {
-      video.pause();
-      control(video.ended ? 'Replay' : video.currentTime ? 'Resume' : 'Play Scout');
-      return;
-    }
+    if (!visible || document.hidden || !wantsPlay) return video.pause();
     start();
   }
 
-  button.addEventListener('click', () => {
-    // A tap while buffering should never cancel the user's first play.
-    wantsPlay = video.paused || !scout.classList.contains('has-frame');
-    if (wantsPlay && !visible) {
-      if (scout.getBoundingClientRect().top >= innerHeight) scout.scrollIntoView({block:'center'});
-      visible = true;
-    }
-    update();
-  });
   video.addEventListener('playing', () => {
     if (!wantsPlay || motion.matches || document.hidden || !visible) return video.pause();
-    control('Pause', true);
     cancelAnimationFrame(frame);
     showCard(video.currentTime);
     sync();
   });
-  video.addEventListener('pause', () => {
-    cancelAnimationFrame(frame);
-    if (video.paused && !video.ended) control(video.currentTime ? 'Resume' : 'Play Scout');
-  });
-  video.addEventListener('ended', () => {
+  video.addEventListener('pause', () => cancelAnimationFrame(frame));
+  onScoutFinish(video, () => {
     wantsPlay = false;
-    // Return to the exact opening artwork. Keep the clip ready for Replay.
     restoreStill();
-    control('Replay');
   });
   video.addEventListener('error', () => { if (video.error && video.hasAttribute('src')) failed(); });
   motion.addEventListener('change', update);

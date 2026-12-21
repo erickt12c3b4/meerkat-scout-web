@@ -60,12 +60,6 @@
   color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;
 }
 .feed-scene .workspace-label::before {background:var(--ember)}
-.feed-scene .feed-control:not([hidden]) {
-  position:absolute; z-index:1; bottom:16px; right:20px; padding:0; display:grid; place-items:center;
-  width:48px; height:48px; color:white; border-radius:50%; border:1px solid #fff9; background:#171514db;
-}
-.feed-scene .feed-control:hover {background:var(--ink); border-color:var(--ember)}
-.feed-control:focus-visible {outline-color:#ffa573!important; box-shadow:0 0 0 7px #171514}
 @media (prefers-reduced-motion:no-preference) {
   .feed-card tbody tr {position:relative}
   .feed-card tbody th::before {
@@ -78,11 +72,7 @@
   .feed-scene[data-cue=amazon] .feed-amazon .feed-state {color:var(--rust)}
 }
 @media (min-width:1152px) and (max-width:1439px) {
-  .feed-scene .feed-control:not([hidden]) {width:56px; height:56px}
   .platform-opening .capability [data-x=btnrow] a {min-height:56px!important}
-}
-@media (min-width:768px) and (max-height:754px) {
-  .feed-scene .feed-control:not([hidden]) {top:16px; bottom:auto}
 }
 @media (min-width:768px) and (max-width:1151px) {
   .feed-scene {--portrait:clamp(378px,49%,450px); --inset:max(0px,50% - 448px); min-height:648px}
@@ -116,7 +106,6 @@
   .feed-card tbody tr {height:49px}
   .feed-products {grid-area:2/2; align-self:center; gap:4px; margin-top:0}
   .feed-products img {border-radius:5px}
-  .feed-scene .feed-control:not([hidden]) {top:14px; right:16px; bottom:auto}
   .feed-scene .workspace-label {bottom:17px; font-size:11px}
 }
 @media (max-width:374px) {

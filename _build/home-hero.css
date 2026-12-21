@@ -1,4 +1,4 @@
-/* Homepage only. The card, its label and the controls are always real page content. */
+/* Homepage only. The card, its label and the links are always real page content. */
 [data-r=hdr-right] {display:flex; align-items:center; justify-content:flex-end; gap:24px; font-size:15px; font-weight:500}
 .home-demo {background:var(--rust); color:white; padding:0 20px; font-weight:600; white-space:nowrap}
 .lookout {
@@ -19,15 +19,6 @@
 .opening-actions a:first-child {padding:0 26px; background:#ac481a; color:#fff; border-radius:9px}
 .opening-actions a+a {color:var(--pearl)}
 .opening-actions a span {color:var(--ember)}
-.scout-demo .scout-control:not([hidden]) {
-  position:absolute; top:68px; left:0; z-index:1; display:grid; place-items:center;
-  width:46px; height:46px; padding:0; border:1px solid #fff9; border-radius:50%;
-  color:white; background:#141210d9; cursor:pointer;
-}
-.scout-demo .scout-control:hover {background:var(--ink); border-color:var(--ember)}
-@media(min-width:1152px) and (max-width:1439px) {
-  .scout-demo .scout-control:not([hidden]) {width:calc(44px / var(--z)); height:calc(44px / var(--z))}
-}
 .scout-demo {
   --panel:370px; --pad:24px; --radius:20px; --paper:#fffefa;
   display:grid; grid-template-columns:minmax(0,1fr) var(--panel);
@@ -99,7 +90,6 @@
   .opening-copy>p:not(.kicker) {margin-inline:auto; max-width:610px; text-wrap:balance}
   .opening-actions {justify-content:center; margin-top:24px}
   .scout-demo {width:min(767px,100% - 64px); margin:auto; min-height:0; padding:44px 0 35px}
-  .scout-demo .scout-control:not([hidden]) {top:44px}
   .scout {margin-top:auto; margin-bottom:-9px}
   .forest {inset:-24px -144px 0 -180px; background-position:right 48px top -22px}
   .forest::before {background-position:right 291px top -75px}
@@ -142,7 +132,6 @@
     background:linear-gradient(#141210,transparent 215px,transparent 281px,#141210 370px),
       linear-gradient(90deg,#17151466,transparent 53%);
   }
-  .scout-demo .scout-control:not([hidden]) {top:0; left:auto; right:calc(var(--panel) + 12px)}
   .scout {grid-row:1; width:calc(100% + var(--side) + 3px); margin:0 0 -4px calc(-1 * var(--side)); align-self:end}
   .scout::before {bottom:1%}
   .scout-demo::before {grid-row:1}
@@ -179,7 +168,7 @@
   .feed-output li {font-size:14px}
 }
 
-/* The video clock drives these values, including when paused or replayed. */
+/* The video clock drives these values. */
 .shoe,.mapping-row,.feed-output li {position:relative; isolation:isolate}
 .shoe::before,.mapping-row::before,.feed-output li::before {
   content:""; position:absolute; z-index:-1; border-radius:9px; opacity:var(--highlight,0);

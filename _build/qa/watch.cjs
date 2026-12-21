@@ -13,7 +13,6 @@ async function check(browser, width, height, reducedMotion) {
   const page = await browser.newPage({viewport:{width,height}, isMobile:mobile, hasTouch:mobile, reducedMotion});
   const root = page.locator('#channels');
   const buttons = root.locator('button.watch-channel');
-  const replay = root.locator('.watch-replay');
   const film = root.locator('.watch-land video');
   const act = item => mobile ? item.tap() : item.click();
   const detail = root.locator('.watch-detail a');
@@ -36,8 +35,8 @@ async function check(browser, width, height, reducedMotion) {
     await page.evaluate(() => document.fonts.ready);
     const names = await buttons.locator('.watch-name').allTextContents();
     assert.equal(names.length, guides.length);
+    assert.equal(await root.locator('button:not(.watch-channel),video[controls]').count(), 0);
     if (reducedMotion === 'reduce') {
-      assert.ok(await replay.isHidden());
       assert.equal(await film.evaluate(v => v.currentSrc), '');
     } else {
       await state('done');
@@ -51,17 +50,8 @@ async function check(browser, width, height, reducedMotion) {
       assert.ok(await film.evaluate(v => v.muted && v.playsInline && v.ended && v.duration === 7.5));
       assert.equal(await film.evaluate(v => getComputedStyle(v).opacity), '0');
       assert.equal(await detail.getAttribute('href'), 'channels/google-shopping/');
-      await act(replay);
-      await page.waitForSelector('#channels.watch-film .is-scanning');
-      await act(replay);
-      await state('paused');
-      const pausedAt = await film.evaluate(v => v.currentTime);
-      const frozen = await root.locator('.watch-caption').textContent();
-      await page.waitForTimeout(750);
-      assert.equal(await root.locator('.watch-caption').textContent(), frozen);
-      assert.ok(await film.evaluate((v, t) => v.paused && Math.abs(v.currentTime - t) < .05, pausedAt));
-      await act(replay);
-      await page.waitForFunction(t => document.querySelector('#channels video').currentTime > t + .1, pausedAt);
+      assert.equal(await root.locator('.is-scanning').count(), 0);
+      assert.equal(await root.locator('.watch-caption').textContent(), names[0]);
     }
     for (const i of [7,2,6,0,1,3,4,5,8,9]) {
       const button = buttons.nth(i);
@@ -85,11 +75,40 @@ async function check(browser, width, height, reducedMotion) {
     await page.close();
   }
 }
+async function checkFallback(browser, mode) {
+  const page = await browser.newPage({reducedMotion:'no-preference'});
+  try {
+    await page.addInitScript(mode => {
+      if (mode === 'denied') {
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () {
+          if (this.closest('#channels')) return Promise.reject(new DOMException('Autoplay denied','NotAllowedError'));
+          return play.call(this);
+        };
+      } else {
+        Object.defineProperty(navigator,'connection',{value:{saveData:mode === 'saveData',effectiveType:mode}});
+      }
+    },mode);
+    const root = page.locator('#channels');
+    await page.goto(url.href);
+    // On slow connections the static state is ready before the hash scroll finishes.
+    await page.evaluate(() => document.fonts.ready);
+    await root.evaluate(el => el.scrollIntoView({block:'start', behavior:'instant'}));
+    await page.waitForSelector('#channels[data-scan=idle]');
+    assert.ok(await root.locator('video').evaluate(v => v.paused && !v.hasAttribute('src') && getComputedStyle(v).opacity === '0'));
+    await root.locator('button.watch-channel').nth(3).click();
+    assert.equal(await root.locator('.watch-detail a').getAttribute('href'), 'channels/meta/');
+    console.log('Passed still fallback',mode);
+  } finally {
+    await page.close();
+  }
+}
 async function run() {
   const browser = await webkit.launch({executablePath:process.env.WEBKIT_EXECUTABLE_PATH});
   try {
     await check(browser, 390, 844, 'no-preference');
     await check(browser, 1440, 900, 'reduce');
+    for (const mode of ['saveData','2g','denied']) await checkFallback(browser,mode);
     const page = await browser.newPage({javaScriptEnabled:false});
     await page.goto(url.href);
     assert.equal(await page.locator('#channels a.watch-channel:visible').count(), 10);

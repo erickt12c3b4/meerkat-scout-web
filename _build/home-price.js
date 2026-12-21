@@ -8,25 +8,14 @@
   const advice = section.querySelector('.price-advice');
   const portrait = advice.querySelector('.price-scout');
   const video = portrait.querySelector('video');
-  const button = portrait.querySelector('button');
-  const path = button.querySelector('path');
-  const icons = {
-    Play:'M6 4v12l10-6z',
-    Pause:'M5 4h4v12H5zM11 4h4v12h-4z',
-    Replay:'M5.3 5.7A6.5 6.5 0 1 1 3.5 11H6a4 4 0 1 0 1-3.6L10 10H3V3.5z'
-  };
-  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
-  const supported = video.canPlayType('video/mp4; codecs="avc1.64001F"');
-  let visible = false, autoplay = !manual, wanted = false, loading, clip;
+  const limited = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  let autoplay = !limited && !!video.canPlayType('video/mp4; codecs="avc1.64001F"');
+  let visible = false, wanted = false, loading, clip;
   video.muted = true;
   video.disablePictureInPicture = true;
 
-  function control(action, show = false) {
-    button.setAttribute('aria-label', action + ' Scout’s greeting');
-    button.toggleAttribute('data-show', show);
-    path.setAttribute('d', icons[action]);
-  }
   function reset() {
+    wanted = false;
     advice.classList.remove('greeting');
     loading?.abort();
     loading = null;
@@ -38,22 +27,12 @@
       clip = null;
     }
   }
-  function retry() {
-    wanted = false;
-    reset();
-    control('Play', true);
-  }
-
   async function update() {
-    button.hidden = motion.matches || !supported;
     if (motion.matches) return reset();
-    if (!visible || document.hidden || !wanted || !supported) {
-      video.pause();
-      return;
-    }
+    if (!visible || document.hidden || !wanted) return video.pause();
     if (loading || !video.paused) return;
     if (!clip) {
-      // One small MP4. Use a local URL so playback and replay need no range requests.
+      // Use a local URL so playback needs no range requests.
       const request = new AbortController();
       loading = request;
       try {
@@ -64,45 +43,30 @@
         clip = URL.createObjectURL(blob);
         video.src = clip;
       } catch {
-        if (!request.signal.aborted) retry();
+        if (!request.signal.aborted) reset();
         return;
       }
       loading = null;
       if (!visible || document.hidden || !wanted) return;
     }
-    if (video.ended) video.currentTime = 0;
     try {
       await video.play();
     } catch (error) {
-      if (error.name === 'AbortError' || !clip) return;
-      if (error.name !== 'NotAllowedError') return retry();
-      wanted = false;
-      control('Play', true);
+      if (error.name !== 'AbortError' && clip) reset();
     }
   }
 
-  button.addEventListener('click', () => {
-    autoplay = false;
-    wanted = video.paused;
-    if (wanted && !visible) portrait.scrollIntoView({block:'center'});
-    if (!wanted) control('Play', true);
-    update();
-  });
   video.addEventListener('playing', () => {
     if (motion.matches || !visible || document.hidden || !wanted) return video.pause();
     advice.classList.add('greeting');
-    control('Pause');
   });
-  video.addEventListener('ended', () => {
+  onScoutFinish(video, () => {
     wanted = false;
     advice.classList.remove('greeting');
-    control('Replay');
   });
-  video.addEventListener('error', () => { if (clip && video.error) retry(); });
+  video.addEventListener('error', () => { if (clip && video.error) reset(); });
   document.addEventListener('visibilitychange', update);
   motion.addEventListener('change', update);
-  control('Play', manual);
-  update();
 
   function onVisibility(entries, observer) {
     for (const {target, intersectionRatio} of entries) {
