@@ -77,7 +77,7 @@
 .channel-facts>div+div {border-left:1px solid var(--rule);padding-left:32px}
 .channel-facts dt,.channel-kinds>div>span {
   color:var(--rust)!important;
-  font:600 12px/1.5 var(--mono)!important;
+  font:600 12px/1.5 var(--sans)!important;
   letter-spacing:.09em!important;
   text-transform:uppercase;
 }
@@ -102,7 +102,7 @@
   padding:20px 0 0!important;
   background:none!important;
 }
-.channel-steps ol li>span:first-child {font:500 24px/1.2 var(--mono)!important; letter-spacing:-.04em!important; margin-bottom:14px}
+.channel-steps ol li>span:first-child {font:500 24px/1.2 var(--sans)!important; letter-spacing:-.04em!important; margin-bottom:14px}
 .channel-steps ol strong {font-size:21px!important; line-height:1.2!important; font-weight:650!important}
 .channel-steps ol li>span:last-child {font-size:16px!important}
 .channel-example .kicker {color:var(--ember)}
@@ -123,7 +123,7 @@
   letter-spacing:-.04em;
   text-wrap:balance;
 }
-.channel-links a>span:first-child {color:var(--rust)!important; font-family:var(--mono)}
+.channel-links a>span:first-child {color:var(--rust)!important; font-family:var(--sans)}
 .channel-links a>span+span {font-size:16px!important}
 .channel-links>div>a {border-color:var(--rule)!important; align-items:start}
 .channel-links>p>a {display:inline-flex;align-items:center;min-height:44px}
@@ -170,7 +170,7 @@
 .channel-list a>span:first-child>span {background:white!important; width:42px!important; height:42px!important; border-radius:10px!important}
 .channel-list strong {font-weight:650!important; letter-spacing:-.025em}
 .channel-list a>span:nth-child(2) {font-size:16px!important}
-.channel-list a>span:nth-child(3) {font:500 14px/1.45 var(--mono); margin:0!important; color:#5b534c!important}
+.channel-list a>span:nth-child(3) {font:500 14px/1.45 var(--sans); margin:0!important; color:#5b534c!important}
 .channel-list a>svg {color:var(--rust)}
 .channel-list>div+div {font-size:16px!important; border-color:var(--rule)!important; background:white}
 @media(hover:hover) and (pointer:fine) {

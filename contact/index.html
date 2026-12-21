@@ -48,11 +48,16 @@ form [aria-pressed=false]:hover { border-color:#8A857F !important }
   --rust:#A0431A;
   --ember:#F58B52;
   --rule:#DBD3C8;
-  --mono:"Geist Mono",monospace;
+  --sans:"Geist",system-ui,sans-serif;
   --gutter:72px;
 }
 @media(max-width:1151px){ :root{--gutter:40px} }
 @media(max-width:767px){ :root{--gutter:20px} }
+/* The export still uses these inline styles to identify fields for narrow-screen wrapping. */
+[style*="Geist Mono"], code, kbd, pre, samp {font-family:var(--sans)!important}
+@media(max-width:389px){
+  :is([data-x=foot-bar],[data-r=foot-bar])>div:last-child {gap:14px!important;flex-wrap:wrap}
+}
 header {
   padding-inline:var(--gutter)!important;
   background:#faf8f4!important;
@@ -67,7 +72,7 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
 #ms-menu {max-height:calc(100dvh - 80px); overflow:auto}
 .kicker, .workspace-label {
   display:flex; align-items:center; gap:12px; color:var(--rust);
-  font:600 12px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase; margin:0;
+  font:600 12px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; margin:0;
 }
 .kicker::before {content:""; width:32px; height:2px; flex:none; background:currentColor}
 .workspace-label {font-weight:500; letter-spacing:.06em; gap:9px; justify-content:center; color:#62594f}
@@ -103,7 +108,7 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
   text-wrap:balance;
   max-width:720px;
 }
-:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
+:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--sans);color:var(--ember)!important}
 footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
 footer nav ul {gap:0!important}
 [data-m~=copy] {font-size:16px!important}
@@ -353,7 +358,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 .enquiry form button[type=submit] {min-height:54px}
 .enquiry form p a {display:inline-flex; align-items:center; min-height:44px}
 .enquiry~[data-x=sec] [data-x=h2]{font-size:clamp(34px,4vw,56px)!important;font-weight:680!important;letter-spacing:-.05em!important;line-height:1.04!important}
-.enquiry~[data-x=sec] p[style*="text-transform:uppercase"]{font-family:var(--mono)}
+.enquiry~[data-x=sec] p[style*="text-transform:uppercase"]{font-family:var(--sans)}
 @media(max-width:1151px){
   .enquiry {grid-template-columns:minmax(0,700px); justify-content:center; padding-block:44px 0}
   .enquiry form {grid-area:2/1; margin:32px 0 0!important}

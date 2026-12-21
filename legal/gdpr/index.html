@@ -42,11 +42,16 @@ article > section > :is(p, ul, ol) { max-width:35em; text-wrap:pretty }
   --rust:#A0431A;
   --ember:#F58B52;
   --rule:#DBD3C8;
-  --mono:"Geist Mono",monospace;
+  --sans:"Geist",system-ui,sans-serif;
   --gutter:72px;
 }
 @media(max-width:1151px){ :root{--gutter:40px} }
 @media(max-width:767px){ :root{--gutter:20px} }
+/* The export still uses these inline styles to identify fields for narrow-screen wrapping. */
+[style*="Geist Mono"], code, kbd, pre, samp {font-family:var(--sans)!important}
+@media(max-width:389px){
+  :is([data-x=foot-bar],[data-r=foot-bar])>div:last-child {gap:14px!important;flex-wrap:wrap}
+}
 header {
   padding-inline:var(--gutter)!important;
   background:#faf8f4!important;
@@ -61,7 +66,7 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
 #ms-menu {max-height:calc(100dvh - 80px); overflow:auto}
 .kicker, .workspace-label {
   display:flex; align-items:center; gap:12px; color:var(--rust);
-  font:600 12px/1.5 var(--mono); letter-spacing:.09em; text-transform:uppercase; margin:0;
+  font:600 12px/1.5 var(--sans); letter-spacing:.09em; text-transform:uppercase; margin:0;
 }
 .kicker::before {content:""; width:32px; height:2px; flex:none; background:currentColor}
 .workspace-label {font-weight:500; letter-spacing:.06em; gap:9px; justify-content:center; color:#62594f}
@@ -97,7 +102,7 @@ header>div>a:last-of-type {box-sizing:border-box; border-radius:8px!important}
   text-wrap:balance;
   max-width:720px;
 }
-:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--mono);color:var(--ember)!important}
+:is([data-x=cta-text],[data-r=cta-text]) p:first-child {font-family:var(--sans);color:var(--ember)!important}
 footer nav a {display:inline-flex;align-items:center; min-height:44px; font-size:15px!important}
 footer nav ul {gap:0!important}
 [data-m~=copy] {font-size:16px!important}
@@ -346,7 +351,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 }
 .reference-head [data-x=facts]>div {gap:8px!important;max-width:38%;line-height:1.4}
 .reference-head [data-x=facts]>div:first-child {flex:none}
-.reference-head [data-x=facts] span:first-child {font-family:var(--mono);color:#c9bcb0!important}
+.reference-head [data-x=facts] span:first-child {font-family:var(--sans);color:#c9bcb0!important}
 .reference-head [data-x=facts] span+span {color:var(--pearl)!important;font-weight:450!important}
 .reference-head:has([data-x=facts]) {padding-bottom:40px}
 .briefs[data-x=sec] {padding:48px var(--gutter) 0!important}
@@ -355,7 +360,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   padding:24px!important; gap:12px!important;
   border:1px solid var(--rule)!important; border-radius:14px!important; box-shadow:none!important;
 }
-.briefs>[data-g]>*>:first-child,.controls [data-g]>div>span,article section>:first-child {font-family:var(--mono)}
+.briefs>[data-g]>*>:first-child,.controls [data-g]>div>span,article section>:first-child {font-family:var(--sans)}
 .briefs>[data-g]>*>:first-child {color:var(--rust)!important;font-size:12px!important;letter-spacing:.085em!important}
 .briefs>[data-g]>*>:nth-child(2) {font-weight:630!important;letter-spacing:-.03em!important;font-size:21px!important}
 .briefs>[data-g]>*>strong:nth-child(2) {font-size:28px!important}
@@ -396,7 +401,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   min-height:60px;
   color:var(--pearl);
   background:var(--ink);
-  font:600 13px/1.4 var(--mono);
+  font:600 13px/1.4 var(--sans);
   letter-spacing:.11em;
   text-transform:uppercase;
   list-style:none;
@@ -417,7 +422,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   scroll-margin-top:68px;
 }
 .contents nav>a:first-child {border-top:none!important}
-.contents nav>a>span {font:500 14px/1.5 var(--mono);color:var(--rust)}
+.contents nav>a>span {font:500 14px/1.5 var(--sans);color:var(--rust)}
 .contents nav>div {gap:0!important;margin-top:22px!important}
 .contents nav>div a {font-size:16px!important}
 .reading article {min-width:0;overflow-wrap:anywhere}
@@ -440,7 +445,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 .reading article>section[data-g]:first-child {padding-top:0!important;border:0!important}
 .reading article>section[data-g]>span {font-size:18px!important;letter-spacing:0!important}
 .reading article :is([style*="font-size:15"],[style*="font-size:14.5"]):not(code) {font-size:16px!important}
-.reading article [data-m~=thead] {font:600 12px/1.5 var(--mono)!important}
+.reading article [data-m~=thead] {font:600 12px/1.5 var(--sans)!important}
 #first-channel [data-g]>a {display:grid!important; place-items:center; min-height:48px; box-sizing:border-box; border-color:var(--rule)!important}
 :is(.reading article,.controls,.assurance) a:not([data-m]) {
   display:inline-flex;

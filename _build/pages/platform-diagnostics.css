@@ -34,7 +34,7 @@
 .problem-name {margin:14px 0 0; font-size:clamp(31px,2.5vw,38px); font-weight:760; letter-spacing:-.043em; line-height:1.1}
 .problem-explanation {margin:14px 0 0; line-height:1.5; font-size:16px; color:#514b45}
 .problem-field {display:grid; justify-items:start; gap:8px}
-.problem-field code {position:relative; font:500 16px var(--mono); color:var(--rust); background:#fff5e8; padding:4px 8px; border-radius:4px}
+.problem-field code {position:relative; font:500 16px var(--sans); color:var(--rust); background:#fff5e8; padding:4px 8px; border-radius:4px}
 .diagnostic-scene .workspace-label {
   position:absolute; bottom:25px; left:50%; width:max-content; transform:translateX(-50%);
   color:#fffaf4; text-shadow:0 1px 3px #171514; pointer-events:none;

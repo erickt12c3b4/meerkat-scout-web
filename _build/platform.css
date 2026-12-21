@@ -72,7 +72,7 @@ section.platform-opening {
   font-size:clamp(38px,4vw,58px)!important;font-weight:675!important;
   letter-spacing:-.052em!important;line-height:1.025!important;text-wrap:balance;
 }
-.chapter .kicker {font:600 12px/1.55 var(--mono)!important;letter-spacing:.08em!important}
+.chapter .kicker {font:600 12px/1.55 var(--sans)!important;letter-spacing:.08em!important}
 .chapter .workspace-label {justify-content:start;padding-bottom:16px}
 .night .workspace-label {color:#d7c9bd}
 .chapter [style*="color:#8A857F"],.rule-samples [style*="color:#8A857F"] {color:#b9b0a6!important}

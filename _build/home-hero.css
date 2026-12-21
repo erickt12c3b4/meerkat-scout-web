@@ -59,7 +59,7 @@
 .shoe {display:flex; gap:17px; align-items:center; margin:16px 0 20px}
 .shoe img {width:87px; height:82px; object-fit:cover; border-radius:10px; border:1px solid #e7e2da}
 .shoe strong {display:block; font-size:23px; font-weight:650; letter-spacing:-.05em}
-.shoe code {display:block; margin-top:6px; font:500 13px var(--mono); letter-spacing:.02em; color:#5f5752}
+.shoe code {display:block; margin-top:6px; font:500 13px var(--sans); letter-spacing:.02em; color:#5f5752}
 .rules-label {border-top:1px solid var(--rule); padding-top:18px; margin-bottom:13px}
 .rules-label svg,.mapping-row svg {color:var(--rust)}
 .rules-label span:last-child {display:none}
