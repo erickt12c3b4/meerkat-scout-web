@@ -1,4 +1,4 @@
-// Run against the same static server and Playwright installation as tour.cjs.
+// Run against the same static server and Playwright installation as platform.cjs.
 const { webkit } = require('playwright');
 const assert = require('node:assert/strict');
 

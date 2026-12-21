@@ -405,7 +405,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 /* Each platform example is part of a single, directly navigable link. */
 html:has(#platform:target) {scroll-behavior:auto}
 .platform-index {
-  background:#fffdf9; padding:76px var(--gutter) 42px; scroll-margin-top:80px;
+  background:#fffdf9; padding:76px var(--gutter); scroll-margin-top:80px;
 }
 .platform-heading {display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px}
 #platform-title {font-size:56px; font-weight:690; line-height:1.04; letter-spacing:-.055em; margin:0}
@@ -460,7 +460,7 @@ html:has(#platform:target) {scroll-behavior:auto}
   #platform .parts a:hover .part-preview {background-color:#f6e7d9; border-color:#dcb699}
 }
 @media(min-width:768px) and (max-width:1151px) {
-  .platform-index {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 16px; padding-block:58px 32px}
+  .platform-index {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 16px; padding-block:58px}
   .platform-heading {flex-direction:column; justify-content:center; align-items:start; gap:20px; margin:0}
   #platform-title {font-size:clamp(38px,5vw,54px); line-height:1.23}
   #platform-title span {display:block}
@@ -470,7 +470,7 @@ html:has(#platform:target) {scroll-behavior:auto}
   .part-name {font-size:clamp(18px,2.14vw,22px)}
 }
 @media(max-width:767px) {
-  .platform-index {padding-block:48px 20px; scroll-margin-top:64px}
+  .platform-index {padding-block:48px; scroll-margin-top:64px}
   .platform-heading {align-items:start; flex-direction:column; gap:14px; margin-bottom:18px}
   #platform-title {font-size:clamp(31px,9.3vw,46px)}
   .platform-heading .workspace-label {font-size:10.5px}
@@ -539,15 +539,22 @@ html:has(#platform:target) {scroll-behavior:auto}
 #opening span {color:var(--ember)}
 .opening-copy>p:not(.kicker) {max-width:505px; color:#e4dcd4; font-size:21px; font-weight:430; line-height:1.48; letter-spacing:-.025em}
 .opening-actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px 27px; margin-top:39px}
-.lookout .opening-actions :is(a,button):not([hidden]) {
+.lookout .opening-actions a[data-m] {
   display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:55px;
   font-size:16px; font-weight:600; letter-spacing:-.02em; cursor:pointer;
 }
-.opening-actions [hidden] {display:none!important}
 .opening-actions a:first-child {padding:0 26px; background:#ac481a; color:#fff; border-radius:9px}
-.opening-actions :is(a span,svg) {color:var(--ember)}
-.lookout .opening-actions button:not([hidden]) {min-width:114px; justify-content:flex-start}
-.opening-actions button:hover {color:var(--ember)}
+.opening-actions a+a {color:var(--pearl)}
+.opening-actions a span {color:var(--ember)}
+.scout-demo .scout-control:not([hidden]) {
+  position:absolute; top:68px; left:0; z-index:1; display:grid; place-items:center;
+  width:46px; height:46px; padding:0; border:1px solid #fff9; border-radius:50%;
+  color:white; background:#141210d9; cursor:pointer;
+}
+.scout-demo .scout-control:hover {background:var(--ink); border-color:var(--ember)}
+@media(min-width:1152px) and (max-width:1439px) {
+  .scout-demo .scout-control:not([hidden]) {width:calc(44px / var(--z)); height:calc(44px / var(--z))}
+}
 .scout-demo {
   --panel:370px; --pad:24px; --radius:20px; --paper:#fffefa;
   display:grid; grid-template-columns:minmax(0,1fr) var(--panel);
@@ -619,6 +626,7 @@ html:has(#platform:target) {scroll-behavior:auto}
   .opening-copy>p:not(.kicker) {margin-inline:auto; max-width:610px; text-wrap:balance}
   .opening-actions {justify-content:center; margin-top:24px}
   .scout-demo {width:min(767px,100% - 64px); margin:auto; min-height:0; padding:44px 0 35px}
+  .scout-demo .scout-control:not([hidden]) {top:44px}
   .scout {margin-top:auto; margin-bottom:-9px}
   .forest {inset:-24px -144px 0 -180px; background-position:right 48px top -22px}
   .forest::before {background-position:right 291px top -75px}
@@ -642,7 +650,7 @@ html:has(#platform:target) {scroll-behavior:auto}
   .narrow-break {display:initial}
   .opening-copy>p:not(.kicker) {font-size:16.5px; line-height:1.35; letter-spacing:-.02em}
   .opening-actions {justify-content:start; gap:8px clamp(12px,4vw,20px); margin-top:18px}
-  .lookout .opening-actions :is(a,button):not([hidden]) {min-height:46px; font-size:15.5px; gap:6px}
+  .lookout .opening-actions a[data-m] {min-height:46px; font-size:clamp(14px,4.1vw,15.5px); gap:6px}
   .opening-actions a:first-child {padding-inline:clamp(11px,3.7vw,17px)}
   .scout-demo {
     --panel:clamp(196px,52.8vw,234px); --pad:15px; --radius:15px;
@@ -661,6 +669,7 @@ html:has(#platform:target) {scroll-behavior:auto}
     background:linear-gradient(#141210,transparent 215px,transparent 281px,#141210 370px),
       linear-gradient(90deg,#17151466,transparent 53%);
   }
+  .scout-demo .scout-control:not([hidden]) {top:0; left:auto; right:calc(var(--panel) + 12px)}
   .scout {grid-row:1; width:calc(100% + var(--side) + 3px); margin:0 0 -4px calc(-1 * var(--side)); align-self:end}
   .scout::before {bottom:1%}
   .scout-demo::before {grid-row:1}
@@ -692,7 +701,6 @@ html:has(#platform:target) {scroll-behavior:auto}
 @media(max-width:359px) {
   [data-r=hdr] img {height:26px!important}
   [data-r=hdr-right] .home-demo {padding-inline:9px!important}
-  .lookout .opening-actions :is(a,button):not([hidden]) {font-size:14px}
   .scout-demo {--panel:183px; --pad:10px}
   .forest {background-position:right -38px top 0}
   .feed-output li {font-size:14px}
@@ -947,194 +955,6 @@ html:has(#opportunity-queue:target) {scroll-behavior:auto}
 @keyframes queue-decision {35% {color:var(--rust)}}
 @keyframes queue-link {from {transform:scaleX(0)} to {transform:scaleX(1)}}
 @keyframes queue-source {45% {transform:translateY(-3px); box-shadow:0 3px 9px #a0431a24; border-color:var(--rust)}}
-/* A four-stop walkthrough of the existing sample. The scene bleeds above the panel. */
-#how {
-  position:relative; isolation:isolate; overflow:clip; scroll-margin-top:80px;
-  background:#fffdf9; color:var(--ink); padding:76px var(--gutter) 66px;
-}
-#how>svg {z-index:-1; width:100%; height:auto}
-#how>.kicker {justify-content:center}
-#how>.kicker::after {content:""; height:2px; width:32px; background:currentColor}
-#tour-title {
-  text-align:center; font-size:clamp(38px,5.55vw,60px); line-height:1.03; letter-spacing:-.055em;
-  font-weight:690; margin:18px 0 0; text-wrap:balance;
-}
-#tour-title span {color:var(--rust)}
-.tour {
-  --paper:#faf6ef; --curve:22px;
-  display:grid; grid-template-columns:46% minmax(0,1fr); position:relative;
-  max-width:1220px; margin:72px auto 0; border-radius:var(--curve);
-  background:var(--paper); box-shadow:inset 0 0 0 1px #e7ddcf,0 15px 38px -16px #57301128;
-}
-.tour-scene {position:relative; min-width:0; pointer-events:none}
-@media(min-width:768px) {
-  .tour:not(.tour-ready) .tour-scene {position:sticky; top:140px; align-self:start; height:clamp(305px,33vw,470px)}
-  .tour:not(.tour-ready) .tour-scene::before {inset:0; border-radius:var(--curve)}
-}
-.tour-scene::before {
-  content:""; position:absolute; inset:0 -11% 0 0; border-radius:var(--curve) 0 0 var(--curve);
-  background:linear-gradient(90deg,transparent 48%,var(--paper) 99%),url(assets/img-15.webp) right 36% / 270% auto;
-}
-.tour-scout {
-  position:absolute; left:48%; transform:translateX(-50%); bottom:0; height:110%; aspect-ratio:1;
-  max-height:540px; max-width:100%; overflow:hidden;
-}
-.tour-pose {position:absolute; top:0; container-type:inline-size; visibility:hidden}
-.tour-pose.is-current {visibility:visible}
-.tour-pose img {display:block; width:100%; height:auto}
-.tour-wave {width:108%; left:-2%; --x:58.1%; --y:36.35%; --angle:6deg; --tag:8.7cqw}
-.tour-look {width:95%; left:2%; --x:47.8%; --y:33.1%; --angle:2deg; --tag:10.3cqw}
-.tour-look::before {
-  content:""; position:absolute; left:8%; top:8.7%; width:14%; aspect-ratio:1; border-radius:50%;
-  background:linear-gradient(115deg,transparent 40%,#ffedc7a6 50%,transparent 60%) 100% 0 / 340% 100%;
-}
-.tour-point {width:92%; left:10%; --x:40.55%; --y:34.25%; --angle:-2deg; --tag:10cqw}
-.tour-grin {width:98%; left:1%; --x:51.2%; --y:36.6%; --angle:5deg; --tag:9.65cqw}
-/* Match the hero's single-line Scout badge without rewriting the original art. */
-.tour-pose::after {
-  content:"Scout"; position:absolute; left:var(--x); top:var(--y);
-  transform:translate(-50%,-50%) rotate(var(--angle)) skewX(-5deg);
-  display:grid; place-items:center; width:var(--tag); height:calc(var(--tag) * .54);
-  background:linear-gradient(110deg,#e6c291,#ffeac5 70%,#edcaa0); color:#321d10;
-  border-radius:.35cqw; box-shadow:0 0 0 .14cqw #805635,0 .25cqw .35cqw #34170088;
-  font-size:calc(var(--tag) * .34); font-weight:780; letter-spacing:-.035em; line-height:1;
-}
-.tour-guide {position:relative; min-width:0; padding:44px 10% 44px 5%}
-.tour-steps:not([hidden]) {
-  display:grid; grid-template-columns:repeat(4,1fr); position:relative; isolation:isolate;
-  margin:0 -5% 32px;
-}
-.tour-steps::before,.tour-steps::after {
-  content:""; position:absolute; z-index:-1; inset:19px 12.5% auto; height:2px; background:var(--rule);
-}
-.tour-steps::after {background:var(--rust); transform:scaleX(var(--progress)); transform-origin:left; transition:transform .3s ease}
-.tour button {cursor:pointer; font-weight:620; letter-spacing:-.015em; border-radius:9px}
-.tour-steps button {
-  display:grid; justify-items:center; align-content:start; gap:8px; min-width:0;
-  color:#62594f; line-height:1.35; font-size:16px;
-}
-.tour-steps button span {
-  display:grid; place-items:center; width:40px; height:40px; border:1px solid #c7b9a8;
-  border-radius:50%; background:var(--paper); box-shadow:0 0 0 5px var(--paper);
-  font:600 15px/1 var(--mono); transition:background .18s ease, box-shadow .18s ease;
-}
-.tour-steps button[aria-selected=true] {color:var(--rust)}
-.tour-steps button[aria-selected=true] span {
-  color:white; border-color:var(--rust); background:var(--rust); box-shadow:0 0 0 5px #f1dfce;
-}
-.tour-stories {display:grid; gap:32px}
-.tour-story {display:flex; flex-direction:column; min-width:0; scroll-margin-top:100px; border-radius:8px}
-/* Overlap equally sized panels so neither Scout nor the next button jumps on selection. */
-.tour-ready .tour-story {grid-area:1/1; visibility:hidden}
-.tour-ready .tour-story.is-current {visibility:visible}
-.tour-story h3 {font-size:32px; letter-spacing:-.045em; line-height:1.12; font-weight:670; text-wrap:balance}
-.tour-story p {font-size:18px; line-height:1.5; color:#574e45; margin:12px 0 22px; text-wrap:pretty}
-.tour-sample {
-  margin-top:auto; display:flex; align-items:center; gap:14px; min-height:87px; padding:16px 19px;
-  font-size:17px; font-weight:620; line-height:1.4; letter-spacing:-.015em;
-  background:white; border:1px solid var(--rule); border-radius:12px; box-shadow:0 4px 12px #52321708;
-}
-.tour-sample small {display:block; font-weight:450; font-size:15px; color:#62594f; overflow-wrap:anywhere}
-.tour-sample strong {color:var(--ink); margin-left:4px}
-.tour-icon,.tour-check {display:grid; flex:none; place-items:center; border-radius:12px; width:46px; height:46px; background:#f7f4ef}
-.tour-icon svg {width:31px; height:31px}
-.tour-check {width:36px; height:36px; border-radius:50%; background:#f1f7f2; color:#307347; border:1px solid #c4dfcd}
-.tour-check svg {width:20px; height:20px}
-#tour-connect .tour-check,.tour-impact {margin-left:auto}
-.tour-logos {display:flex; gap:8px; margin-right:auto}
-.tour-logos svg {width:40px; height:40px; padding:7px; border:1px solid #ede5dc; border-radius:9px}
-.tour-impact {color:#22643a; background:#f1f7f2; border:1px solid #c4dfcd; font-size:14px; padding:3px 9px; border-radius:6px; white-space:nowrap}
-.tour-foot {display:flex; justify-content:space-between; gap:8px; align-items:center; margin-top:24px}
-.tour-next:not([hidden]) {
-  display:flex; align-items:center; justify-content:center; gap:12px; min-height:max(48px,44px / var(--z)); min-width:152px;
-  background:var(--rust); color:white; font-size:16px;
-}
-.tour-next:not(.tour-repeat) path+path,.tour-repeat path:first-child {display:none}
-.tour-status {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
-.tour-note {
-  display:flex; justify-content:center; align-items:center; gap:10px; margin:32px auto 0;
-  color:#443c35; font-size:16px; line-height:1.5; text-wrap:pretty;
-}
-@media(hover:hover) and (pointer:fine) {
-  .tour-steps button[aria-selected=false]:hover {color:var(--rust); filter:none}
-  .tour-steps button[aria-selected=false]:hover span {background:white; border-color:var(--rust)}
-  .tour-next:hover {background:#8b350f}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .tour-visible .tour-pose.is-current {animation:tour-arrive .42s cubic-bezier(.2,.75,.22,1) both}
-  .tour-visible .tour-look.is-current::before {animation:tour-glint .72s .25s ease-in-out}
-  .tour-visible .is-current .tour-sample {animation:tour-arrive .35s ease-out both}
-  .tour-visible .is-current .tour-check path {stroke-dasharray:28; animation:tour-tick .45s .3s ease both}
-  .tour-visible .is-current .tour-logos svg,.tour-visible .is-current .tour-impact {animation:tour-arrive .32s .12s ease-out both}
-  .tour-visible .is-current .tour-logos svg:nth-child(2) {animation-delay:.22s}
-  .tour-visible .is-current .tour-logos svg:nth-child(3) {animation-delay:.32s}
-  .tour-visible .is-current .tour-logos svg:nth-child(4) {animation-delay:.42s}
-  @keyframes tour-arrive {from {opacity:.2; transform:translateY(10px)}}
-  @keyframes tour-glint {to {background-position:0 0}}
-  @keyframes tour-tick {from {stroke-dashoffset:28} to {stroke-dashoffset:0}}
-}
-@media(min-width:768px) and (max-width:1151px) {
-  .tour {grid-template-columns:41% minmax(0,1fr); margin-top:58px}
-  .tour-guide {padding:32px 7% 32px 3%}
-  .tour-scene::before {inset-inline-end:-19%; background-size:auto, max(270%,980px) auto}
-  .tour-scout {height:min(38vw,104%); left:51%}
-  .tour-steps:not([hidden]) {margin-bottom:24px}
-  .tour-story h3 {font-size:clamp(25px,3.1vw,32px)}
-  .tour-story p {font-size:17px}
-}
-@media(max-width:900px) {
-  .tour-sample {padding:12px; gap:10px; min-height:75px; font-size:16px}
-  .tour-sample small {font-size:14px}
-  .tour-icon {width:34px; height:38px}
-  .tour-check {width:30px; height:30px}
-  .tour-logos {gap:4px}
-  .tour-logos svg {width:32px; height:32px; padding:4px}
-  .tour-impact {padding:3px 6px; font-size:13px}
-  .tour-next:not([hidden]) {min-width:130px; gap:7px}
-  .tour-steps button {font-size:15px}
-  .tour-foot .workspace-label {font-size:11px; gap:6px}
-}
-@media(max-width:767px) {
-  #how {padding-block:46px; scroll-margin-top:64px}
-  #tour-title {margin-top:12px; font-size:clamp(36px,9vw,46px)}
-  #tour-title span {display:block}
-  .tour {display:block; --curve:16px; margin-top:45px; max-width:490px}
-  .tour-scene {height:clamp(159px,45vw,216px)}
-  .tour-scene::before {
-    inset:0; border-radius:var(--curve) var(--curve) 0 0;
-    background:linear-gradient(0deg,#40160026,transparent 58%),url(assets/img-15.webp) right 35% / 270% auto;
-  }
-  .tour-scout {height:116%; aspect-ratio:1.22; left:50%}
-  .tour-guide {padding:20px 16px 18px}
-  .tour-steps:not([hidden]) {margin:0 -10px 20px}
-  .tour-steps button {font-size:14px; gap:6px}
-  .tour-steps button span {width:32px; height:32px; font-size:13px}
-  .tour-steps::before,.tour-steps::after {top:15px}
-  .tour-story h3 {font-size:clamp(22px,5.95vw,26px); line-height:1.15}
-  .tour-story p {font-size:16px; line-height:1.4; margin:8px 0 16px}
-  .tour-foot {margin-top:16px}
-  .tour-next:not([hidden]) {min-height:46px; font-size:15px; min-width:122px}
-  .tour-note {max-width:490px; margin-top:22px; align-items:start}
-  .tour-note svg {margin-top:2px}
-}
-@media(max-width:399px) {
-  .tour-guide {padding-inline:13px}
-  .tour-sample {padding:10px; gap:8px; font-size:15px}
-  .tour-sample small {font-size:13px}
-  .tour-icon {width:30px; height:34px}
-  .tour-check {width:26px; height:26px}
-  .tour-check svg {width:16px; height:16px}
-  .tour-impact {font-size:12px}
-  .tour-foot .workspace-label {font-size:10px}
-}
-@media(max-width:359px) {
-  .tour-steps button {font-size:13px}
-  .tour-foot .workspace-label {letter-spacing:0}
-  .tour-sample {padding-inline:8px}
-  .tour-icon {display:none}
-  .tour-logos svg {width:27px; height:27px; padding:3px}
-  .tour-next:not([hidden]) {min-width:114px}
-}
 /* The photo and both lens centers share a 1023 × 1537 frame at every crop. */
 #channels {
   --night:#151311; position:relative; background:var(--night); color:var(--pearl);
@@ -1493,18 +1313,16 @@ summary:focus-visible {outline-offset:-4px}
     <p>Turn your Shopify catalog into feeds for ten channels. See what needs fixing before you publish.</p>
     <div class="opening-actions">
       <a href="demo/" data-m="tap">Request a demo</a>
-      <a href="#how" data-m="tap">See how it works <span aria-hidden="true">→</span></a>
-      <button type="button" hidden aria-controls="scout-demo" data-m="tap">
-        <span>Play Scout</span>
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
-          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <path d="M8 5.9v8.2l6-4.1z"/>
-        </svg>
-      </button>
+      <a href="#platform" data-m="tap">Explore the platform <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <figure class="scout-demo" id="scout-demo">
     <div class="forest" aria-hidden="true"></div>
+    <button class="scout-control" type="button" hidden aria-controls="scout-demo" aria-label="Play Scout" data-m="tap">
+      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 20 20" fill="currentColor">
+        <path d="M8 5.9v8.2l6-4.1z"/>
+      </svg>
+    </button>
     <div class="scout">
       <img src="assets/scout/hero/scout-point.webp?v=3" srcset="assets/scout/hero/scout-point.webp?v=3 512w, assets/scout/hero/scout-point-hd.webp?v=3 1024w" sizes="(max-width:420px) 170px, (max-width:699px) 252px, 410px" width="512" height="672" fetchpriority="high" alt="Scout pointing to the example product">
       <video width="512" height="672" playsinline muted preload="none" aria-hidden="true"></video>
@@ -1820,71 +1638,6 @@ summary:focus-visible {outline-offset:-4px}
     </li>
   </ul>
 </section>
-<section id="how" data-screen-label="How Scout works" aria-labelledby="tour-title">
-  <svg width="1440" height="850" viewBox="0 0 1440 850" fill="none" aria-hidden="true" style="position:absolute;left:0;top:0;opacity:.62;pointer-events:none"><g stroke="#EDE6DC" stroke-width="1" fill="none"><path d="M-50 36C80 -8 144 90 248 60 362 26 401 -12 528 25 647 60 703 7 824 32 952 59 1012 16 1137 39 1262 62 1354 10 1490 34"></path><path d="M-42 82C74 42 160 124 276 87 394 49 450 30 555 63 662 97 748 47 862 72 972 96 1054 58 1172 81 1287 104 1375 58 1488 73"></path><path d="M-50 789C76 744 160 823 286 785 411 747 480 727 598 762 716 797 802 747 922 771 1043 796 1122 756 1244 780 1358 802 1410 777 1492 756"></path><path d="M-52 835C77 791 161 870 291 832 418 795 489 774 610 809 731 843 818 793 940 818 1064 843 1144 803 1268 827 1377 848 1420 834 1495 808"></path><path d="M88 6C48 48 55 105 96 130 136 155 185 136 199 95 214 53 190 12 148 4"></path><path d="M1244 10C1204 56 1217 113 1261 135 1304 156 1350 130 1357 85 1365 41 1334 8 1292 2"></path></g></svg>
-  <p class="kicker">How Scout works</p>
-  <h2 id="tour-title">From Shopify to <span>your channels.</span></h2>
-  <div class="tour">
-    <div class="tour-scene" aria-hidden="true">
-      <div class="tour-scout">
-        <span class="tour-pose tour-wave is-current"><img loading="lazy" decoding="async" src="assets/scout/scout-wave.webp" width="828" height="1270" alt=""></span>
-        <span class="tour-pose tour-look"><img loading="lazy" decoding="async" src="assets/scout/scout-binoculars.webp" width="699" height="1293" alt=""></span>
-        <span class="tour-pose tour-point"><img loading="lazy" decoding="async" src="assets/scout/scout-point.webp" width="678" height="1236" alt=""></span>
-        <span class="tour-pose tour-grin"><img loading="lazy" decoding="async" src="assets/scout/scout-thumbs-up-grin.webp" width="724" height="1276" alt=""></span>
-      </div>
-    </div>
-    <div class="tour-guide">
-      <div class="tour-steps" role="tablist" aria-label="Feed workflow" hidden>
-        <button type="button" role="tab" id="step-connect" aria-controls="tour-connect" data-m="tap"><span>1</span>Connect</button>
-        <button type="button" role="tab" id="step-prepare" aria-controls="tour-prepare" data-m="tap"><span>2</span>Prepare</button>
-        <button type="button" role="tab" id="step-publish" aria-controls="tour-publish" data-m="tap"><span>3</span>Publish</button>
-        <button type="button" role="tab" id="step-improve" aria-controls="tour-improve" data-m="tap"><span>4</span>Improve</button>
-      </div>
-      <div class="tour-stories">
-        <div class="tour-story" id="tour-connect">
-          <h3>Connect your Shopify store</h3>
-          <p>Scout syncs a read-only copy of your catalog. Nothing is published when you connect.</p>
-          <div class="tour-sample">
-            <span class="tour-icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#95BF47" d="M16.1 4.7c0-.1-.1-.2-.2-.2l-1.8-.1-1.3-1.3c-.1-.1-.3-.1-.4-.1l-.6.2c-.3-.8-.8-1.5-1.6-1.5h-.1c-.2-.3-.6-.4-.9-.4-2.2.1-3.2 2.8-3.6 4.2l-1.5.5c-.5.1-.5.2-.5.6L2.4 20.3l9.1 1.7 5-1.1-.4-16.2zM9.7 3.5v.4L7.6 4.5c.4-1.3 1-2 1.6-2.2.2.3.4.7.5 1.2zM8.8 1.5c.2 0 .3 0 .4.2-.8.4-1.7 1.3-2.1 3.2L5.5 5.4c.4-1.2 1.3-3.8 3.3-3.9zm1.3 9.2s-.7-.4-1.5-.4c-1.2 0-1.3.8-1.3.9 0 1.1 2.8 1.2 2.8 3.6 0 1.9-1.2 3.1-2.9 3.1-2 0-2.9-1.2-2.9-1.2l.5-1.7s1 .9 1.9.9c.5 0 .7-.4.7-.7 0-1.3-2.3-1.4-2.3-3.7 0-1.8 1.3-3.6 4-3.6 1 0 1.6.3 1.6.3l-.6 2.5z"></path><path fill="#5E8E3E" d="M15.9 4.5l-1.8-.1-1.3-1.3c-.1-.1-.2-.1-.3-.1L11.9 22l5-1.1-.8-16.1c0-.2-.1-.3-.2-.3z"></path></svg></span>
-            <span>Shopify store<small>meerkatscout.myshopify.com</small></span>
-            <span class="tour-check" role="img" aria-label="Connected"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-          </div>
-        </div>
-        <div class="tour-story" id="tour-prepare">
-          <h3>Validate your feeds</h3>
-          <p>Preview how your rules shape the feed. Scout checks required fields for each channel.</p>
-          <div class="tour-sample">
-            <span class="tour-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>
-            <span><small>Validation result</small>No blocking issues</span>
-          </div>
-        </div>
-        <div class="tour-story" id="tour-publish">
-          <h3>Publish on your schedule</h3>
-          <p>Scout sends feeds to your chosen channels and brings their diagnostics together.</p>
-          <div class="tour-sample">
-            <span class="tour-logos" role="img" aria-label="Google, Meta, Pinterest and Microsoft"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"></path><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"></path><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"></path><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"></path></svg><svg width="20" height="20" viewBox="0 -3 24 24" aria-hidden="true"><path fill="#0866FF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.526-1.548.5-.187.881-.27 1.095-.27z"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E60023"></circle><path fill="#fff" d="M12.6 5.8c-3.5 0-5.4 2.3-5.4 4.8 0 1.2.6 2.6 1.7 3 .2.1.3 0 .3-.2l.2-.8c.1-.2 0-.3-.1-.4-.4-.5-.6-1.1-.6-1.8 0-2 1.5-3.8 3.9-3.8 2.1 0 3.5 1.3 3.5 3.2 0 2.1-1 3.7-2.4 3.7-.8 0-1.4-.7-1.2-1.5.2-1 .7-2 .7-2.7 0-.6-.3-1.1-1-1.1-.9 0-1.6.9-1.6 2.1 0 .8.3 1.3.3 1.3l-1.1 4.6c-.2.8 0 2.1 0 2.2 0 .1.1.1.2.1s.7-.9.9-1.7l.4-1.5c.3.5 1 .9 1.8.9 2.4 0 4.1-2.2 4.1-5.1 0-2.8-2.3-4.8-5.3-4.8z"></path></svg><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="8.4" height="8.4" fill="#F25022"></rect><rect x="13.1" y="2.5" width="8.4" height="8.4" fill="#7FBA00"></rect><rect x="2.5" y="13.1" width="8.4" height="8.4" fill="#00A4EF"></rect><rect x="13.1" y="13.1" width="8.4" height="8.4" fill="#FFB900"></rect></svg></span>
-            <span>4 destinations<small>On schedule</small></span>
-          </div>
-        </div>
-        <div class="tour-story" id="tour-improve">
-          <h3>Review recommendations</h3>
-          <p>See which products need a GTIN, review the evidence and decide what to fix.</p>
-          <div class="tour-sample">
-            <span class="tour-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#A0431A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"></path></svg></span>
-            <span>Add missing GTIN<small>Products affected <strong>1,284</strong></small></span>
-            <span class="tour-impact">High impact</span>
-          </div>
-        </div>
-      </div>
-      <div class="tour-foot">
-        <span class="workspace-label">Sample workspace</span>
-        <button type="button" class="tour-next" hidden data-m="tap"><span>Next step</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"></path><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path></svg></button>
-      </div>
-      <span class="tour-status" role="status"></span>
-    </div>
-  </div>
-  <p class="tour-note"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#A0431A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.2-7.5 9.5-4.4-1.3-7.5-5.1-7.5-9.5V6z"></path><path d="M9.4 12.2l2 2 3.4-3.6"></path></svg><span>Scout mirrors your catalog. Publishing and pricing changes always start with you.</span></p>
-</section>
 <section id="channels" data-screen-label="Connectivity and trust" aria-labelledby="watch-title">
   <div class="watch-stage">
     <div class="watch-intro">
@@ -2053,16 +1806,14 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   }, {threshold:.55});
   document.querySelectorAll('#platform .parts a').forEach(link => previews.observe(link));
 }
-// The still and the link to #how work without JS, video support or motion.
+// The still and the link to #platform work without JS, video support or motion.
 (function () {
   const hero = document.querySelector('.lookout');
   const video = hero.querySelector('video');
   const scout = video.parentElement;
   const still = scout.querySelector('img');
-  const button = hero.querySelector('button');
-  const label = button.querySelector('span');
+  const button = hero.querySelector('.scout-control');
   const icon = button.querySelector('path');
-  const fallback = button.previousElementSibling;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canWebM = video.canPlayType('video/webm; codecs="vp9"');
   const canHEVC = video.canPlayType('video/mp4; codecs="hvc1"');
@@ -2107,8 +1858,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   }
 
   function control(text, playing = false) {
-    label.textContent = text;
-    button.setAttribute('aria-label', text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : ''));
+    button.title = text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : '');
+    button.setAttribute('aria-label', button.title);
     icon.setAttribute('d', playing ? 'M7 6h2v8H7zM11 6h2v8h-2z' : 'M8 5.9v8.2l6-4.1z');
   }
 
@@ -2260,7 +2011,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
   }
   function update() {
     button.hidden = motion.matches;
-    fallback.hidden = !motion.matches;
     if (motion.matches) return unload();
     if (!visible || document.hidden || !wantsPlay) {
       video.pause();
@@ -2521,79 +2271,6 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
       queue.classList.add('queue-arrived');
     }, {threshold:.35});
     entry.observe(queue.querySelector('.queue-body'));
-  }
-})();
-// All four examples are in the page. Only turn them into tabs when the controls work.
-(function () {
-  const tour = document.querySelector('#how .tour');
-  if (!tour) return;
-  const list = tour.querySelector('.tour-steps');
-  const tabs = [...list.querySelectorAll('button')];
-  const poses = tour.querySelectorAll('.tour-pose');
-  const stories = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  const next = tour.querySelector('.tour-next');
-  const status = tour.querySelector('.tour-status');
-  let current = 0;
-
-  function select(index) {
-    current = (index + tabs.length) % tabs.length;
-    tabs.forEach((tab, i) => {
-      const selected = i === current;
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-      stories[i].classList.toggle('is-current', selected);
-      poses[i].classList.toggle('is-current', selected);
-    });
-    list.style.setProperty('--progress', current / (tabs.length - 1));
-    const last = current === tabs.length - 1;
-    next.classList.toggle('tour-repeat', last);
-    next.querySelector('span').textContent = last ? 'Start again' : 'Next step';
-
-    // On phones, keep the new pose and its example together if they fit.
-    if (tour.classList.contains('tour-ready') && innerWidth < 768) {
-      const top = tour.querySelector('.tour-scout').getBoundingClientRect().top;
-      const bottom = tour.getBoundingClientRect().bottom;
-      if (bottom - top <= innerHeight - 80) {
-        const shift = Math.min(0, top - 72) || Math.max(0, bottom - innerHeight + 8);
-        if (Math.abs(shift) > 1) window.scrollBy({top:shift, behavior:'instant'});
-      }
-    }
-  }
-
-  tabs.forEach((tab, i) => {
-    stories[i].setAttribute('role', 'tabpanel');
-    stories[i].setAttribute('aria-labelledby', tab.id);
-    stories[i].tabIndex = 0;
-    tab.addEventListener('click', () => select(i));
-    tab.addEventListener('keydown', e => {
-      const index = {ArrowRight:i + 1, ArrowLeft:i - 1, Home:0, End:tabs.length - 1}[e.key];
-      if (index === undefined) return;
-      e.preventDefault();
-      select(index);
-      tabs[current].focus({preventScroll:true});
-    });
-  });
-  next.addEventListener('click', () => {
-    select(current + 1);
-    // Keep focus on Next for repeated steps. Announce what changed behind it.
-    const story = stories[current];
-    status.textContent = story.querySelector('h3').textContent + '. ' + story.querySelector('p').textContent;
-  });
-  select(0);
-  tour.classList.add('tour-ready');
-  next.hidden = list.hidden = false;
-
-  // Scout comes into view before the example on phones. Start each entrance once.
-  if ('IntersectionObserver' in window) {
-    const entry = new IntersectionObserver(items => {
-      for (const item of items) {
-        if (!item.isIntersecting) continue;
-        entry.unobserve(item.target);
-        item.target.classList.add('tour-visible');
-      }
-    });
-    entry.observe(tour.querySelector('.tour-scout'));
-    entry.observe(tour.querySelector('.tour-stories'));
   }
 })();
 // Only a visitor's selection changes the guide link and live region.

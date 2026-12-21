@@ -1,13 +1,11 @@
-// The still and the link to #how work without JS, video support or motion.
+// The still and the link to #platform work without JS, video support or motion.
 (function () {
   const hero = document.querySelector('.lookout');
   const video = hero.querySelector('video');
   const scout = video.parentElement;
   const still = scout.querySelector('img');
-  const button = hero.querySelector('button');
-  const label = button.querySelector('span');
+  const button = hero.querySelector('.scout-control');
   const icon = button.querySelector('path');
-  const fallback = button.previousElementSibling;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canWebM = video.canPlayType('video/webm; codecs="vp9"');
   const canHEVC = video.canPlayType('video/mp4; codecs="hvc1"');
@@ -52,8 +50,8 @@
   }
 
   function control(text, playing = false) {
-    label.textContent = text;
-    button.setAttribute('aria-label', text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : ''));
+    button.title = text + (['Pause', 'Resume', 'Replay'].includes(text) ? ' Scout' : '');
+    button.setAttribute('aria-label', button.title);
     icon.setAttribute('d', playing ? 'M7 6h2v8H7zM11 6h2v8h-2z' : 'M8 5.9v8.2l6-4.1z');
   }
 
@@ -205,7 +203,6 @@
   }
   function update() {
     button.hidden = motion.matches;
-    fallback.hidden = !motion.matches;
     if (motion.matches) return unload();
     if (!visible || document.hidden || !wantsPlay) {
       video.pause();

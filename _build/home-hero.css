@@ -12,15 +12,22 @@
 #opening span {color:var(--ember)}
 .opening-copy>p:not(.kicker) {max-width:505px; color:#e4dcd4; font-size:21px; font-weight:430; line-height:1.48; letter-spacing:-.025em}
 .opening-actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px 27px; margin-top:39px}
-.lookout .opening-actions :is(a,button):not([hidden]) {
+.lookout .opening-actions a[data-m] {
   display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:55px;
   font-size:16px; font-weight:600; letter-spacing:-.02em; cursor:pointer;
 }
-.opening-actions [hidden] {display:none!important}
 .opening-actions a:first-child {padding:0 26px; background:#ac481a; color:#fff; border-radius:9px}
-.opening-actions :is(a span,svg) {color:var(--ember)}
-.lookout .opening-actions button:not([hidden]) {min-width:114px; justify-content:flex-start}
-.opening-actions button:hover {color:var(--ember)}
+.opening-actions a+a {color:var(--pearl)}
+.opening-actions a span {color:var(--ember)}
+.scout-demo .scout-control:not([hidden]) {
+  position:absolute; top:68px; left:0; z-index:1; display:grid; place-items:center;
+  width:46px; height:46px; padding:0; border:1px solid #fff9; border-radius:50%;
+  color:white; background:#141210d9; cursor:pointer;
+}
+.scout-demo .scout-control:hover {background:var(--ink); border-color:var(--ember)}
+@media(min-width:1152px) and (max-width:1439px) {
+  .scout-demo .scout-control:not([hidden]) {width:calc(44px / var(--z)); height:calc(44px / var(--z))}
+}
 .scout-demo {
   --panel:370px; --pad:24px; --radius:20px; --paper:#fffefa;
   display:grid; grid-template-columns:minmax(0,1fr) var(--panel);
@@ -92,6 +99,7 @@
   .opening-copy>p:not(.kicker) {margin-inline:auto; max-width:610px; text-wrap:balance}
   .opening-actions {justify-content:center; margin-top:24px}
   .scout-demo {width:min(767px,100% - 64px); margin:auto; min-height:0; padding:44px 0 35px}
+  .scout-demo .scout-control:not([hidden]) {top:44px}
   .scout {margin-top:auto; margin-bottom:-9px}
   .forest {inset:-24px -144px 0 -180px; background-position:right 48px top -22px}
   .forest::before {background-position:right 291px top -75px}
@@ -115,7 +123,7 @@
   .narrow-break {display:initial}
   .opening-copy>p:not(.kicker) {font-size:16.5px; line-height:1.35; letter-spacing:-.02em}
   .opening-actions {justify-content:start; gap:8px clamp(12px,4vw,20px); margin-top:18px}
-  .lookout .opening-actions :is(a,button):not([hidden]) {min-height:46px; font-size:15.5px; gap:6px}
+  .lookout .opening-actions a[data-m] {min-height:46px; font-size:clamp(14px,4.1vw,15.5px); gap:6px}
   .opening-actions a:first-child {padding-inline:clamp(11px,3.7vw,17px)}
   .scout-demo {
     --panel:clamp(196px,52.8vw,234px); --pad:15px; --radius:15px;
@@ -134,6 +142,7 @@
     background:linear-gradient(#141210,transparent 215px,transparent 281px,#141210 370px),
       linear-gradient(90deg,#17151466,transparent 53%);
   }
+  .scout-demo .scout-control:not([hidden]) {top:0; left:auto; right:calc(var(--panel) + 12px)}
   .scout {grid-row:1; width:calc(100% + var(--side) + 3px); margin:0 0 -4px calc(-1 * var(--side)); align-self:end}
   .scout::before {bottom:1%}
   .scout-demo::before {grid-row:1}
@@ -165,7 +174,6 @@
 @media(max-width:359px) {
   [data-r=hdr] img {height:26px!important}
   [data-r=hdr-right] .home-demo {padding-inline:9px!important}
-  .lookout .opening-actions :is(a,button):not([hidden]) {font-size:14px}
   .scout-demo {--panel:183px; --pad:10px}
   .forest {background-position:right -38px top 0}
   .feed-output li {font-size:14px}
