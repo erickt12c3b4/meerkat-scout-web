@@ -1,9 +1,10 @@
-// One pass in view. Moving the optical highlight never changes the sample's
-// selection, its status text, the link destination or the live region.
+// Only a visitor's selection changes the guide link and live region.
+// The binoculars, viewfinder and row highlight follow one video clock.
 (function () {
   const section = document.getElementById('channels');
   if (!section) return;
   const photo = section.querySelector('.watch-land img');
+  const video = section.querySelector('.watch-land video');
   const sight = section.querySelector('.watch-sight');
   const lenses = section.querySelectorAll('.watch-lens');
   const target = sight.querySelector('.watch-focus');
@@ -12,6 +13,8 @@
   const detail = section.querySelector('.watch-detail');
   const link = detail.querySelector('a');
   const motion = matchMedia('(prefers-reduced-motion:reduce)');
+  const manual = navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType);
+  const supported = 'IntersectionObserver' in window && video.canPlayType('video/mp4; codecs="avc1.64001F"');
   const channels = [...section.querySelectorAll('.watch-channel')].map(anchor => {
     // With JS off these are plain links to the ten destination guides.
     const button = document.createElement('button');
@@ -29,17 +32,19 @@
     };
   });
   let selected = channels[0];
-  let lit, timer, due, index = 0, remaining = 1250;
+  let lit, frame, loading, clip;
   let visible = false, ready = false;
   const controls = {
+    idle:['Play scan', 'M6 4v16l13-8z'],
     running:['Pause scan', 'M8 5v14M16 5v14'],
     paused:['Resume scan', 'M6 4v16l13-8z'],
     done:['Replay scan', 'M3 11a9 9 0 1 1 2 7M3 4v7h7']
   };
+  video.muted = true;
 
   function state(value) {
     section.dataset.scan = value;
-    replay.hidden = motion.matches || !ready || value === 'waiting';
+    replay.hidden = motion.matches || !supported || !ready || value === 'waiting';
     const [label, path] = controls[value] || controls.done;
     replay.querySelector('span').textContent = label;
     replay.querySelector('path').setAttribute('d', path);
@@ -50,14 +55,22 @@
     lit = channel;
     if (section.dataset.scan === 'running') lit.button.classList.add('is-scanning');
     target.replaceChildren(channel.mark.cloneNode(true));
-    lenses.forEach(lens => lens.replaceChildren(channel.mark.cloneNode(true)));
     caption.textContent = channel.name;
   }
-  function stop() {
-    clearTimeout(timer);
-    timer = null;
+  function pause() {
+    video.pause();
+    if (frame == null) return;
+    if (video.cancelVideoFrameCallback) video.cancelVideoFrameCallback(frame);
+    else cancelAnimationFrame(frame);
+    frame = null;
+  }
+  function stop(value = 'done') {
+    pause();
+    loading?.abort();
+    loading = null;
+    section.classList.remove('watch-film');
     lit?.button.classList.remove('is-scanning');
-    state('done');
+    state(value);
     aim(selected);
   }
   // A touch can land on the controls with Scout above the sticky header.
@@ -73,6 +86,8 @@
     selected = channel;
     channels.forEach(c => c.button.setAttribute('aria-pressed', String(c === selected)));
     stop();
+    // The fixed lenses are only used for a deliberate selection on the still.
+    lenses.forEach(lens => lens.replaceChildren(channel.mark.cloneNode(true)));
     detail.dataset.state = channel.button.dataset.state;
     detail.querySelector('strong').textContent = channel.name;
     detail.querySelector('.watch-choice span').textContent =
@@ -83,44 +98,79 @@
     if (innerWidth < 768 && innerHeight >= 600) showScene(true);
   }
 
-  // Give every logo its own turn, even when the browser is busy.
-  function scan() {
-    if (index >= channels.length) return stop();
-    aim(channels[index]);
-    due = performance.now() + remaining;
-    timer = setTimeout(() => {
-      index++;
-      remaining = 500;
-      scan();
-    }, remaining);
+  // The reflected marks are tracked into the film, 18 frames each at 24 fps.
+  function sync(_, metadata) {
+    frame = null;
+    if (video.paused || section.dataset.scan !== 'running') return;
+    const time = metadata?.mediaTime ?? video.currentTime;
+    const index = Math.floor((time + .0001) / .75);
+    aim(channels[Math.min(index, channels.length - 1)]);
+    frame = video.requestVideoFrameCallback?.(sync) ?? requestAnimationFrame(sync);
   }
-  function update() {
-    if (timer != null) {
-      clearTimeout(timer);
-      timer = null;
-      remaining = Math.max(0, due - performance.now());
+  function retry() {
+    if (clip) {
+      video.removeAttribute('src');
+      video.load();
+      URL.revokeObjectURL(clip);
+      clip = null;
     }
-    if (motion.matches) return stop();
+    stop('idle');
+  }
+  async function update() {
+    if (motion.matches || !supported) return stop();
     const inView = visible && !document.hidden && ready;
     section.classList.toggle('watch-away', !inView);
-    if (!inView) return;
+    if (!inView) return pause();
     if (section.dataset.scan === 'waiting') {
       section.classList.add('watch-open');
+      if (manual) return stop('idle');
       state('running');
     }
-    if (section.dataset.scan === 'running') scan();
-  }
-  replay.addEventListener('click', () => {
-    if (section.dataset.scan === 'running') state('paused');
-    else {
-      showScene(false);
-      if (section.dataset.scan === 'done') {
-        index = 0;
-        remaining = 650;
-        lit = null;
+    if (section.dataset.scan !== 'running' || loading || !video.paused) return;
+    if (!clip) {
+      // A single small download also works on servers without range support.
+      const request = new AbortController();
+      loading = request;
+      try {
+        const response = await fetch(video.dataset.src, {signal:request.signal});
+        if (!response.ok) throw new Error('Scan unavailable');
+        const blob = await response.blob();
+        if (request.signal.aborted) return;
+        clip = URL.createObjectURL(blob);
+        video.src = clip;
+      } catch {
+        if (!request.signal.aborted) retry();
+        return;
       }
-      state('running');
+      loading = null;
+      return update();
     }
+    try {
+      await video.play();
+    } catch (error) {
+      if (error.name === 'AbortError' || section.dataset.scan !== 'running') return;
+      if (error.name === 'NotAllowedError') stop('idle');
+      else retry();
+    }
+  }
+  video.addEventListener('playing', () => {
+    if (!visible || document.hidden || motion.matches || section.dataset.scan !== 'running') return pause();
+    section.classList.add('watch-film');
+    if (frame == null) sync();
+  });
+  video.addEventListener('ended', () => stop());
+  video.addEventListener('error', retry);
+  replay.addEventListener('click', () => {
+    if (section.dataset.scan === 'running') {
+      state('paused');
+      return pause();
+    }
+    showScene(false);
+    if (section.dataset.scan !== 'paused') {
+      if (clip) video.currentTime = 0;
+      lit = null;
+    }
+    state('running');
     update();
   });
   channels.forEach(channel => {
@@ -129,19 +179,19 @@
   });
   section.classList.add('watch-ready');
   state('waiting');
-  if (!('IntersectionObserver' in window)) return stop();
+  if (!supported) return stop();
   function loaded() {
     ready = photo.naturalWidth > 0;
     if (!ready) return stop();
-    if (section.dataset.scan === 'done') state('done');
+    state(section.dataset.scan);
     update();
   }
   if (photo.complete) loaded();
   else {
     photo.addEventListener('load', loaded, {once:true});
-    photo.addEventListener('error', stop, {once:true});
+    photo.addEventListener('error', () => stop(), {once:true});
   }
-  motion.addEventListener('change', () => motion.matches ? stop() : state('done'));
+  motion.addEventListener('change', () => stop());
   document.addEventListener('visibilitychange', update);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting && entry.intersectionRatio >= .45;
