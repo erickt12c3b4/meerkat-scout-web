@@ -310,6 +310,80 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* A sample search result and its feed fields, reflowing independently of the search page UI. */
+.channel-preview .workspace-rings {bottom:102px}
+@media(min-width:768px) {
+  .search-workspace {margin-block:44px 46px}
+}
+.search-workspace {
+  align-self:center; width:min(524px,100%); container-type:inline-size;
+  color:#202124; font-size:14px; line-height:1.4;
+}
+.search-sheet,.search-feed {
+  box-sizing:border-box; background:#fff; border-radius:16px; padding:24px;
+  box-shadow:0 18px 48px #100c092b;
+}
+.search-query,.search-query span,.search-types,.search-store,.search-price,.feed-route,.feed-checks {
+  display:flex; align-items:center;
+}
+.search-query {gap:18px}
+.search-query span {
+  flex:1; justify-content:space-between; padding:12px 18px; border:1px solid #dfe1e5;
+  box-shadow:0 2px 8px #20212414; border-radius:30px; font-size:16px;
+}
+.search-query span svg {color:#5f6368}
+.search-types {
+  margin:18px 0 20px; padding-left:56px; gap:26px; color:#5f6368;
+  border-bottom:1px solid #e3e6eb;
+}
+.search-types>* {padding-bottom:10px}
+.search-types b {color:#1a56db; font-weight:600; padding-inline:6px; border-bottom:2px solid; margin-bottom:-1px}
+.search-listing {display:grid; grid-template-columns:1fr 43%; align-items:center; gap:18px}
+.search-listing>img {display:block; width:100%; height:auto; border-radius:12px}
+.search-store {gap:10px; margin:12px 0; font-weight:550}
+.search-store b {
+  display:grid; place-items:center; border-radius:50%; width:32px; height:32px;
+  color:white; background:#785f4f;
+}
+.search-store small {display:block; font-weight:400; color:#535861; font-size:12px}
+.search-title {font-size:24px; letter-spacing:-.03em; color:#1a0dab}
+.search-listing p {margin:4px 0 14px; color:#4d5156; font-size:15px; text-wrap:pretty}
+.search-price {gap:14px; font-size:16px}
+.search-price b {font-size:18px; font-weight:600}
+.search-price span {color:#196e46}
+.search-feed {margin:14px auto 0; width:94%; padding:16px 20px; color:var(--ink)}
+.feed-route {gap:8px; font-weight:650}
+.feed-route span {flex:1; margin-inline:6px; border-top:1px solid var(--rust); position:relative}
+.feed-route span::after {
+  content:""; position:absolute; top:-1px; right:0; width:6px; height:6px;
+  border:solid var(--rust); border-width:1px 1px 0 0; transform:translateY(-50%) rotate(45deg);
+}
+.feed-checks {border-top:1px solid #ede9e4; margin-top:12px; padding-top:12px; justify-content:space-between; font-size:13px}
+.feed-checks span {display:flex; align-items:center; gap:6px}
+.feed-checks span::before {
+  content:""; flex:none; width:9px; height:4px; margin-top:-3px;
+  border:solid #196e46; border-width:0 0 2px 2px; transform:rotate(-45deg);
+}
+.search-note {align-self:center; text-align:center; color:var(--pearl); font-size:14px; line-height:1.5; margin:22px 0 0; text-wrap:balance}
+@media(max-width:767px) {
+  .search-workspace {width:min(524px,90%)}
+  .search-note span {display:block}
+}
+@container (max-width:500px) {
+  .search-sheet,.search-feed {padding:16px; border-radius:13px}
+  .search-query {gap:10px}
+  .search-query span {padding:9px 13px; font-size:15px}
+  .search-types {padding-left:0; justify-content:space-around; gap:0; font-size:13px; margin-block:14px}
+  .search-listing {gap:10px; grid-template-columns:minmax(0,1fr) 41%}
+  .search-listing p {font-size:14px}
+  .search-title {font-size:clamp(18px,5.85cqw,21px); line-height:1.15; font-weight:500; text-wrap:balance}
+  .search-store {gap:6px; font-size:13px}
+  .search-store b {width:24px; height:24px; flex:none}
+  .search-price,.search-price b {font-size:15px; gap:10px; flex-wrap:wrap}
+  .search-feed {width:96%; margin-top:10px}
+  .feed-checks {display:grid; grid-template-columns:1fr; gap:7px; font-size:14px}
+  .feed-checks span {flex-direction:row-reverse; justify-content:space-between}
+}
 /* The shorter side of the space above the caption sets both diameters.
    The rings sit behind the cards and never affect the mockup's measured size. */
 .workspace-rings {
@@ -390,11 +464,10 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
 .channel-preview.ebay .workspace-label {position:absolute; bottom:24px; inset-inline:0}
 .channel-preview [data-fit] {margin-inline:auto; flex-shrink:0}
 .channel-preview .workspace-label {margin-top:20px; color:#ded6cc}
-.channel-preview:is(.bing,.meta,.google-ads,.pinterest) [data-fit]>span {color:var(--pearl)!important}
+.channel-preview:is(.bing,.meta,.pinterest) [data-fit]>span {color:var(--pearl)!important}
 @media(min-width:1152px) {
   .channel-preview [data-fit] {zoom:.82}
   .channel-preview:is(.bing,.google-shopping,.meta,.pinterest) [data-fit] {zoom:.76}
-  .channel-preview.google-ads [data-fit] {zoom:.75}
   .channel-preview.ebay [data-fit] {zoom:.92}
 }
 .channel-hero:has(:is(.bing,.tiktok)) h1 span {display:block; text-wrap:pretty}
@@ -616,14 +689,39 @@ summary:focus-visible {outline-offset:-4px}
     <p>Shopping and Performance Max campaigns draw their products from Merchant Center. Scout keeps that supply clean and labelled so your campaigns have the right products to work with — and stops at the boundary of the ads account.</p>
     <div class="hero-actions"><a href="../../help/#install" data-cta="trial" data-m="tap">Start free trial</a><a href="../../demo/" data-m="tap">Book a demo <span aria-hidden="true">→</span></a></div>
   </div>
-  <figure class="channel-preview google-ads">
+  <figure class="channel-preview">
     <div class="workspace-rings" aria-hidden="true"><span></span><span></span></div>
-    <div aria-hidden="true" style="position:relative;width:700px;height:760px;flex:none" data-fit="700" data-spill="">
-    <div style="position:absolute;left:370px;top:40px;width:330px;height:600px;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:18px;box-shadow:0 20px 48px rgba(24,24,27,.14);transform:rotate(3deg)"><span style="display:flex;flex-direction:column;gap:2px;padding:8px 8px 2px"><span style="font-size:15.5px;font-weight:700;color:#171514">Performance Max</span><span style="font-size:13px;color:#6B655E">Illustrative preview</span></span><span style="display:block;flex:1;border-radius:12px;overflow:hidden;background:#DCE9F2"><img fetchpriority="high" decoding="async" src="../../assets/gads-runner.webp" width="560" height="840" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%"></span></div>
-    <div style="position:absolute;left:100px;top:180px;width:410px;box-sizing:border-box;padding:16px;display:flex;flex-direction:column;gap:16px;background:#fff;border-radius:18px;box-shadow:0 20px 48px rgba(24,24,27,.14);transform:rotate(-3deg)"><span style="display:block;height:380px;border-radius:12px;overflow:hidden;background:#F5B800"><img decoding="async" src="../../assets/gads-shoe.webp" width="640" height="640" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></span><span style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 6px 6px"><span style="display:flex;flex-direction:column;gap:6px"><span style="font-size:24px;font-weight:800;letter-spacing:-.02em;color:#171514">Summit Trail Runner</span><span style="font-size:22px;color:#3F3F46">$139.00</span></span><span style="font-size:15px;font-weight:600;color:#1E7A3A;background:#E6F5EA;border-radius:8px;padding:8px 14px">In stock</span></span></div>
-    <div style="position:absolute;left:-30px;top:20px;width:230px;box-sizing:border-box;padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:14px;box-shadow:0 20px 48px rgba(24,24,27,.14)"><span style="font-size:14.5px;font-weight:700;color:#171514">Scout · Feed preparation</span><span style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#171514"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2E9E4F" style="flex:none"><circle cx="12" cy="12" r="12"></circle><path d="M17 8.5 10.5 15 7 11.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Price &amp; availability</span><span style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#171514"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2E9E4F" style="flex:none"><circle cx="12" cy="12" r="12"></circle><path d="M17 8.5 10.5 15 7 11.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Product attributes</span><span style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#171514"><svg width="20" height="20" viewBox="0 0 24 24" fill="#2E9E4F" style="flex:none"><circle cx="12" cy="12" r="12"></circle><path d="M17 8.5 10.5 15 7 11.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Custom labels</span><span style="height:1px;background:#EDE9E4"></span><span style="display:flex;align-items:center;gap:10px;font-size:14.5px;color:#171514"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#171514" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>Merchant Center</span></div>
-    <span style="position:absolute;left:210px;top:740px;font-size:15px;color:#3F3F46">Feed managed in Scout. Campaigns managed in Google Ads.</span>
-  </div>
+    <div class="search-workspace" role="img" aria-label="Illustrative Google search result for a classic teddy bear. Scout prepares the price, availability, product attributes and custom labels for Merchant Center.">
+      <div class="search-sheet">
+        <div class="search-query">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true" style="flex:none"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"></path><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"></path><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"></path><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"></path></svg>
+          <span>classic teddy bear
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>
+          </span>
+        </div>
+        <div class="search-types"><b>All</b><span>Shopping</span><span>Images</span><span>Videos</span></div>
+        <div class="search-listing">
+          <div>
+            <strong>Sponsored</strong>
+            <div class="search-store"><b>N</b><span>Northline Store<small>northline.example</small></span></div>
+            <span class="search-title">Classic Teddy Bear</span>
+            <p>Honey-brown plush with a rust ribbon bow.</p>
+            <div class="search-price"><b>$139.00</b><span>In stock</span></div>
+          </div>
+          <img src="../../assets/honey-teddy.webp" width="600" height="600" alt="" fetchpriority="high">
+        </div>
+      </div>
+      <div class="search-feed">
+        <div class="feed-route">
+          <img src="../../assets/icons/favicon-32.png" alt="" width="22" height="22"> Scout
+          <span></span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path></svg>
+          Merchant Center
+        </div>
+        <div class="feed-checks"><span>Price &amp; availability</span><span>Product attributes</span><span>Custom labels</span></div>
+      </div>
+    </div>
+    <p class="search-note">Feed managed in Scout. <span>Campaigns managed in Google Ads.</span></p>
     <figcaption class="workspace-label">Sample workspace</figcaption>
   </figure>
   <dl class="channel-facts">

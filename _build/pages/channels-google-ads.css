@@ -1,0 +1,74 @@
+/* A sample search result and its feed fields, reflowing independently of the search page UI. */
+.channel-preview .workspace-rings {bottom:102px}
+@media(min-width:768px) {
+  .search-workspace {margin-block:44px 46px}
+}
+.search-workspace {
+  align-self:center; width:min(524px,100%); container-type:inline-size;
+  color:#202124; font-size:14px; line-height:1.4;
+}
+.search-sheet,.search-feed {
+  box-sizing:border-box; background:#fff; border-radius:16px; padding:24px;
+  box-shadow:0 18px 48px #100c092b;
+}
+.search-query,.search-query span,.search-types,.search-store,.search-price,.feed-route,.feed-checks {
+  display:flex; align-items:center;
+}
+.search-query {gap:18px}
+.search-query span {
+  flex:1; justify-content:space-between; padding:12px 18px; border:1px solid #dfe1e5;
+  box-shadow:0 2px 8px #20212414; border-radius:30px; font-size:16px;
+}
+.search-query span svg {color:#5f6368}
+.search-types {
+  margin:18px 0 20px; padding-left:56px; gap:26px; color:#5f6368;
+  border-bottom:1px solid #e3e6eb;
+}
+.search-types>* {padding-bottom:10px}
+.search-types b {color:#1a56db; font-weight:600; padding-inline:6px; border-bottom:2px solid; margin-bottom:-1px}
+.search-listing {display:grid; grid-template-columns:1fr 43%; align-items:center; gap:18px}
+.search-listing>img {display:block; width:100%; height:auto; border-radius:12px}
+.search-store {gap:10px; margin:12px 0; font-weight:550}
+.search-store b {
+  display:grid; place-items:center; border-radius:50%; width:32px; height:32px;
+  color:white; background:#785f4f;
+}
+.search-store small {display:block; font-weight:400; color:#535861; font-size:12px}
+.search-title {font-size:24px; letter-spacing:-.03em; color:#1a0dab}
+.search-listing p {margin:4px 0 14px; color:#4d5156; font-size:15px; text-wrap:pretty}
+.search-price {gap:14px; font-size:16px}
+.search-price b {font-size:18px; font-weight:600}
+.search-price span {color:#196e46}
+.search-feed {margin:14px auto 0; width:94%; padding:16px 20px; color:var(--ink)}
+.feed-route {gap:8px; font-weight:650}
+.feed-route span {flex:1; margin-inline:6px; border-top:1px solid var(--rust); position:relative}
+.feed-route span::after {
+  content:""; position:absolute; top:-1px; right:0; width:6px; height:6px;
+  border:solid var(--rust); border-width:1px 1px 0 0; transform:translateY(-50%) rotate(45deg);
+}
+.feed-checks {border-top:1px solid #ede9e4; margin-top:12px; padding-top:12px; justify-content:space-between; font-size:13px}
+.feed-checks span {display:flex; align-items:center; gap:6px}
+.feed-checks span::before {
+  content:""; flex:none; width:9px; height:4px; margin-top:-3px;
+  border:solid #196e46; border-width:0 0 2px 2px; transform:rotate(-45deg);
+}
+.search-note {align-self:center; text-align:center; color:var(--pearl); font-size:14px; line-height:1.5; margin:22px 0 0; text-wrap:balance}
+@media(max-width:767px) {
+  .search-workspace {width:min(524px,90%)}
+  .search-note span {display:block}
+}
+@container (max-width:500px) {
+  .search-sheet,.search-feed {padding:16px; border-radius:13px}
+  .search-query {gap:10px}
+  .search-query span {padding:9px 13px; font-size:15px}
+  .search-types {padding-left:0; justify-content:space-around; gap:0; font-size:13px; margin-block:14px}
+  .search-listing {gap:10px; grid-template-columns:minmax(0,1fr) 41%}
+  .search-listing p {font-size:14px}
+  .search-title {font-size:clamp(18px,5.85cqw,21px); line-height:1.15; font-weight:500; text-wrap:balance}
+  .search-store {gap:6px; font-size:13px}
+  .search-store b {width:24px; height:24px; flex:none}
+  .search-price,.search-price b {font-size:15px; gap:10px; flex-wrap:wrap}
+  .search-feed {width:96%; margin-top:10px}
+  .feed-checks {display:grid; grid-template-columns:1fr; gap:7px; font-size:14px}
+  .feed-checks span {flex-direction:row-reverse; justify-content:space-between}
+}
