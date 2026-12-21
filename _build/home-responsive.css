@@ -118,13 +118,12 @@
 [data-r=price] .feature-view {grid-column:1;grid-row:1}
 .feature-view .workspace-label {margin-top:20px}
 [data-r=diag] .workspace-label {color:#cdc4ba}
-[data-r=root] :is([data-r=diag-mock],[data-r=price-mock],[data-r=conv-mock]) {
+[data-r=root] :is([data-r=diag-mock],[data-r=price-mock]) {
   position:relative!important; inset:auto!important; margin:0 auto!important; transform:none!important;
 }
 @media(min-width:1152px){
   [data-r=diag-mock]{zoom:.8}
   [data-r=price-mock]{zoom:.905}
-  [data-r=conv-mock]{zoom:.814}
 }
 [data-r=root] :is([data-r=diag-text],[data-r=price-text],[data-r=conv-text],[data-r=how-head]) h2,
 [data-r=root] [data-r=pricing-h2]{
@@ -136,7 +135,6 @@
 @media(max-width:1151px){
   [data-r=root] :is([data-r=diag],[data-r=price],[data-r=conv-row]) {grid-template-columns:minmax(0,1fr); padding:72px var(--gutter)!important; gap:44px!important}
   [data-r=price] .feature-view {grid-row:auto}
-  [data-r=root] [data-r=conv-mock] {width:914px!important;box-sizing:border-box}
   [data-r=root] :is([data-r=diag-text],[data-r=price-text],[data-r=conv-text],[data-r=how-head]) h2,
   [data-r=root] [data-r=pricing-h2]{font-size:clamp(38px,7.2vw,56px)!important}
 }
