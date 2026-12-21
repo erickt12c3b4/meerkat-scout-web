@@ -28,7 +28,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `field-guide.css` | Site-wide color, type, navigation and closing banners. Scout’s artwork fits the height of wide banners and moves below the text on phones. Loaded first. |
 | `plans.css` | Shared plan cards on home and pricing. |
 | `platform.css`, `channels.css` | Styles shared by pages in each directory. |
-| `workspace-rings.css`, `workspace-rings.js` | Channel previews, Rules Engine and Price Intelligence. The two rings fit the shorter side of the space behind the example. On entry, the lights travel once and settle. Reduced motion and no JavaScript keep them still. |
+| `workspace-rings.css`, `workspace-rings.js` | All five platform and ten channel previews. The lights move while the example is in view and pause offscreen or in a hidden tab. Escape stops the lights. Reduced motion and no JavaScript keep them still. |
 | `pages/channels-google-ads.css` | The Google Ads hero uses a responsive sample search result, the teddy bear in `assets/honey-teddy.webp` and a separate Scout to Merchant Center feed card. |
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
@@ -68,7 +68,7 @@ python3 -m http.server 3300 --directory ~/meerkat-site-new &   # serve the branc
 node ~/meerkat-site-new/_build/qa/audit.mjs http://127.0.0.1:3300/ /tmp/qa/shots   # add --no-shots to skip screenshots
 node ~/meerkat-site-new/_build/qa/shots.mjs http://127.0.0.1:3300/ /tmp/qa/review  # desktop/ and iphone/ review shots
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/queue.cjs http://127.0.0.1:3300/  # default recommendation, product selection, evidence and keyboard controls
-NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/workspaces.cjs http://127.0.0.1:3300/  # ring sizing, reduced motion and Google Ads sample
+NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/workspaces.cjs http://127.0.0.1:3300/  # ring sizing, persistent motion, reduced motion and Google Ads sample
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/platform.cjs http://127.0.0.1:3300/  # hero link, platform destinations and static fallback
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/watch.cjs http://127.0.0.1:3300/  # scan, selection, guide links and reduced motion
 NODE_PATH=/tmp/qa/node_modules node ~/meerkat-site-new/_build/qa/diagnostics.cjs http://127.0.0.1:3300/  # cues, return to the still and static fallbacks

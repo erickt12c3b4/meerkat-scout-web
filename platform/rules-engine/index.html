@@ -322,23 +322,23 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   container-type:size; display:grid; grid-template:100% / 100%; place-items:center;
 }
 .workspace-rings span {
-  --turn:-78deg; --diameter:95%;
+  --turn:-74deg; --travel:-26deg; --diameter:95%;
   grid-area:1/1; position:relative; width:var(--diameter); aspect-ratio:1;
   border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
   transform:rotate(var(--turn));
 }
 .workspace-rings span+span {
-  --turn:99deg;
+  --turn:99deg; --travel:-18deg;
   --diameter:89%; border-color:#f58b526b;
 }
 /* Use percentages so WebKit applies the page and mockup zoom just once. */
 @container (min-aspect-ratio:1/1) {
   .workspace-rings span {width:auto; height:var(--diameter)}
 }
-/* A warm point with a short fading trail, rotating as a single layer. */
+/* A point and a short halo along the track, rotating as one layer. */
 .workspace-rings span::before {
   content:""; position:absolute; inset:-1px; border-radius:inherit;
-  background:conic-gradient(from -40deg,transparent,#f58b52 40deg,transparent 40deg);
+  background:conic-gradient(from -24deg,transparent,#f58b52 24deg,transparent 48deg);
   mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px));
 }
 .workspace-rings span::after {
@@ -347,11 +347,13 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   box-shadow:0 0 0 4px #f58b521f,0 0 12px 2px #f58b52aa;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .workspace-rings.is-lit span {animation:workspace-sweep 4.6s cubic-bezier(.27,.03,.25,1) both}
-  .workspace-rings.is-lit span+span {animation-delay:.25s}
-  @keyframes workspace-sweep {
-    from {transform:rotate(calc(var(--turn) - 54deg)); opacity:.55}
-    45% {border-color:#f58b5299}
+  /* Travel along open arcs so both points don't disappear behind the cards. */
+  .workspace-rings span {animation:workspace-orbit 5s ease-in-out infinite alternate paused}
+  .workspace-rings span+span {animation-duration:4s}
+  .workspace-rings.is-lit span {animation-play-state:running}
+  @keyframes workspace-orbit {
+    from {transform:rotate(var(--turn))}
+    to {transform:rotate(calc(var(--turn) + var(--travel)))}
   }
 }
 /* Capability and workspace. Keep pixel-based examples in a single zoom context. */
@@ -386,6 +388,39 @@ section.platform-opening {
 }
 .platform-stage>.workspace-label {position:absolute;bottom:28px;color:#eadcd2}
 .platform-stage>[data-fit]{flex:none}
+/* The films sit over the rings. Keep the lights on exposed arcs above and
+   beside the card, then use both margins when the card stacks on phones. */
+.film-scene .workspace-rings {
+  inset:0 auto 52px 0; width:min(80%,616px); z-index:-3;
+}
+.film-scene .workspace-rings span {
+  --turn:-46deg; --travel:36deg; --diameter:96%;
+}
+.film-scene .workspace-rings span+span {
+  --turn:-97deg; --travel:14deg; --diameter:94%;
+}
+.diagnostic-scene .workspace-rings {left:max(0px,50% - 476px); width:min(80%,608px)}
+.feed-scene .workspace-rings {inset-inline:auto 0}
+.feed-scene .workspace-rings span {--turn:7deg; --travel:32deg}
+.feed-scene .workspace-rings span+span {--turn:97deg; --travel:-14deg}
+.conversion-scene .workspace-rings span {--turn:-12deg; --travel:20deg}
+@media (min-width:768px) and (max-width:1151px) {
+  .feed-scene .workspace-rings {width:596px; right:var(--inset)}
+  .diagnostic-scene .workspace-rings {width:558px}
+  .conversion-scene .workspace-rings {left:var(--inset)}
+}
+@media (max-width:767px) {
+  .film-scene .workspace-rings {
+    inset:auto 0 52px; margin-inline:auto; width:min(100%,520px); aspect-ratio:1;
+  }
+  .conversion-scene .workspace-rings {bottom:106px}
+  .film-scene .workspace-rings span {
+    --turn:78deg; --travel:24deg;
+  }
+  .film-scene .workspace-rings span+span {
+    --turn:-98deg; --travel:16deg;
+  }
+}
 .feed-example {width:660px!important}
 .feed-example>img {right:-15px!important;bottom:56px!important;height:413px!important}
 .problem-example {position:relative;width:650px;height:544px;display:flex;align-items:center}
@@ -395,7 +430,10 @@ section.platform-opening {
 .market-example {position:relative;width:690px;height:580px}
 /* Keep the two orbits concentric with the 498px portrait as data-fit zooms it. */
 .market-example .workspace-rings {inset:-40px 0 auto; height:578px}
-.market-example .workspace-rings span {--diameter:97%}
+.market-example .workspace-rings span {
+  --diameter:97%; --travel:1turn;
+  animation-duration:28s; animation-direction:normal; animation-timing-function:linear;
+}
 .market-example .workspace-rings span+span {--diameter:92%}
 .market-view {margin:0 auto;width:498px;height:498px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738}
 .market-view img {object-position:82% center!important}
@@ -405,10 +443,10 @@ section.platform-opening {
 }
 .market-example [data-x=facts] {flex-wrap:nowrap!important}
 .market-example [data-x=facts]>div:first-child {flex:1!important}
-/* The rule cards are staggered. Rest each light on the open side of its card. */
+/* The rule cards are staggered. Keep each light on the open side of its card. */
 .platform-stage:has(.rule-samples) {box-sizing:border-box; min-height:min(730px,100vw + 44px); padding-bottom:44px}
-.platform-stage:has(.rule-samples) .workspace-rings span {--turn:-103deg}
-.platform-stage:has(.rule-samples) .workspace-rings span+span {--turn:76deg}
+.platform-stage:has(.rule-samples) .workspace-rings span {--turn:-86deg; --travel:-32deg}
+.platform-stage:has(.rule-samples) .workspace-rings span+span {--turn:86deg; --travel:-24deg}
 .platform-stage:has(.rule-samples) .workspace-label {position:absolute;bottom:22px}
 .rule-samples {display:grid;gap:18px;width:624px}
 .rule-samples>div {box-sizing:border-box;width:564px!important}
@@ -793,17 +831,22 @@ summary:focus-visible {outline-offset:-4px}
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
 })();
-// One pass when the mockup enters view, with a still fallback.
+// Pause in place so coming back to the example never restarts the orbit.
 (() => {
   const rings = document.querySelector('.workspace-rings');
-  if (!rings || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const threshold = .2;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < threshold) return;
-    rings.classList.add('is-lit');
-    observer.disconnect();
-  }, {threshold});
-  observer.observe(rings);
+  if (!rings || !('IntersectionObserver' in window)) return;
+  let visible = false, stopped = false;
+  const update = () => rings.classList.toggle('is-lit', visible && !document.hidden && !stopped);
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(rings);
+  document.addEventListener('visibilitychange', update);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !visible || document.querySelector('#ms-menu:not([hidden])')) return;
+    stopped = true;
+    update();
+  }, {capture:true});
 })();
 </script>
 </body>

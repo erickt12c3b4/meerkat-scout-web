@@ -28,10 +28,42 @@ async function check(page, route, width) {
   assert.ok(await page.locator('figure .workspace-label').isVisible(), name);
 }
 
+async function checkMotion(page, route) {
+  const rings = page.locator('.workspace-rings');
+  await rings.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const waitForState = state => page.waitForFunction(expected => {
+    const animations = document.querySelector('.workspace-rings').getAnimations({subtree:true});
+    return animations.length === 2 && animations.every(a => a.playState === expected);
+  }, state);
+  await waitForState('running');
+  // Skip past the first pass, then verify both lights still move.
+  const initial = await rings.evaluate(el => {
+    for (const a of el.getAnimations({subtree:true})) {
+      const timing = a.effect.getComputedTiming();
+      if (timing.iterations !== Infinity) throw new Error('Expected a repeating animation');
+      a.currentTime = timing.duration * 1.25;
+    }
+    return [...el.children].map(light => getComputedStyle(light).transform);
+  });
+  await page.waitForFunction(before => [...document.querySelector('.workspace-rings').children]
+    .every((light,i) => getComputedStyle(light).transform !== before[i]), initial);
+  await page.evaluate(() => scrollTo({top:document.body.scrollHeight,behavior:'instant'}));
+  await waitForState('paused');
+  const times = await rings.evaluate(el => el.getAnimations({subtree:true}).map(a => a.currentTime));
+  await rings.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}));
+  await waitForState('running');
+  const resumed = await rings.evaluate(el => el.getAnimations({subtree:true}).map(a => a.currentTime));
+  assert.ok(resumed.every((t,i) => t >= times[i]), route + ' should resume in place');
+  await page.keyboard.press('Escape');
+  await waitForState('paused');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  assert.equal(await rings.evaluate(el => el.getAnimations({subtree:true}).length), 0, route);
+}
+
 async function run() {
   const { PAGES } = await import('./audit-pages.mjs');
-  const routes = PAGES.filter(p => p.startsWith('channels/') && p !== 'channels/');
-  routes.push('platform/price-intelligence/', 'platform/rules-engine/');
+  const routes = PAGES.filter(p => p.startsWith('platform/') || (p.startsWith('channels/') && p !== 'channels/'));
   const base = process.argv[2] || 'http://127.0.0.1:3300/';
   const browser = await webkit.launch({executablePath:process.env.WEBKIT_EXECUTABLE_PATH});
   try {
@@ -45,15 +77,9 @@ async function run() {
         const product = page.locator('.search-listing img');
         assert.ok(await product.isVisible() && await product.evaluate(img => img.naturalWidth > 0));
       }
+      await checkMotion(page, route);
       console.log('Passed',route);
     }
-    await page.emulateMedia({reducedMotion:'no-preference'});
-    await page.goto(new URL('channels/google-shopping/',base).href);
-    const rings = page.locator('.workspace-rings.is-lit');
-    await rings.waitFor();
-    const timings = await rings.evaluate(el => el.getAnimations({subtree:true}).map(a => a.effect.getComputedTiming().endTime));
-    assert.ok(timings.length === 2 && timings.every(ms => ms > 0 && ms <= 5000));
-    console.log('Passed single sweep');
   } finally {
     await browser.close();
   }

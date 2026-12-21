@@ -314,23 +314,23 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   container-type:size; display:grid; grid-template:100% / 100%; place-items:center;
 }
 .workspace-rings span {
-  --turn:-78deg; --diameter:95%;
+  --turn:-74deg; --travel:-26deg; --diameter:95%;
   grid-area:1/1; position:relative; width:var(--diameter); aspect-ratio:1;
   border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
   transform:rotate(var(--turn));
 }
 .workspace-rings span+span {
-  --turn:99deg;
+  --turn:99deg; --travel:-18deg;
   --diameter:89%; border-color:#f58b526b;
 }
 /* Use percentages so WebKit applies the page and mockup zoom just once. */
 @container (min-aspect-ratio:1/1) {
   .workspace-rings span {width:auto; height:var(--diameter)}
 }
-/* A warm point with a short fading trail, rotating as a single layer. */
+/* A point and a short halo along the track, rotating as one layer. */
 .workspace-rings span::before {
   content:""; position:absolute; inset:-1px; border-radius:inherit;
-  background:conic-gradient(from -40deg,transparent,#f58b52 40deg,transparent 40deg);
+  background:conic-gradient(from -24deg,transparent,#f58b52 24deg,transparent 48deg);
   mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px));
 }
 .workspace-rings span::after {
@@ -339,11 +339,13 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   box-shadow:0 0 0 4px #f58b521f,0 0 12px 2px #f58b52aa;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .workspace-rings.is-lit span {animation:workspace-sweep 4.6s cubic-bezier(.27,.03,.25,1) both}
-  .workspace-rings.is-lit span+span {animation-delay:.25s}
-  @keyframes workspace-sweep {
-    from {transform:rotate(calc(var(--turn) - 54deg)); opacity:.55}
-    45% {border-color:#f58b5299}
+  /* Travel along open arcs so both points don't disappear behind the cards. */
+  .workspace-rings span {animation:workspace-orbit 5s ease-in-out infinite alternate paused}
+  .workspace-rings span+span {animation-duration:4s}
+  .workspace-rings.is-lit span {animation-play-state:running}
+  @keyframes workspace-orbit {
+    from {transform:rotate(var(--turn))}
+    to {transform:rotate(calc(var(--turn) + var(--travel)))}
   }
 }
 /* The channel guide pairs the merchant's task with the existing channel preview.
@@ -386,8 +388,8 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   isolation:isolate;
 }
 /* Leave the eBay connection diagram clear by lighting the top and bottom. */
-.ebay .workspace-rings span {--turn:14deg}
-.ebay .workspace-rings span+span {--turn:163deg}
+.ebay .workspace-rings span {--turn:28deg; --travel:-40deg}
+.ebay .workspace-rings span+span {--turn:188deg; --travel:-30deg}
 .channel-preview.ebay .workspace-label {position:absolute; bottom:24px; inset-inline:0}
 .channel-preview [data-fit] {margin-inline:auto; flex-shrink:0}
 .channel-preview .workspace-label {margin-top:20px; color:#ded6cc}
@@ -521,6 +523,8 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .channel-intro {padding-block:48px}
   .channel-intro h1,.channel-title h1 {font-size:clamp(56px,8.25vw,76px)!important;max-width:820px}
   .channel-preview {min-height:0; padding:44px var(--gutter) 32px}
+  .channel-preview:not(.ebay) .workspace-rings span+span {--diameter:91%}
+  .channel-preview.amazon .workspace-rings span+span {--diameter:93%}
   .channel-preview.ebay {padding-bottom:80px}
   .channel-facts {gap:20px; grid-template-columns:1fr 1.5fr 2fr}
   .channel-facts>div+div {padding-left:20px}
@@ -539,6 +543,8 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .channel-intro h1,.channel-title h1 {font-size:clamp(38px,11.25vw,60px)!important; line-height:1.04!important; margin:20px 0}
   .channel-intro>p,.channel-facts dd {font-size:17px}
   .channel-preview {padding:28px 14px 24px}
+  /* Keep room for the lights as the fixed-width examples reach full size. */
+  .channel-preview:has([data-spill]) {padding-inline:clamp(14px,20vw - 88px,44px)}
   .channel-preview [data-fit] {
     align-self:center; margin-inline:0!important; margin-block:var(--preview-offset,0);
     transform:scale(var(--preview-scale,1));
@@ -717,17 +723,22 @@ summary:focus-visible {outline-offset:-4px}
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
 })();
-// One pass when the mockup enters view, with a still fallback.
+// Pause in place so coming back to the example never restarts the orbit.
 (() => {
   const rings = document.querySelector('.workspace-rings');
-  if (!rings || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const threshold = .2;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < threshold) return;
-    rings.classList.add('is-lit');
-    observer.disconnect();
-  }, {threshold});
-  observer.observe(rings);
+  if (!rings || !('IntersectionObserver' in window)) return;
+  let visible = false, stopped = false;
+  const update = () => rings.classList.toggle('is-lit', visible && !document.hidden && !stopped);
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(rings);
+  document.addEventListener('visibilitychange', update);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !visible || document.querySelector('#ms-menu:not([hidden])')) return;
+    stopped = true;
+    update();
+  }, {capture:true});
 })();
 </script>
 </body>

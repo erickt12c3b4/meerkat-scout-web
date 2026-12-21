@@ -12,7 +12,8 @@ async function check(browser, width, height, options = {}) {
   const film = land.locator('video');
   const show = () => scene.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}));
   // Hold the first request until the opening pose is captured.
-  const capture = () => land.screenshot();
+  // Compare Scout's two poses at the same phase of the background lights.
+  const capture = () => land.screenshot({animations:'disabled'});
   let release, requests = 0;
   const hold = new Promise(resolve => { release = resolve; });
   await page.route('**/diagnostics.mp4', async route => {

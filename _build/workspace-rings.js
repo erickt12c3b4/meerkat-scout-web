@@ -1,12 +1,17 @@
-// One pass when the mockup enters view, with a still fallback.
+// Pause in place so coming back to the example never restarts the orbit.
 (() => {
   const rings = document.querySelector('.workspace-rings');
-  if (!rings || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const threshold = .2;
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < threshold) return;
-    rings.classList.add('is-lit');
-    observer.disconnect();
-  }, {threshold});
-  observer.observe(rings);
+  if (!rings || !('IntersectionObserver' in window)) return;
+  let visible = false, stopped = false;
+  const update = () => rings.classList.toggle('is-lit', visible && !document.hidden && !stopped);
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting;
+    update();
+  }).observe(rings);
+  document.addEventListener('visibilitychange', update);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !visible || document.querySelector('#ms-menu:not([hidden])')) return;
+    stopped = true;
+    update();
+  }, {capture:true});
 })();

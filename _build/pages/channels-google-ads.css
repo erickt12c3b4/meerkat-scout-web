@@ -1,11 +1,9 @@
 /* A sample search result and its feed fields, reflowing independently of the search page UI. */
 .channel-preview .workspace-rings {bottom:102px}
-@media(min-width:768px) {
-  .search-workspace {margin-block:44px 46px}
-}
 .search-workspace {
   align-self:center; width:min(524px,100%); container-type:inline-size;
   color:#202124; font-size:14px; line-height:1.4;
+  margin-block:clamp(0px,50vw - 250px,44px) clamp(0px,50vw - 250px,46px);
 }
 .search-sheet,.search-feed {
   box-sizing:border-box; background:#fff; border-radius:16px; padding:24px;
