@@ -173,8 +173,10 @@ function build(html, route) {
   const collection = ['platform', 'channels'].includes(family) ? family
     : ['legal', 'security', 'help'].includes(family) ? 'reference'
     : ['demo', 'contact'].includes(family) ? 'forms' : '';
+  const rings = html.includes('class="workspace-rings"');
   const style = [
     src('field-guide.css'), layout,
+    ...(rings ? [src('workspace-rings.css')] : []),
     ...(collection ? [src(collection + '.css')] : []),
     ...(route === '' || route === 'pricing' ? [src('plans.css')] : []),
     src('interaction.css')
@@ -184,6 +186,7 @@ function build(html, route) {
     ? ['rwd-home.js', 'skip-film.js', 'home-hero.js', 'home-price.js', 'home-conversion.js', 'home-watch.js']
     : [
         'rwd.js',
+        ...(rings ? ['workspace-rings.js'] : []),
         ...(['platform/feed-management', 'platform/diagnostics', 'platform/conversion-intelligence'].includes(route) ? ['skip-film.js', 'platform-film.js'] : []),
         ...(fs.existsSync(path.join(BUILD, pageScript)) ? [pageScript] : [])
       ];

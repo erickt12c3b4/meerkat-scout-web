@@ -307,6 +307,41 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   [data-x=lede]:not([style*="font-weight:7"]):not([style*="font-weight:8"]){font-size:16.5px!important}
   [data-x=lede][style*="font-weight:8"]{font-size:24px!important}
 }
+/* The shorter side of the space above the caption sets both diameters.
+   The rings sit behind the cards and never affect the mockup's measured size. */
+.workspace-rings {
+  position:absolute; inset:0 0 44px; z-index:-1; pointer-events:none;
+  container-type:size; display:grid; place-items:center;
+}
+.workspace-rings span {
+  --turn:-78deg;
+  grid-area:1/1; position:relative; width:95cqmin; aspect-ratio:1;
+  border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
+  transform:rotate(var(--turn));
+}
+.workspace-rings span+span {
+  --turn:99deg;
+  width:89cqmin; border-color:#f58b526b;
+}
+/* A warm point with a short fading trail, rotating as a single layer. */
+.workspace-rings span::before {
+  content:""; position:absolute; inset:-1px; border-radius:inherit;
+  background:conic-gradient(from -40deg,transparent,#f58b52 40deg,transparent 40deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px));
+}
+.workspace-rings span::after {
+  content:""; position:absolute; top:-.5px; left:50%; transform:translate(-50%,-50%);
+  width:clamp(5px,1cqmin,7px); aspect-ratio:1; border-radius:50%; background:#ffb883;
+  box-shadow:0 0 0 4px #f58b521f,0 0 12px 2px #f58b52aa;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workspace-rings.is-lit span {animation:workspace-sweep 4.6s cubic-bezier(.27,.03,.25,1) both}
+  .workspace-rings.is-lit span+span {animation-delay:.25s}
+  @keyframes workspace-sweep {
+    from {transform:rotate(calc(var(--turn) - 54deg)); opacity:.55}
+    45% {border-color:#f58b5299}
+  }
+}
 /* The channel guide pairs the merchant's task with the existing channel preview.
    Only the original mockup is a fixed canvas. The facts and caption always reflow. */
 .channel-hero {
@@ -346,18 +381,10 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   overflow:hidden;
   isolation:isolate;
 }
-.channel-preview::before,.channel-preview::after {
-  content:"";
-  position:absolute;
-  width:88%;
-  aspect-ratio:1;
-  inset:50% auto auto 50%;
-  transform:translate(-50%,-50%);
-  z-index:-1;
-  border:1px solid #f58b5266;
-  border-radius:50%;
-}
-.channel-preview::after {width:105%; border-color:#f58b5233}
+/* Leave the eBay connection diagram clear by lighting the top and bottom. */
+.ebay .workspace-rings span {--turn:14deg}
+.ebay .workspace-rings span+span {--turn:163deg}
+.channel-preview.ebay .workspace-label {position:absolute; bottom:24px; inset-inline:0}
 .channel-preview [data-fit] {margin-inline:auto; flex-shrink:0}
 .channel-preview .workspace-label {margin-top:20px; color:#ded6cc}
 .channel-preview:is(.bing,.meta,.google-ads,.pinterest) [data-fit]>span {color:var(--pearl)!important}
@@ -491,6 +518,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .channel-intro {padding-block:48px}
   .channel-intro h1,.channel-title h1 {font-size:clamp(56px,8.25vw,76px)!important;max-width:820px}
   .channel-preview {min-height:0; padding:44px var(--gutter) 32px}
+  .channel-preview.ebay {padding-bottom:80px}
   .channel-facts {gap:20px; grid-template-columns:1fr 1.5fr 2fr}
   .channel-facts>div+div {padding-left:20px}
   .channel-intro>p {max-width:720px}
@@ -586,6 +614,7 @@ summary:focus-visible {outline-offset:-4px}
     <div class="hero-actions"><a href="../../help/#install" data-cta="trial" data-m="tap">Start free trial</a><a href="../../demo/" data-m="tap">Book a demo <span aria-hidden="true">→</span></a></div>
   </div>
   <figure class="channel-preview pinterest">
+    <div class="workspace-rings" aria-hidden="true"><span></span><span></span></div>
     <div aria-hidden="true" style="position:relative;width:680px;height:790px;flex:none" data-fit="680" data-spill="">
     <span style="position:absolute;right:0;top:6px;font-size:14px;font-weight:600;color:#A0431A">Illustrative Product Pins</span>
     <div style="position:absolute;left:120px;top:50px;width:290px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 48px rgba(24,24,27,.14)"><span style="position:relative;display:block;height:400px;overflow:hidden"><img fetchpriority="high" decoding="async" src="../../assets/pin-chair.webp" width="720" height="960" alt="" style="display:block;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E60023"></circle><path fill="#fff" d="M12.3 6.2c-3 0-4.9 1.9-4.9 4.3 0 1.1.6 2.4 1.6 2.8.2.1.3 0 .3-.1l.2-.8c0-.1 0-.2-.1-.3-.3-.4-.5-.9-.5-1.5 0-1.9 1.4-3.4 3.4-3.4 1.9 0 2.9 1.1 2.9 2.6 0 1.9-.9 3.5-2.2 3.5-.7 0-1.2-.6-1-1.3l.5-2c.1-.5-.2-.9-.7-.9-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-.9 3.6c-.2.9.1 2.2.1 2.3l1.1.5c.1 0 .1 0 .2-.1.1-.2.5-1.7.6-2.2 0 0 .4.7 1.5.7 2 0 3.5-1.9 3.5-4.4 0-2.3-2-4-4.5-4z"></path></svg></span><span style="position:absolute;right:14px;top:14px;height:34px;padding:0 16px;display:flex;align-items:center;border-radius:17px;background:#E60023;color:#fff;font-size:14px;font-weight:600">Save</span></span><span style="display:flex;flex-direction:column;gap:10px;padding:18px 18px 22px 96px"><span style="font-size:17px;font-weight:700;color:#171514">Sculptural lounge chair</span><span style="position:relative;display:inline-flex;align-items:center;gap:14px;font-size:15px;font-weight:600;color:#171514;align-self:flex-start;padding:6px 10px">$349<span style="display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#171514"><span style="width:8px;height:8px;border-radius:50%;background:#2E9E4F"></span>In stock</span><svg width="176" height="42" viewBox="0 0 176 42" fill="none" stroke="#E60023" stroke-width="2" style="position:absolute;left:-14px;top:-4px;overflow:visible"><path d="M12 22c8-14 60-20 104-16 42 4 58 12 52 22-6 12-70 16-122 8C14 32 4 30 12 22z"></path></svg></span><span style="display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#171514"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171514" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>demo-store.example<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171514" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></span></span></div>
@@ -667,6 +696,18 @@ summary:focus-visible {outline-offset:-4px}
     if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
+})();
+// One pass when the mockup enters view, with a still fallback.
+(() => {
+  const rings = document.querySelector('.workspace-rings');
+  if (!rings || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const threshold = .2;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < threshold) return;
+    rings.classList.add('is-lit');
+    observer.disconnect();
+  }, {threshold});
+  observer.observe(rings);
 })();
 </script>
 </body>

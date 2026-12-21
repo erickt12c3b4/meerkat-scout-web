@@ -28,6 +28,7 @@ node _build/responsive.mjs --check  # CI-style check: exit 1 if any page doesn't
 | `field-guide.css` | Site-wide color, type, navigation and closing banners. Scout’s artwork fits the height of wide banners and moves below the text on phones. Loaded first. |
 | `plans.css` | Shared plan cards on home and pricing. |
 | `platform.css`, `channels.css` | Styles shared by pages in each directory. |
+| `workspace-rings.css`, `workspace-rings.js` | Channel previews, Rules Engine and Price Intelligence. The two rings fit the shorter side of the space behind the example. On entry, the lights travel once and settle. Reduced motion and no JavaScript keep them still. |
 | `forms.css`, `reference.css` | Styles shared by demo and contact, and by help, security and the four legal pages, respectively. |
 | `rwd-pages.css` | Shared responsive CSS for all 25 sub-pages. |
 | `pages/<slug>.css`, `pages/<slug>.js` | Optional additions for individual sub-pages. The build appends them to `rwd-pages.css` and `rwd.js` on the matching page only. Replace slashes in the route with hyphens. |

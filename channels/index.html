@@ -346,18 +346,10 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   overflow:hidden;
   isolation:isolate;
 }
-.channel-preview::before,.channel-preview::after {
-  content:"";
-  position:absolute;
-  width:88%;
-  aspect-ratio:1;
-  inset:50% auto auto 50%;
-  transform:translate(-50%,-50%);
-  z-index:-1;
-  border:1px solid #f58b5266;
-  border-radius:50%;
-}
-.channel-preview::after {width:105%; border-color:#f58b5233}
+/* Leave the eBay connection diagram clear by lighting the top and bottom. */
+.ebay .workspace-rings span {--turn:14deg}
+.ebay .workspace-rings span+span {--turn:163deg}
+.channel-preview.ebay .workspace-label {position:absolute; bottom:24px; inset-inline:0}
 .channel-preview [data-fit] {margin-inline:auto; flex-shrink:0}
 .channel-preview .workspace-label {margin-top:20px; color:#ded6cc}
 .channel-preview:is(.bing,.meta,.google-ads,.pinterest) [data-fit]>span {color:var(--pearl)!important}
@@ -491,6 +483,7 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .channel-intro {padding-block:48px}
   .channel-intro h1,.channel-title h1 {font-size:clamp(56px,8.25vw,76px)!important;max-width:820px}
   .channel-preview {min-height:0; padding:44px var(--gutter) 32px}
+  .channel-preview.ebay {padding-bottom:80px}
   .channel-facts {gap:20px; grid-template-columns:1fr 1.5fr 2fr}
   .channel-facts>div+div {padding-left:20px}
   .channel-intro>p {max-width:720px}

@@ -418,20 +418,6 @@ section.platform-opening {
   margin:0;min-height:662px;min-width:0;position:relative;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse at 66% 46%,#63361f,transparent 65%),#151311;
 }
-.platform-stage::before {
-  content:"";position:absolute;z-index:-1;top:50%;left:55%;transform:translate(-50%,-50%);
-  width:min(74%,554px);aspect-ratio:1;border-radius:50%;border:1px solid #db773894;
-  outline:1px solid #f58b523d;outline-offset:36px;
-}
-.platform-stage::after {
-  content:"";position:absolute;z-index:-1;top:50%;left:55%;transform:translate(-50%,-50%);
-  width:calc(min(74%,554px) + 144px);aspect-ratio:1;border-radius:50%;border:1px solid #f58b5226;
-}
-.platform-stage:has(.market-example)::before,.platform-stage:has(.market-example)::after {
-  top:calc(50% - 41px);left:50%;border:none;
-}
-.platform-stage:has(.market-example)::before {width:498px}
-.platform-stage:has(.market-example)::after {width:634px;border:1px solid #f58b5226}
 .platform-stage>.workspace-label {position:absolute;bottom:28px;color:#eadcd2}
 .platform-stage>[data-fit]{flex:none}
 .feed-example {width:660px!important}
@@ -441,6 +427,10 @@ section.platform-opening {
 .problem-card {padding:28px;max-width:330px;background:#fff;border-radius:16px;box-shadow:0 14px 30px #0003}
 .problem-card>div:last-child {margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
 .market-example {position:relative;width:690px;height:580px}
+/* Keep the two orbits concentric with the 498px portrait as data-fit zooms it. */
+.market-example .workspace-rings {inset:-40px 0 auto; height:578px}
+.market-example .workspace-rings span {width:97cqmin}
+.market-example .workspace-rings span+span {width:92cqmin}
 .market-view {margin:0 auto;width:498px;height:498px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738}
 .market-view img {object-position:82% center!important}
 .market-example>[data-g] {
@@ -449,7 +439,12 @@ section.platform-opening {
 }
 .market-example [data-x=facts] {flex-wrap:nowrap!important}
 .market-example [data-x=facts]>div:first-child {flex:1!important}
-.rule-samples {display:grid;gap:18px;width:624px;padding-bottom:24px}
+/* The rule cards are staggered. Rest each light on the open side of its card. */
+.platform-stage:has(.rule-samples) {box-sizing:border-box; min-height:min(730px,100vw + 44px); padding-bottom:44px}
+.platform-stage:has(.rule-samples) .workspace-rings span {--turn:-103deg}
+.platform-stage:has(.rule-samples) .workspace-rings span+span {--turn:76deg}
+.platform-stage:has(.rule-samples) .workspace-label {position:absolute;bottom:22px}
+.rule-samples {display:grid;gap:18px;width:624px}
 .rule-samples>div {box-sizing:border-box;width:564px!important}
 .rule-samples>div:first-child {border-color:#584438!important}
 .rule-samples>div:last-child {justify-self:end}
@@ -493,9 +488,7 @@ section.platform-opening {
   .capability {padding:58px var(--gutter)}
   .capability h1 {font-size:clamp(45px,8vw,70px)!important}
   .platform-stage {min-height:0;padding:28px var(--gutter) 24px}
-  .platform-stage::before {width:min(70%,485px)}
-  .platform-stage::after {width:calc(min(70%,485px) + 144px)}
-  .platform-stage:has(.market-example)::before,.platform-stage:has(.market-example)::after {display:none}
+  .platform-stage:has(.market-example) {padding-top:44px}
   .platform-stage>.workspace-label {position:static;margin-top:10px}
   .chapter:not(.related) {padding-top:64px!important;padding-bottom:64px!important}
   .chapter:not(.night)+.chapter:not(.night):not(.related){padding-top:0!important}

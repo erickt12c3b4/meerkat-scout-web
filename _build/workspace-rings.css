@@ -1,0 +1,35 @@
+/* The shorter side of the space above the caption sets both diameters.
+   The rings sit behind the cards and never affect the mockup's measured size. */
+.workspace-rings {
+  position:absolute; inset:0 0 44px; z-index:-1; pointer-events:none;
+  container-type:size; display:grid; place-items:center;
+}
+.workspace-rings span {
+  --turn:-78deg;
+  grid-area:1/1; position:relative; width:95cqmin; aspect-ratio:1;
+  border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
+  transform:rotate(var(--turn));
+}
+.workspace-rings span+span {
+  --turn:99deg;
+  width:89cqmin; border-color:#f58b526b;
+}
+/* A warm point with a short fading trail, rotating as a single layer. */
+.workspace-rings span::before {
+  content:""; position:absolute; inset:-1px; border-radius:inherit;
+  background:conic-gradient(from -40deg,transparent,#f58b52 40deg,transparent 40deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px));
+}
+.workspace-rings span::after {
+  content:""; position:absolute; top:-.5px; left:50%; transform:translate(-50%,-50%);
+  width:clamp(5px,1cqmin,7px); aspect-ratio:1; border-radius:50%; background:#ffb883;
+  box-shadow:0 0 0 4px #f58b521f,0 0 12px 2px #f58b52aa;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workspace-rings.is-lit span {animation:workspace-sweep 4.6s cubic-bezier(.27,.03,.25,1) both}
+  .workspace-rings.is-lit span+span {animation-delay:.25s}
+  @keyframes workspace-sweep {
+    from {transform:rotate(calc(var(--turn) - 54deg)); opacity:.55}
+    45% {border-color:#f58b5299}
+  }
+}

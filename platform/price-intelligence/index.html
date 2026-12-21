@@ -324,6 +324,41 @@ header [data-hdr=trial] {margin-left:-10px; background:var(--rust)!important}
   .market-range>div:nth-child(3) {flex-wrap:wrap;gap:12px 18px!important;padding-bottom:20px}
   .market-range>[data-g="3"] {gap:14px}
 }
+/* The shorter side of the space above the caption sets both diameters.
+   The rings sit behind the cards and never affect the mockup's measured size. */
+.workspace-rings {
+  position:absolute; inset:0 0 44px; z-index:-1; pointer-events:none;
+  container-type:size; display:grid; place-items:center;
+}
+.workspace-rings span {
+  --turn:-78deg;
+  grid-area:1/1; position:relative; width:95cqmin; aspect-ratio:1;
+  border-radius:50%; box-sizing:border-box; border:1px solid #f58b524d;
+  transform:rotate(var(--turn));
+}
+.workspace-rings span+span {
+  --turn:99deg;
+  width:89cqmin; border-color:#f58b526b;
+}
+/* A warm point with a short fading trail, rotating as a single layer. */
+.workspace-rings span::before {
+  content:""; position:absolute; inset:-1px; border-radius:inherit;
+  background:conic-gradient(from -40deg,transparent,#f58b52 40deg,transparent 40deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 1.6px),#000 calc(100% - 1px));
+}
+.workspace-rings span::after {
+  content:""; position:absolute; top:-.5px; left:50%; transform:translate(-50%,-50%);
+  width:clamp(5px,1cqmin,7px); aspect-ratio:1; border-radius:50%; background:#ffb883;
+  box-shadow:0 0 0 4px #f58b521f,0 0 12px 2px #f58b52aa;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .workspace-rings.is-lit span {animation:workspace-sweep 4.6s cubic-bezier(.27,.03,.25,1) both}
+  .workspace-rings.is-lit span+span {animation-delay:.25s}
+  @keyframes workspace-sweep {
+    from {transform:rotate(calc(var(--turn) - 54deg)); opacity:.55}
+    45% {border-color:#f58b5299}
+  }
+}
 /* Capability and workspace. Keep pixel-based examples in a single zoom context. */
 section.platform-opening {
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0!important;
@@ -354,20 +389,6 @@ section.platform-opening {
   margin:0;min-height:662px;min-width:0;position:relative;overflow:hidden;isolation:isolate;
   background:radial-gradient(ellipse at 66% 46%,#63361f,transparent 65%),#151311;
 }
-.platform-stage::before {
-  content:"";position:absolute;z-index:-1;top:50%;left:55%;transform:translate(-50%,-50%);
-  width:min(74%,554px);aspect-ratio:1;border-radius:50%;border:1px solid #db773894;
-  outline:1px solid #f58b523d;outline-offset:36px;
-}
-.platform-stage::after {
-  content:"";position:absolute;z-index:-1;top:50%;left:55%;transform:translate(-50%,-50%);
-  width:calc(min(74%,554px) + 144px);aspect-ratio:1;border-radius:50%;border:1px solid #f58b5226;
-}
-.platform-stage:has(.market-example)::before,.platform-stage:has(.market-example)::after {
-  top:calc(50% - 41px);left:50%;border:none;
-}
-.platform-stage:has(.market-example)::before {width:498px}
-.platform-stage:has(.market-example)::after {width:634px;border:1px solid #f58b5226}
 .platform-stage>.workspace-label {position:absolute;bottom:28px;color:#eadcd2}
 .platform-stage>[data-fit]{flex:none}
 .feed-example {width:660px!important}
@@ -377,6 +398,10 @@ section.platform-opening {
 .problem-card {padding:28px;max-width:330px;background:#fff;border-radius:16px;box-shadow:0 14px 30px #0003}
 .problem-card>div:last-child {margin-top:20px;padding-top:18px;border-top:1px solid var(--rule)}
 .market-example {position:relative;width:690px;height:580px}
+/* Keep the two orbits concentric with the 498px portrait as data-fit zooms it. */
+.market-example .workspace-rings {inset:-40px 0 auto; height:578px}
+.market-example .workspace-rings span {width:97cqmin}
+.market-example .workspace-rings span+span {width:92cqmin}
 .market-view {margin:0 auto;width:498px;height:498px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px #171514,0 0 0 9px #db7738}
 .market-view img {object-position:82% center!important}
 .market-example>[data-g] {
@@ -385,7 +410,12 @@ section.platform-opening {
 }
 .market-example [data-x=facts] {flex-wrap:nowrap!important}
 .market-example [data-x=facts]>div:first-child {flex:1!important}
-.rule-samples {display:grid;gap:18px;width:624px;padding-bottom:24px}
+/* The rule cards are staggered. Rest each light on the open side of its card. */
+.platform-stage:has(.rule-samples) {box-sizing:border-box; min-height:min(730px,100vw + 44px); padding-bottom:44px}
+.platform-stage:has(.rule-samples) .workspace-rings span {--turn:-103deg}
+.platform-stage:has(.rule-samples) .workspace-rings span+span {--turn:76deg}
+.platform-stage:has(.rule-samples) .workspace-label {position:absolute;bottom:22px}
+.rule-samples {display:grid;gap:18px;width:624px}
 .rule-samples>div {box-sizing:border-box;width:564px!important}
 .rule-samples>div:first-child {border-color:#584438!important}
 .rule-samples>div:last-child {justify-self:end}
@@ -429,9 +459,7 @@ section.platform-opening {
   .capability {padding:58px var(--gutter)}
   .capability h1 {font-size:clamp(45px,8vw,70px)!important}
   .platform-stage {min-height:0;padding:28px var(--gutter) 24px}
-  .platform-stage::before {width:min(70%,485px)}
-  .platform-stage::after {width:calc(min(70%,485px) + 144px)}
-  .platform-stage:has(.market-example)::before,.platform-stage:has(.market-example)::after {display:none}
+  .platform-stage:has(.market-example) {padding-top:44px}
   .platform-stage>.workspace-label {position:static;margin-top:10px}
   .chapter:not(.related) {padding-top:64px!important;padding-bottom:64px!important}
   .chapter:not(.night)+.chapter:not(.night):not(.related){padding-top:0!important}
@@ -548,6 +576,7 @@ summary:focus-visible {outline-offset:-4px}
   </div>
   <figure class="platform-stage">
     <div class="market-example" data-fit="690">
+        <div class="workspace-rings" aria-hidden="true"><span></span><span></span></div>
         <div class="market-view"><img fetchpriority="high" decoding="async" src="../../assets/scout-price-hero.webp" width="1942" height="809" alt="Meerkat Scout scanning the horizon through binoculars at sunrise" style="display:block;width:100%;height:100%;object-fit:cover;object-position:right center"></div>
         <div style="position:absolute;right:70px;bottom:36px;z-index:3;width:690px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center;padding:16px 20px 14px 16px;background:#fff;border:1px solid #EDE9E4;border-radius:14px;box-shadow:0 22px 54px rgba(24,24,27,.18);box-sizing:border-box" data-g="2">
     <div style="display:flex;flex-direction:column;gap:6px"><div style="width:150px;height:108px;border-radius:10px;background:#F5F4F0;overflow:hidden;flex:none"><img decoding="async" src="../../assets/court-shoe-2.webp" width="1254" height="1254" alt="Northline Court Shoe 2 in black and olive" style="display:block;width:100%;height:100%;object-fit:cover"></div></div>
@@ -701,6 +730,18 @@ summary:focus-visible {outline-offset:-4px}
     if (!menu.hidden && e.target !== btn && !menu.contains(e.target)) set(false);
   });
   window.addEventListener('resize', function () { if (window.innerWidth >= 1152) set(false); });
+})();
+// One pass when the mockup enters view, with a still fallback.
+(() => {
+  const rings = document.querySelector('.workspace-rings');
+  if (!rings || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const threshold = .2;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio < threshold) return;
+    rings.classList.add('is-lit');
+    observer.disconnect();
+  }, {threshold});
+  observer.observe(rings);
 })();
 </script>
 </body>
