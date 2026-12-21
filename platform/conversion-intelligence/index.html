@@ -128,17 +128,16 @@ footer :is([data-r=foot-bar],[data-x=foot-bar]) a {justify-content:center}
   transform:translateY(-2px) rotate(45deg); opacity:.55;
 }
 .nav-panel {
-  position:absolute; top:100%; left:-22px; z-index:60; display:grid; min-width:268px; padding:8px; counter-reset:part;
+  position:absolute; top:100%; left:-22px; z-index:60; display:grid; min-width:238px; padding:8px;
   background:#fffdf9; border:1px solid var(--rule); border-radius:12px; box-shadow:0 18px 40px #1715141f;
   visibility:hidden; opacity:0; transform:translateY(-4px);
   transition:opacity .15s ease, transform .15s ease, visibility 0s linear .15s;
 }
 .nav-group:hover .nav-panel, .nav-group:focus-within .nav-panel {visibility:visible; opacity:1; transform:none; transition-delay:0s}
 header nav .nav-panel a {
-  counter-increment:part; display:flex; gap:14px; min-height:44px; padding:0 14px; border-radius:8px;
+  display:flex; min-height:44px; padding:0 14px; border-radius:8px;
   color:var(--ink); font-size:15px; font-weight:500; white-space:nowrap; box-shadow:none;
 }
-.nav-panel a::before {content:"0" counter(part); font:500 12px/1 var(--mono); letter-spacing:.06em; color:var(--rust)}
 .nav-panel a:hover, .nav-panel a:focus-visible {background:#f3ede4}
 header nav .nav-panel a[aria-current] {font-weight:650}
 header [data-hdr] {box-sizing:border-box; border-radius:8px!important; white-space:nowrap}
